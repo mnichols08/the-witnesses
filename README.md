@@ -1,0 +1,73 @@
+# The Witnesses
+
+A single-player educational game that teaches the Hebrew Bible (Old Testament) from Genesis to the return from exile. You never play a prophet or a leader. You are a bystander: an animal, a child, a servant, a neighbor. At the end of every chapter you tell the story back at a campfire.
+
+**Play chapter 1 in the browser:** https://mnichols08.github.io/the-witnesses/
+
+The Rust engine runs in the browser as WebAssembly; the page draws the world on a canvas. A Godot client comes later and reads the same chapter files.
+
+## Run it
+
+```sh
+cargo run -p witness-cli -- check chapters/01-eden.toml   # accuracy checks
+cargo run -p witness-cli -- play chapters/01-eden.toml    # play in the terminal
+cargo test --workspace                                    # all tests, including a full playthrough of every chapter
+```
+
+In the terminal game, type `help`. Type `layers` to label every line as scripture, retelling, or invented.
+
+To run the browser version locally (needs the `wasm32-unknown-unknown` target and `wasm-bindgen-cli` 0.2.130):
+
+```sh
+cargo build --release --target wasm32-unknown-unknown -p witness-wasm
+wasm-bindgen --target web --no-typescript --out-dir web/pkg target/wasm32-unknown-unknown/release/witness_wasm.wasm
+cd web && python3 -m http.server 8000      # then open http://localhost:8000
+npm test                                   # the web client's own tests
+```
+
+Every push to `main` runs the tests and accuracy checks, then deploys to GitHub Pages.
+
+## How accuracy is enforced
+
+Every line of a chapter is in one of three layers:
+
+| Layer | What it is | Rules the checker enforces |
+| --- | --- | --- |
+| `scripture` | Quoted text | Needs a verse reference; must match the source text word for word; no ellipses |
+| `retelling` | Plain description of what the verses say | Needs a verse reference; no quotation marks, so no one speaks words the text does not give |
+| `daily_life` | Invented detail for the witness | May not carry a verse reference; no quotation marks |
+
+The checker also fails a chapter when:
+
+- a reference is outside the chapter's passages, or names a verse the source does not have;
+- a retell answer rests on a `daily_life` line instead of the text;
+- a pick card does not have exactly one correct option, or a wrong option cites a line;
+- any id is used twice.
+
+It warns when a verse in the chapter's passages is not covered, and when a Hebrew word has not been checked by a scholar (`reviewed = true`).
+
+The checker cannot judge whether a retelling's meaning is faithful. That is what human review is for.
+
+## Layout
+
+| Path | What |
+| --- | --- |
+| `crates/witness-chapter` | Chapter data format, verse references, and the accuracy checks |
+| `crates/witness-source` | Loads source texts from JSON |
+| `crates/witness-retell` | Campfire retell scoring and hints |
+| `crates/witness-text` | The text game engine: commands in, structured output out |
+| `crates/witness-cli` | The `witness` command: `check` and `play` |
+| `crates/witness-wasm` | WebAssembly bindings: the engine as JSON in and out |
+| `web/` | Browser client: canvas world, story panel, campfire retell (`@witness/web`) |
+| `chapters/` | One TOML file per chapter |
+| `sources/` | Public-domain scripture text, see `sources/SOURCES.md` |
+
+Every crate except `witness-cli` does no file or OS access, so they compile to wasm.
+
+## Art rules
+
+The browser client draws everything in code. It follows the design rules: God is never shown (the voice in the cool of the day is wind and light), cherubims are light, and people are faceless silhouettes seen from a distance. Visual cues live in `web/src/cues.js`, keyed by chapter line ids, so the words always come from the checked chapter file.
+
+## Status
+
+- Chapter 1 (The Garden, Genesis 1–3): playable in the terminal and the browser. All 80 verses covered, all quotes verified. The Hebrew words and the chapter as a whole still need review by a Hebrew scholar and by readers from the Jewish, Christian, and Muslim traditions.

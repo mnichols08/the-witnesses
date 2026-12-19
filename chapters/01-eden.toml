@@ -1,0 +1,365 @@
+# Chapter 1: The Garden
+#
+# Layers:
+#   scripture  = quoted word for word from the KJV, with its reference
+#   retelling  = plain description of what the verses say, with its reference
+#   daily_life = invented detail for the witness; no reference, no speech
+#
+# The lion has no inner voice. Its lines describe only what it senses and does.
+#
+# Genesis 2 tells of the beasts being formed after the man (2:19), so the lion
+# first wakes at the naming. Everything before that is told by the old woman
+# at the fire, which opens the game.
+
+id = "01-eden"
+number = 1
+title = "The Garden"
+witness = "A lion"
+passages = ["Genesis 1:1-3:24"]
+translation = "KJV"
+
+words = [
+  { hebrew = "אָדָם", translit = "adam", meaning = "man, humankind", ref = "Genesis 2:7" },
+  { hebrew = "אֲדָמָה", translit = "adamah", meaning = "ground, earth; the man is formed from it, and the two words echo each other", ref = "Genesis 2:7" },
+  { hebrew = "חַוָּה", translit = "Chavah", meaning = "Eve; the text ties her name to being the mother of all living", ref = "Genesis 3:20" },
+]
+
+# ---------------------------------------------------------------------------
+[[scenes]]
+id = "first-telling"
+title = "The first telling"
+intro = [
+  { id = "ft-fire", layer = "daily_life", text = "Night. A small fire burns between the tents. An old woman sits close to it, and a child sits close to her." },
+  { id = "ft-begin", layer = "daily_life", text = "The child asks for the oldest story. The old woman waits until the fire settles, then begins." },
+]
+event = [
+  { id = "ft-1-1", layer = "scripture", ref = "Genesis 1:1", text = "In the beginning God created the heaven and the earth." },
+  { id = "ft-1-2", layer = "scripture", ref = "Genesis 1:2", text = "And the earth was without form, and void; and darkness was upon the face of the deep. And the Spirit of God moved upon the face of the waters." },
+  { id = "ft-1-3", layer = "scripture", ref = "Genesis 1:3", text = "And God said, Let there be light: and there was light." },
+  { id = "ft-1-4", layer = "retelling", ref = "Genesis 1:4-5", text = "God saw that the light was good, and divided the light from the darkness. He called the light Day and the darkness Night. That was the first day." },
+  { id = "ft-1-6", layer = "retelling", ref = "Genesis 1:6-8", text = "On the second day God made a firmament to divide the waters below it from the waters above it, and called the firmament Heaven." },
+  { id = "ft-1-9", layer = "retelling", ref = "Genesis 1:9-13", text = "On the third day the waters were gathered into seas and dry land appeared. The earth brought forth grass, plants yielding seed, and trees yielding fruit." },
+  { id = "ft-1-14", layer = "retelling", ref = "Genesis 1:14-19", text = "On the fourth day God made two great lights, the greater to rule the day and the lesser to rule the night, and he made the stars also. They were set for signs, seasons, days, and years." },
+  { id = "ft-1-20", layer = "retelling", ref = "Genesis 1:20-23", text = "On the fifth day the waters brought forth living creatures, great whales among them, and birds flew above the earth. God blessed them to be fruitful and multiply." },
+  { id = "ft-1-24", layer = "retelling", ref = "Genesis 1:24-25", text = "On the sixth day the earth brought forth cattle, creeping things, and the beasts of the earth, each after its kind." },
+  { id = "ft-1-26", layer = "scripture", ref = "Genesis 1:26", text = "And God said, Let us make man in our image, after our likeness: and let them have dominion over the fish of the sea, and over the fowl of the air, and over the cattle, and over all the earth, and over every creeping thing that creepeth upon the earth." },
+  { id = "ft-1-27", layer = "scripture", ref = "Genesis 1:27", text = "So God created man in his own image, in the image of God created he him; male and female created he them." },
+  { id = "ft-1-28", layer = "retelling", ref = "Genesis 1:28-29", text = "God blessed them and told them to be fruitful and multiply, and gave them every seed-bearing herb and every fruit-bearing tree for food." },
+  { id = "ft-1-30", layer = "scripture", ref = "Genesis 1:30", text = "And to every beast of the earth, and to every fowl of the air, and to every thing that creepeth upon the earth, wherein there is life, I have given every green herb for meat: and it was so." },
+  { id = "ft-1-31", layer = "scripture", ref = "Genesis 1:31", text = "And God saw every thing that he had made, and, behold, it was very good. And the evening and the morning were the sixth day." },
+  { id = "ft-2-1", layer = "retelling", ref = "Genesis 2:1-3", text = "So the heavens and the earth were finished. On the seventh day God rested from all his work, and he blessed the seventh day and set it apart." },
+]
+marks = [
+  { id = "m-light", label = "Light came first", line = "ft-1-3" },
+  { id = "m-lights", label = "The greater and lesser lights", line = "ft-1-14" },
+  { id = "m-herb", label = "Every green herb given to the beasts for food", line = "ft-1-30" },
+  { id = "m-rest", label = "The seventh day of rest", line = "ft-2-1" },
+]
+
+# ---------------------------------------------------------------------------
+[[scenes]]
+id = "garden-planted"
+title = "The garden planted"
+intro = [
+  { id = "gp-fire", layer = "daily_life", text = "The old woman adds a stick to the fire. She tells the story again, closer this time, of a garden and a man." },
+]
+event = [
+  { id = "gp-2-4", layer = "retelling", ref = "Genesis 2:4-6", text = "When the LORD God made the earth and the heavens, no plant of the field had yet grown, for there was no rain and no man to till the ground. A mist went up from the earth and watered the ground." },
+  { id = "gp-2-7", layer = "scripture", ref = "Genesis 2:7", text = "And the LORD God formed man of the dust of the ground, and breathed into his nostrils the breath of life; and man became a living soul." },
+  { id = "gp-2-8", layer = "retelling", ref = "Genesis 2:8", text = "The LORD God planted a garden eastward in Eden, and put the man there." },
+  { id = "gp-2-9", layer = "retelling", ref = "Genesis 2:9", text = "He made every tree grow that was pleasant to see and good for food, and in the middle of the garden the tree of life and the tree of knowledge of good and evil." },
+  { id = "gp-2-10", layer = "retelling", ref = "Genesis 2:10-14", text = "A river went out of Eden to water the garden, and parted into four heads: Pison, by the land of Havilah where there is gold, bdellium, and onyx stone; Gihon, around the land of Ethiopia; Hiddekel, toward the east of Assyria; and Euphrates." },
+  { id = "gp-2-15", layer = "retelling", ref = "Genesis 2:15", text = "The LORD God put the man in the garden of Eden to tend it and keep it." },
+  { id = "gp-2-16", layer = "scripture", ref = "Genesis 2:16-17", text = "Of every tree of the garden thou mayest freely eat: But of the tree of the knowledge of good and evil, thou shalt not eat of it: for in the day that thou eatest thereof thou shalt surely die." },
+  { id = "gp-turn", layer = "daily_life", text = "The old woman says the next part is about the beasts. The child asks which beast. She says a lion." },
+]
+marks = [
+  { id = "m-dust", label = "The man formed of the dust of the ground", line = "gp-2-7" },
+  { id = "m-rivers", label = "One river parted into four heads", line = "gp-2-10" },
+  { id = "m-command", label = "The one tree not to eat from", line = "gp-2-16" },
+]
+
+# ---------------------------------------------------------------------------
+[[scenes]]
+id = "naming"
+title = "The naming"
+intro = [
+  { id = "nm-wake", layer = "daily_life", text = "You open your eyes. Grass under your paws, cool and wet. The air smells of water and green things." },
+  { id = "nm-around", layer = "daily_life", text = "Other beasts stand in the grass around you, and birds call from the trees. None of them runs from you." },
+]
+places = [
+  { id = "river", name = "The river", lines = [
+    { id = "pl-river-1", layer = "daily_life", text = "Clear water runs over smooth stones. It is cold on your tongue." },
+    { id = "pl-river-2", layer = "retelling", ref = "Genesis 2:10", text = "This river goes out of Eden to water the garden, and parts into four heads." },
+  ] },
+  { id = "orchard", name = "The orchard", lines = [
+    { id = "pl-orchard-1", layer = "daily_life", text = "Rows of trees heavy with fruit. Birds move between the branches." },
+    { id = "pl-orchard-2", layer = "retelling", ref = "Genesis 2:9", text = "Every tree here is pleasant to see and good for food." },
+  ] },
+  { id = "meadow", name = "The meadow", lines = [
+    { id = "pl-meadow-1", layer = "daily_life", text = "Open grass. Cattle graze in a long line, and you walk among them." },
+    { id = "pl-meadow-2", layer = "scripture", ref = "Genesis 1:30", text = "I have given every green herb for meat" },
+  ] },
+  { id = "middle", name = "The middle of the garden", lines = [
+    { id = "pl-middle-1", layer = "daily_life", text = "Two trees stand apart from the rest." },
+    { id = "pl-middle-2", layer = "scripture", ref = "Genesis 2:9", text = "the tree of life also in the midst of the garden, and the tree of knowledge of good and evil." },
+  ] },
+]
+tasks = [
+  { id = "t-drink", verb = "drink", lines = [{ id = "tk-drink", layer = "daily_life", text = "You lower your head to the river and drink." }] },
+  { id = "t-graze", verb = "graze", lines = [{ id = "tk-graze", layer = "daily_life", text = "You pull at the green grass and eat." }] },
+  { id = "t-rest", verb = "rest", lines = [{ id = "tk-rest", layer = "daily_life", text = "You lie down in the shade. A lamb settles near you and closes its eyes." }] },
+  { id = "t-roar", verb = "roar", lines = [{ id = "tk-roar", layer = "daily_life", text = "You roar. Birds lift from the trees, then settle again." }] },
+]
+event = [
+  { id = "nm-2-18", layer = "scripture", ref = "Genesis 2:18", text = "And the LORD God said, It is not good that the man should be alone; I will make him an help meet for him." },
+  { id = "nm-2-19", layer = "scripture", ref = "Genesis 2:19", text = "And out of the ground the LORD God formed every beast of the field, and every fowl of the air; and brought them unto Adam to see what he would call them: and whatsoever Adam called every living creature, that was the name thereof." },
+  { id = "nm-walk", layer = "daily_life", text = "You walk with the other beasts toward the man. When you come near, he looks at you and gives you a name. The story does not record the names." },
+  { id = "nm-2-20", layer = "scripture", ref = "Genesis 2:20", text = "And Adam gave names to all cattle, and to the fowl of the air, and to every beast of the field; but for Adam there was not found an help meet for him." },
+]
+marks = [
+  { id = "m-formed-beasts", label = "The beasts formed out of the ground", line = "nm-2-19" },
+  { id = "m-names", label = "Adam gave names to every beast", line = "nm-2-20" },
+]
+
+# ---------------------------------------------------------------------------
+[[scenes]]
+id = "deep-sleep"
+title = "The deep sleep"
+intro = [
+  { id = "ds-shade", layer = "daily_life", text = "You lie in the shade at the edge of the trees. The man is asleep in the grass, and he does not move for a long time." },
+]
+tasks = [
+  { id = "t-rest-2", verb = "rest", lines = [{ id = "tk-rest-2", layer = "daily_life", text = "You put your head on your paws. The light moves through the leaves." }] },
+]
+event = [
+  { id = "ds-2-21", layer = "retelling", ref = "Genesis 2:21", text = "The LORD God caused a deep sleep to fall upon Adam. He took one of his ribs, and closed up the flesh in its place." },
+  { id = "ds-2-22", layer = "retelling", ref = "Genesis 2:22", text = "From the rib he made a woman, and brought her to the man." },
+  { id = "ds-2-23", layer = "scripture", ref = "Genesis 2:23", text = "And Adam said, This is now bone of my bones, and flesh of my flesh: she shall be called Woman, because she was taken out of Man." },
+  { id = "ds-2-24", layer = "scripture", ref = "Genesis 2:24", text = "Therefore shall a man leave his father and his mother, and shall cleave unto his wife: and they shall be one flesh." },
+  { id = "ds-2-25", layer = "retelling", ref = "Genesis 2:25", text = "The man and his wife were both naked, and were not ashamed." },
+]
+marks = [
+  { id = "m-rib", label = "The woman made from a rib", line = "ds-2-22" },
+  { id = "m-bone", label = "Bone of my bones", line = "ds-2-23" },
+]
+
+# ---------------------------------------------------------------------------
+[[scenes]]
+id = "serpent"
+title = "The serpent"
+intro = [
+  { id = "sp-grass", layer = "daily_life", text = "You lie in the long grass near the middle of the garden. Something moves low through the grass ahead of you." },
+]
+event = [
+  { id = "sp-3-1", layer = "scripture", ref = "Genesis 3:1", text = "Now the serpent was more subtil than any beast of the field which the LORD God had made. And he said unto the woman, Yea, hath God said, Ye shall not eat of every tree of the garden?" },
+  { id = "sp-3-2", layer = "scripture", ref = "Genesis 3:2-3", text = "And the woman said unto the serpent, We may eat of the fruit of the trees of the garden: But of the fruit of the tree which is in the midst of the garden, God hath said, Ye shall not eat of it, neither shall ye touch it, lest ye die." },
+  { id = "sp-3-4", layer = "scripture", ref = "Genesis 3:4-5", text = "And the serpent said unto the woman, Ye shall not surely die: For God doth know that in the day ye eat thereof, then your eyes shall be opened, and ye shall be as gods, knowing good and evil." },
+  { id = "sp-3-6", layer = "retelling", ref = "Genesis 3:6", text = "The woman saw that the tree was good for food, pleasant to the eyes, and to be desired to make one wise. She took of its fruit and ate, and gave some to her husband with her, and he ate." },
+  { id = "sp-3-7", layer = "scripture", ref = "Genesis 3:7", text = "And the eyes of them both were opened, and they knew that they were naked; and they sewed fig leaves together, and made themselves aprons." },
+]
+marks = [
+  { id = "m-subtil", label = "The serpent, more subtil than any beast", line = "sp-3-1" },
+  { id = "m-ate", label = "She ate, and gave to her husband", line = "sp-3-6" },
+  { id = "m-fig", label = "Aprons of fig leaves", line = "sp-3-7" },
+]
+
+# ---------------------------------------------------------------------------
+[[scenes]]
+id = "cool-of-day"
+title = "The cool of the day"
+intro = [
+  { id = "cd-light", layer = "daily_life", text = "The light turns gold and the air cools. The birds go quiet. You stay low in the grass and do not move." },
+]
+event = [
+  { id = "cd-3-8", layer = "scripture", ref = "Genesis 3:8", text = "And they heard the voice of the LORD God walking in the garden in the cool of the day: and Adam and his wife hid themselves from the presence of the LORD God amongst the trees of the garden." },
+  { id = "cd-3-9", layer = "scripture", ref = "Genesis 3:9", text = "And the LORD God called unto Adam, and said unto him, Where art thou?" },
+  { id = "cd-3-10", layer = "scripture", ref = "Genesis 3:10", text = "And he said, I heard thy voice in the garden, and I was afraid, because I was naked; and I hid myself." },
+  { id = "cd-3-11", layer = "scripture", ref = "Genesis 3:11", text = "And he said, Who told thee that thou wast naked? Hast thou eaten of the tree, whereof I commanded thee that thou shouldest not eat?" },
+  { id = "cd-3-12", layer = "scripture", ref = "Genesis 3:12", text = "And the man said, The woman whom thou gavest to be with me, she gave me of the tree, and I did eat." },
+  { id = "cd-3-13", layer = "scripture", ref = "Genesis 3:13", text = "And the LORD God said unto the woman, What is this that thou hast done? And the woman said, The serpent beguiled me, and I did eat." },
+  { id = "cd-3-14", layer = "scripture", ref = "Genesis 3:14-15", text = "And the LORD God said unto the serpent, Because thou hast done this, thou art cursed above all cattle, and above every beast of the field; upon thy belly shalt thou go, and dust shalt thou eat all the days of thy life: And I will put enmity between thee and the woman, and between thy seed and her seed; it shall bruise thy head, and thou shalt bruise his heel." },
+  { id = "cd-3-16", layer = "scripture", ref = "Genesis 3:16", text = "Unto the woman he said, I will greatly multiply thy sorrow and thy conception; in sorrow thou shalt bring forth children; and thy desire shall be to thy husband, and he shall rule over thee." },
+  { id = "cd-3-17", layer = "scripture", ref = "Genesis 3:17-19", text = "And unto Adam he said, Because thou hast hearkened unto the voice of thy wife, and hast eaten of the tree, of which I commanded thee, saying, Thou shalt not eat of it: cursed is the ground for thy sake; in sorrow shalt thou eat of it all the days of thy life; Thorns also and thistles shall it bring forth to thee; and thou shalt eat the herb of the field; In the sweat of thy face shalt thou eat bread, till thou return unto the ground; for out of it wast thou taken: for dust thou art, and unto dust shalt thou return." },
+  { id = "cd-3-20", layer = "retelling", ref = "Genesis 3:20", text = "Adam called his wife Eve, because she was the mother of all living." },
+  { id = "cd-3-21", layer = "retelling", ref = "Genesis 3:21", text = "The LORD God made coats of skins for Adam and his wife, and clothed them." },
+]
+marks = [
+  { id = "m-cool", label = "A voice in the cool of the day", line = "cd-3-8" },
+  { id = "m-where", label = "Where art thou?", line = "cd-3-9" },
+  { id = "m-dust-return", label = "Unto dust shalt thou return", line = "cd-3-17" },
+  { id = "m-eve", label = "Eve, mother of all living", line = "cd-3-20" },
+]
+
+# ---------------------------------------------------------------------------
+[[scenes]]
+id = "gate"
+title = "The gate"
+intro = [
+  { id = "gt-morning", layer = "daily_life", text = "Morning. You stand among the trees on the east side of the garden." },
+]
+event = [
+  { id = "gt-3-22", layer = "scripture", ref = "Genesis 3:22", text = "And the LORD God said, Behold, the man is become as one of us, to know good and evil: and now, lest he put forth his hand, and take also of the tree of life, and eat, and live for ever:" },
+  { id = "gt-3-23", layer = "retelling", ref = "Genesis 3:23", text = "So the LORD God sent the man out of the garden of Eden, to till the ground from which he was taken." },
+  { id = "gt-walk", layer = "daily_life", text = "The man goes out of the garden. You stay among the trees and watch." },
+  { id = "gt-3-24", layer = "scripture", ref = "Genesis 3:24", text = "So he drove out the man; and he placed at the east of the garden of Eden Cherubims, and a flaming sword which turned every way, to keep the way of the tree of life." },
+  { id = "gt-night", layer = "daily_life", text = "Night comes to the garden. Far off to the east, a light keeps turning." },
+]
+marks = [
+  { id = "m-sword", label = "Cherubims and a flaming sword at the east", line = "gt-3-24" },
+]
+
+# ---------------------------------------------------------------------------
+[retell]
+teller = "The old woman"
+listener = "The child"
+intro = [
+  { id = "rt-fire", layer = "daily_life", text = "The fire is low. The child is still awake, and asks to hear it once more. You are the old woman now, and you tell it back." },
+]
+
+[[retell.cards]]
+id = "c-days"
+kind = "order"
+prompt = "Put the days of making in order."
+hint = "What came on the very first day, before anything else could be seen?"
+items = [
+  { text = "Light, divided from darkness", line = "ft-1-3" },
+  { text = "A firmament dividing the waters", line = "ft-1-6" },
+  { text = "Dry land, grass, and fruit trees", line = "ft-1-9" },
+  { text = "The greater and lesser lights, and the stars", line = "ft-1-14" },
+  { text = "Creatures of the waters, and birds", line = "ft-1-20" },
+  { text = "Cattle, creeping things, and beasts of the earth", line = "ft-1-24" },
+]
+
+[[retell.cards]]
+id = "c-food"
+kind = "pick"
+prompt = "What was given to every beast for food?"
+hint = "What did the beasts eat in the meadow?"
+options = [
+  { text = "Other beasts" },
+  { text = "Every green herb", correct = true, line = "ft-1-30" },
+  { text = "The fish of the sea" },
+  { text = "Fruit from the middle of the garden" },
+]
+
+[[retell.cards]]
+id = "c-dust"
+kind = "pick"
+prompt = "What was the man formed from?"
+hint = "What lies under your feet everywhere you walk?"
+options = [
+  { text = "Clay from the riverbank" },
+  { text = "A rib" },
+  { text = "The dust of the ground", correct = true, line = "gp-2-7" },
+  { text = "The light of the first day" },
+]
+
+[[retell.cards]]
+id = "c-rivers"
+kind = "pick"
+prompt = "Into how many heads did the river out of Eden part?"
+hint = "Count the names: Pison, Gihon, Hiddekel, and one more."
+options = [
+  { text = "Two" },
+  { text = "Four", correct = true, line = "gp-2-10" },
+  { text = "Seven" },
+  { text = "Twelve" },
+]
+
+[[retell.cards]]
+id = "c-command"
+kind = "pick"
+prompt = "Which tree was the man told not to eat from?"
+hint = "He could eat freely from every tree but one. Which one?"
+options = [
+  { text = "The tree of life" },
+  { text = "Every tree in the garden" },
+  { text = "The tree of the knowledge of good and evil", correct = true, line = "gp-2-16" },
+  { text = "The fig tree" },
+]
+
+[[retell.cards]]
+id = "c-rib"
+kind = "pick"
+prompt = "What did the LORD God make the woman from?"
+hint = "What did he take while the man was in a deep sleep?"
+options = [
+  { text = "The dust of the ground" },
+  { text = "One of the man's ribs", correct = true, line = "ds-2-22" },
+  { text = "The breath of life" },
+  { text = "A branch of the tree of life" },
+]
+
+[[retell.cards]]
+id = "c-serpent"
+kind = "pick"
+prompt = "How does the story describe the serpent?"
+hint = "The story compares it with every other beast of the field."
+options = [
+  { text = "The most beautiful beast" },
+  { text = "The largest beast of the field" },
+  { text = "More subtil than any beast of the field", correct = true, line = "sp-3-1" },
+  { text = "The oldest of the beasts" },
+]
+
+[[retell.cards]]
+id = "c-events"
+kind = "order"
+prompt = "Put these in order."
+hint = "Who was in the garden before the beasts were brought to be named?"
+items = [
+  { text = "The man is formed from the dust", line = "gp-2-7" },
+  { text = "The beasts are brought to the man to be named", line = "nm-2-19" },
+  { text = "The woman is made from a rib", line = "ds-2-22" },
+  { text = "The fruit is eaten", line = "sp-3-6" },
+  { text = "The man is sent out of the garden", line = "gt-3-23" },
+]
+
+[[retell.cards]]
+id = "c-fig"
+kind = "pick"
+prompt = "What did they sew together after their eyes were opened?"
+hint = "Which tree's leaves did they use?"
+options = [
+  { text = "Coats of skins" },
+  { text = "Palm branches" },
+  { text = "Fig leaves", correct = true, line = "sp-3-7" },
+  { text = "Grass from the meadow" },
+]
+
+[[retell.cards]]
+id = "c-cool"
+kind = "pick"
+prompt = "When did they hear the voice of the LORD God in the garden?"
+hint = "Remember how the light and the air changed."
+options = [
+  { text = "At midnight" },
+  { text = "In the cool of the day", correct = true, line = "cd-3-8" },
+  { text = "At sunrise" },
+  { text = "On the seventh day" },
+]
+
+[[retell.cards]]
+id = "c-eve"
+kind = "pick"
+prompt = "Why did Adam call his wife Eve?"
+hint = "The name is about who she would become."
+options = [
+  { text = "Because she was made last" },
+  { text = "Because she was the mother of all living", correct = true, line = "cd-3-20" },
+  { text = "Because she was taken out of the dust" },
+  { text = "Because the serpent named her" },
+]
+
+[[retell.cards]]
+id = "c-guard"
+kind = "pick"
+prompt = "What was placed at the east of the garden?"
+hint = "Something kept the way of the tree of life, turning every way."
+options = [
+  { text = "A wall of stone" },
+  { text = "A lion" },
+  { text = "Cherubims, and a flaming sword", correct = true, line = "gt-3-24" },
+  { text = "A river of fire" },
+]

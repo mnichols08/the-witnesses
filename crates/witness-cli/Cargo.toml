@@ -1,0 +1,16 @@
+[package]
+name = "witness-cli"
+description = "Terminal player and chapter checker for The Witnesses"
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+authors.workspace = true
+
+[[bin]]
+name = "witness"
+path = "src/main.rs"
+
+[dependencies]
+witness-chapter.workspace = true
+witness-source.workspace = true
+witness-text.workspace = true

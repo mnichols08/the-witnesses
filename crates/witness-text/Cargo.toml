@@ -1,0 +1,12 @@
+[package]
+name = "witness-text"
+description = "Text game engine for The Witnesses: commands in, structured output out"
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+authors.workspace = true
+
+[dependencies]
+serde.workspace = true
+witness-chapter.workspace = true
+witness-retell.workspace = true

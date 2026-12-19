@@ -1,0 +1,11 @@
+[package]
+name = "witness-chapter"
+description = "Chapter data format and accuracy checks for The Witnesses"
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+authors.workspace = true
+
+[dependencies]
+serde.workspace = true
+toml.workspace = true

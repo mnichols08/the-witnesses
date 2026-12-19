@@ -1,0 +1,128 @@
+// What each scene looks like, and how it changes as story lines play.
+// Art direction only: the words come from the chapter file. Rules from the
+// design doc: God is never shown (a voice is wind and light), angels are
+// light, and people are distant silhouettes with no faces.
+//
+// sceneState(sceneId, seen) is pure: `seen` is the set of line ids shown so far.
+
+const SCENES = {
+  'first-telling': { mode: 'campfire', sky: [] },
+  'garden-planted': { mode: 'campfire', sky: [] },
+  naming: {
+    mode: 'garden',
+    light: 'day',
+    lion: { x: 760, y: 470 },
+    actors: [{ id: 'man', kind: 'person', x: 430, y: 250 }],
+    animals: 'many',
+  },
+  'deep-sleep': {
+    mode: 'garden',
+    light: 'day',
+    lion: { x: 360, y: 300 },
+    actors: [{ id: 'man', kind: 'person', x: 470, y: 300, pose: 'lying' }],
+    animals: 'few',
+  },
+  serpent: {
+    mode: 'garden',
+    light: 'day',
+    lion: { x: 650, y: 420 },
+    actors: [
+      { id: 'woman', kind: 'person', x: 490, y: 330 },
+      { id: 'man', kind: 'person', x: 560, y: 345 },
+    ],
+    animals: 'few',
+  },
+  'cool-of-day': {
+    mode: 'garden',
+    light: 'evening',
+    lion: { x: 380, y: 450 },
+    actors: [
+      { id: 'woman', kind: 'person', x: 470, y: 330, tint: 'fig' },
+      { id: 'man', kind: 'person', x: 540, y: 340, tint: 'fig' },
+    ],
+    animals: 'none',
+  },
+  gate: {
+    mode: 'garden',
+    light: 'morning',
+    lion: { x: 780, y: 250 },
+    actors: [{ id: 'man', kind: 'person', x: 520, y: 330, tint: 'skins' }],
+    animals: 'none',
+    eastTrees: true,
+  },
+};
+
+// Changes keyed by line id, applied in the order the lines were seen.
+const CUES = {
+  // The old woman's telling: a picture forms in the smoke above the fire.
+  'ft-1-1': { sky: ['earth'] },
+  'ft-1-2': { sky: ['deep'] },
+  'ft-1-3': { sky: ['light'] },
+  'ft-1-6': { sky: ['firmament'] },
+  'ft-1-9': { sky: ['land', 'plants'] },
+  'ft-1-14': { sky: ['sun', 'moon', 'stars'] },
+  'ft-1-20': { sky: ['fish', 'birds'] },
+  'ft-1-24': { sky: ['beasts'] },
+  'ft-1-27': { sky: ['people'] },
+  'ft-2-1': { sky: ['rest'] },
+  'gp-2-4': { sky: ['mist'] },
+  'gp-2-7': { sky: ['man'] },
+  'gp-2-8': { sky: ['garden'] },
+  'gp-2-9': { sky: ['two-trees'] },
+  'gp-2-10': { sky: ['four-rivers'] },
+  'gp-2-16': { sky: ['one-tree'] },
+  'gp-turn': { sky: ['lion'] },
+
+  // The garden, through the lion's eyes.
+  'nm-2-19': { gather: true },
+  'nm-walk': { lionTo: { x: 470, y: 290 } },
+  'ds-2-21': { glow: { x: 470, y: 300 } },
+  'ds-2-22': { add: { id: 'woman', kind: 'person', x: 510, y: 285 }, glow: null },
+  'ds-2-23': { set: { man: { pose: 'standing', y: 290 } } },
+  'sp-3-1': { serpent: { x: 525, y: 300 } },
+  'sp-3-6': { fruit: true },
+  'sp-3-7': { set: { man: { tint: 'fig' }, woman: { tint: 'fig' } } },
+  'cd-3-8': { wind: true, set: { man: { x: 150, y: 330 }, woman: { x: 185, y: 360 } } },
+  'cd-3-21': { set: { man: { tint: 'skins' }, woman: { tint: 'skins' } } },
+  'gt-3-23': { set: { man: { x: 1010, y: 300 } } },
+  'gt-3-24': { flame: { x: 925, y: 300 } },
+  'gt-night': { light: 'night' },
+};
+
+const clone = (v) => JSON.parse(JSON.stringify(v));
+
+export function sceneState(sceneId, seen = new Set()) {
+  const base = SCENES[sceneId];
+  if (!base) return { mode: 'blank' };
+  const state = { ...clone(base), sky: clone(base.sky ?? []), actors: clone(base.actors ?? []) };
+  state.effects = {};
+  for (const id of seen) {
+    const cue = CUES[id];
+    if (cue) applyCue(state, cue);
+  }
+  return state;
+}
+
+function applyCue(state, cue) {
+  if (cue.sky) state.sky.push(...cue.sky);
+  if (cue.add && !state.actors.some((a) => a.id === cue.add.id)) state.actors.push({ ...cue.add });
+  if (cue.set) {
+    for (const [id, change] of Object.entries(cue.set)) {
+      const actor = state.actors.find((a) => a.id === id);
+      if (actor) Object.assign(actor, change);
+    }
+  }
+  if (cue.light) state.light = cue.light;
+  if (cue.lionTo) state.lionTo = cue.lionTo;
+  for (const key of ['gather', 'glow', 'serpent', 'fruit', 'wind', 'flame']) {
+    if (key in cue) state.effects[key] = cue[key];
+  }
+}
+
+/** Scenes with a story told at the fire instead of a garden to roam. */
+export function isCampfire(sceneId) {
+  return SCENES[sceneId]?.mode === 'campfire';
+}
+
+export const SCENE_IDS = Object.keys(SCENES);
+export const CUE_IDS = Object.keys(CUES);

@@ -1,0 +1,12 @@
+[package]
+name = "witness-source"
+description = "Loads public-domain scripture text for The Witnesses' accuracy checks"
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+authors.workspace = true
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+witness-chapter.workspace = true

@@ -1,0 +1,609 @@
+// Canvas drawing. Every function draws in world units (960 x 600).
+// People are faceless silhouettes; God is never drawn; angels are light.
+
+import { WORLD } from './world.js';
+
+const TAU = Math.PI * 2;
+
+const GROUND = {
+  day: ['#8fb866', '#6f9a4c'],
+  morning: ['#a9c68a', '#7fa35e'],
+  evening: ['#b49a5e', '#7d7a43'],
+  night: ['#33453a', '#1f2c26'],
+};
+
+// ---------------------------------------------------------------- garden
+
+export function drawGarden(ctx, t, state) {
+  const light = state.light ?? 'day';
+  const [top, bottom] = GROUND[light] ?? GROUND.day;
+  const g = ctx.createLinearGradient(0, 0, 0, WORLD.height);
+  g.addColorStop(0, top);
+  g.addColorStop(1, bottom);
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, WORLD.width, WORLD.height);
+
+  drawMeadow(ctx);
+  drawRiver(ctx, t);
+  drawClearing(ctx);
+  drawOrchard(ctx, t);
+  if (state.eastTrees) drawEastTrees(ctx);
+}
+
+function drawMeadow(ctx) {
+  ctx.fillStyle = 'rgba(214, 230, 150, 0.25)';
+  ctx.beginPath();
+  ctx.ellipse(800, 490, 190, 110, 0, 0, TAU);
+  ctx.fill();
+  ctx.strokeStyle = 'rgba(60, 100, 40, 0.35)';
+  ctx.lineWidth = 1.5;
+  for (let i = 0; i < 60; i++) {
+    const x = 660 + ((i * 53) % 290);
+    const y = 400 + ((i * 37) % 180);
+    ctx.beginPath();
+    ctx.moveTo(x, y);
+    ctx.lineTo(x - 2, y - 7);
+    ctx.moveTo(x + 3, y);
+    ctx.lineTo(x + 4, y - 6);
+    ctx.stroke();
+  }
+}
+
+function riverPath(ctx, t, offset) {
+  ctx.beginPath();
+  ctx.moveTo(-10, 60 + offset);
+  for (let x = 0; x <= 690; x += 30) {
+    ctx.lineTo(x, 62 + offset + Math.sin(x / 70 + t * 0.6) * 6);
+  }
+}
+
+function drawRiver(ctx, t) {
+  ctx.lineCap = 'round';
+  ctx.lineJoin = 'round';
+  // The river out of Eden, then its four heads (Genesis 2:10).
+  const heads = [
+    [[690, 62], [770, 30], [830, -10]],
+    [[690, 62], [800, 55], [970, 20]],
+    [[690, 62], [820, 95], [970, 120]],
+    [[690, 62], [760, 120], [860, 140], [970, 175]],
+  ];
+  for (const [width, color] of [[46, '#4a86b8'], [30, '#6aa8d8']]) {
+    ctx.strokeStyle = color;
+    ctx.lineWidth = width;
+    riverPath(ctx, t, 0);
+    ctx.stroke();
+    ctx.lineWidth = width * 0.55;
+    for (const head of heads) {
+      ctx.beginPath();
+      ctx.moveTo(head[0][0], head[0][1]);
+      for (const [x, y] of head.slice(1)) ctx.lineTo(x, y);
+      ctx.stroke();
+    }
+  }
+  ctx.strokeStyle = 'rgba(255,255,255,0.35)';
+  ctx.lineWidth = 2;
+  for (let i = 0; i < 9; i++) {
+    const x = ((i * 83 + t * 28) % 700) - 10;
+    ctx.beginPath();
+    ctx.moveTo(x, 58 + Math.sin(i) * 6);
+    ctx.lineTo(x + 18, 58 + Math.sin(i) * 6);
+    ctx.stroke();
+  }
+}
+
+function drawClearing(ctx) {
+  ctx.fillStyle = 'rgba(240, 230, 170, 0.28)';
+  ctx.beginPath();
+  ctx.arc(520, 330, 95, 0, TAU);
+  ctx.fill();
+  // The two trees in the midst of the garden (Genesis 2:9), apart from the rest.
+  drawTree(ctx, 485, 320, 34, '#5f9e45', '#e8c45a');
+  drawTree(ctx, 560, 335, 34, '#3f6b47', '#c9654a');
+}
+
+function drawOrchard(ctx, t) {
+  for (let row = 0; row < 4; row++) {
+    for (let col = 0; col < 3; col++) {
+      const x = 60 + col * 95 + (row % 2) * 40;
+      const y = 210 + row * 100;
+      drawTree(ctx, x, y, 28 + ((row + col) % 2) * 4, '#4f8a3c', '#d9534f', t + row);
+    }
+  }
+}
+
+function drawEastTrees(ctx) {
+  for (const [x, y] of [[700, 180], [760, 200], [830, 190], [720, 270], [860, 260], [800, 320]]) {
+    drawTree(ctx, x, y, 26, '#4a7f3a', null);
+  }
+}
+
+export function drawTree(ctx, x, y, r, leaf, fruit, sway = 0) {
+  ctx.fillStyle = 'rgba(0,0,0,0.18)';
+  ctx.beginPath();
+  ctx.ellipse(x + 6, y + r * 0.9, r * 0.9, r * 0.35, 0, 0, TAU);
+  ctx.fill();
+  ctx.fillStyle = '#6b4a2b';
+  ctx.fillRect(x - 4, y, 8, r * 0.8);
+  ctx.fillStyle = leaf;
+  ctx.beginPath();
+  ctx.arc(x, y - r * 0.2, r, 0, TAU);
+  ctx.fill();
+  ctx.fillStyle = 'rgba(255,255,255,0.12)';
+  ctx.beginPath();
+  ctx.arc(x - r * 0.3, y - r * 0.5, r * 0.45, 0, TAU);
+  ctx.fill();
+  if (fruit) {
+    ctx.fillStyle = fruit;
+    for (let i = 0; i < 5; i++) {
+      const a = i * 1.3 + Math.sin(sway) * 0.02;
+      ctx.beginPath();
+      ctx.arc(x + Math.cos(a) * r * 0.6, y - r * 0.2 + Math.sin(a) * r * 0.6, 3.2, 0, TAU);
+      ctx.fill();
+    }
+  }
+}
+
+export function drawLightOverlay(ctx, light) {
+  const tints = {
+    evening: 'rgba(255, 140, 50, 0.18)',
+    night: 'rgba(10, 20, 50, 0.55)',
+    morning: 'rgba(255, 250, 220, 0.12)',
+  };
+  if (!tints[light]) return;
+  ctx.fillStyle = tints[light];
+  ctx.fillRect(0, 0, WORLD.width, WORLD.height);
+}
+
+// ------------------------------------------------------------- creatures
+
+/** The lion. `pose` is walk, rest, drink or roar. */
+export function drawLion(ctx, lion, t) {
+  const { x, y, facing = 1, pose = 'walk', moving } = lion;
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.scale(facing, 1);
+  const bob = moving ? Math.sin(t * 12) * 1.5 : 0;
+
+  ctx.fillStyle = 'rgba(0,0,0,0.2)';
+  ctx.beginPath();
+  ctx.ellipse(0, 12, 26, 7, 0, 0, TAU);
+  ctx.fill();
+
+  if (pose === 'rest') {
+    ctx.fillStyle = '#d9a441';
+    ctx.beginPath();
+    ctx.ellipse(-2, 4, 26, 11, 0, 0, TAU);
+    ctx.fill();
+    drawLionHead(ctx, 20, 0, 0);
+  } else {
+    // legs
+    ctx.strokeStyle = '#b8862f';
+    ctx.lineWidth = 5;
+    ctx.lineCap = 'round';
+    const step = moving ? Math.sin(t * 12) * 4 : 0;
+    for (const [lx, s] of [[-14, step], [-6, -step], [8, -step], [15, step]]) {
+      ctx.beginPath();
+      ctx.moveTo(lx, 0 + bob);
+      ctx.lineTo(lx + s, 12);
+      ctx.stroke();
+    }
+    ctx.fillStyle = '#d9a441';
+    ctx.beginPath();
+    ctx.ellipse(0, -4 + bob, 22, 11, 0, 0, TAU);
+    ctx.fill();
+    const headDrop = pose === 'drink' ? 10 : 0;
+    drawLionHead(ctx, 20, -12 + bob + headDrop, headDrop);
+  }
+  // tail
+  ctx.strokeStyle = '#b8862f';
+  ctx.lineWidth = 3;
+  ctx.beginPath();
+  ctx.moveTo(-20, -6 + bob);
+  ctx.quadraticCurveTo(-34, -10 + Math.sin(t * 3) * 6, -32, -20);
+  ctx.stroke();
+  ctx.fillStyle = '#8a5a22';
+  ctx.beginPath();
+  ctx.arc(-32, -21, 3.5, 0, TAU);
+  ctx.fill();
+  ctx.restore();
+
+  if (pose === 'roar') {
+    ctx.strokeStyle = 'rgba(255,255,255,0.6)';
+    ctx.lineWidth = 2;
+    for (let i = 0; i < 3; i++) {
+      const r = 20 + ((t * 60 + i * 18) % 54);
+      ctx.globalAlpha = 1 - r / 74;
+      ctx.beginPath();
+      ctx.arc(x + facing * 26, y - 12, r, -0.6, 0.6);
+      ctx.stroke();
+    }
+    ctx.globalAlpha = 1;
+  }
+}
+
+function drawLionHead(ctx, x, y) {
+  ctx.fillStyle = '#a8682a';
+  ctx.beginPath();
+  ctx.arc(x, y, 13, 0, TAU);
+  ctx.fill();
+  ctx.fillStyle = '#e0b04f';
+  ctx.beginPath();
+  ctx.arc(x + 3, y + 1, 8, 0, TAU);
+  ctx.fill();
+  ctx.fillStyle = '#3a2410';
+  ctx.beginPath();
+  ctx.arc(x + 6, y - 2, 1.4, 0, TAU);
+  ctx.fill();
+}
+
+export function drawAnimal(ctx, a, t) {
+  const bob = a.moving ? Math.sin(t * 9 + a.seed) * 1 : 0;
+  ctx.save();
+  ctx.translate(a.x, a.y);
+  ctx.scale(a.facing ?? 1, 1);
+  if (a.kind === 'bird') {
+    ctx.strokeStyle = '#3d3d3d';
+    ctx.lineWidth = 2;
+    const flap = Math.sin(t * 10 + a.seed) * 4;
+    ctx.beginPath();
+    ctx.moveTo(-7, -flap);
+    ctx.quadraticCurveTo(-3, 0, 0, 0);
+    ctx.quadraticCurveTo(3, 0, 7, -flap);
+    ctx.stroke();
+  } else {
+    const big = a.kind === 'cow';
+    const body = big ? '#8a5a3c' : '#f1ede2';
+    const w = big ? 20 : 12;
+    ctx.fillStyle = 'rgba(0,0,0,0.18)';
+    ctx.beginPath();
+    ctx.ellipse(0, 9, w, 4, 0, 0, TAU);
+    ctx.fill();
+    ctx.strokeStyle = big ? '#5e3c27' : '#8b8577';
+    ctx.lineWidth = big ? 4 : 3;
+    for (const lx of [-w * 0.6, w * 0.5]) {
+      ctx.beginPath();
+      ctx.moveTo(lx, 0);
+      ctx.lineTo(lx, 9);
+      ctx.stroke();
+    }
+    ctx.fillStyle = body;
+    ctx.beginPath();
+    ctx.ellipse(0, -2 + bob, w, w * 0.55, 0, 0, TAU);
+    ctx.fill();
+    ctx.beginPath();
+    ctx.arc(w * 0.95, -6 + bob, big ? 7 : 5, 0, TAU);
+    ctx.fill();
+  }
+  ctx.restore();
+}
+
+/** A faceless figure seen from a distance. */
+export function drawPerson(ctx, p, t) {
+  const alpha = p.alpha ?? 0.9;
+  ctx.save();
+  ctx.globalAlpha = alpha;
+  ctx.translate(p.x, p.y);
+  const body = p.tint === 'skins' ? '#7a5636' : '#4a4038';
+  ctx.fillStyle = 'rgba(0,0,0,0.2)';
+  ctx.beginPath();
+  ctx.ellipse(0, 22, 12, 4, 0, 0, TAU);
+  ctx.fill();
+  if (p.pose === 'lying') {
+    ctx.fillStyle = body;
+    ctx.beginPath();
+    ctx.ellipse(0, 14, 24, 7, 0, 0, TAU);
+    ctx.fill();
+    ctx.beginPath();
+    ctx.arc(-26, 12, 7, 0, TAU);
+    ctx.fill();
+  } else {
+    const sway = Math.sin(t * 2 + p.x) * 0.6;
+    ctx.fillStyle = body;
+    ctx.beginPath();
+    ctx.moveTo(-8, 22);
+    ctx.lineTo(-6 + sway, -6);
+    ctx.lineTo(6 + sway, -6);
+    ctx.lineTo(8, 22);
+    ctx.closePath();
+    ctx.fill();
+    ctx.beginPath();
+    ctx.arc(sway, -14, 7, 0, TAU);
+    ctx.fill();
+    if (p.tint === 'fig') {
+      ctx.fillStyle = '#4f7d3a';
+      ctx.fillRect(-8, 6, 16, 8);
+    }
+  }
+  ctx.restore();
+}
+
+// --------------------------------------------------------------- effects
+
+export function drawEffects(ctx, t, effects, actors) {
+  if (effects.glow) {
+    const { x, y } = effects.glow;
+    const g = ctx.createRadialGradient(x, y, 4, x, y, 70);
+    g.addColorStop(0, 'rgba(255,255,240,0.65)');
+    g.addColorStop(1, 'rgba(255,255,240,0)');
+    ctx.fillStyle = g;
+    ctx.fillRect(x - 70, y - 70, 140, 140);
+  }
+  if (effects.serpent) drawSerpent(ctx, t, effects.serpent);
+  if (effects.fruit) {
+    const holder = actors.find((a) => a.id === 'man') ?? actors[0];
+    if (holder) {
+      ctx.fillStyle = '#e07a3a';
+      ctx.beginPath();
+      ctx.arc(holder.x + 9, holder.y + 2, 3.5, 0, TAU);
+      ctx.fill();
+    }
+  }
+  if (effects.wind) drawWind(ctx, t);
+  if (effects.flame) drawFlame(ctx, t, effects.flame);
+}
+
+function drawSerpent(ctx, t, { x, y }) {
+  ctx.strokeStyle = '#5a6b2a';
+  ctx.lineWidth = 5;
+  ctx.lineCap = 'round';
+  ctx.beginPath();
+  for (let i = 0; i <= 20; i++) {
+    const px = x - 40 + i * 3;
+    const py = y + 30 + Math.sin(i * 0.7 + t * 3) * 5;
+    if (i === 0) ctx.moveTo(px, py);
+    else ctx.lineTo(px, py);
+  }
+  ctx.stroke();
+}
+
+/** The voice in the cool of the day (Genesis 3:8): moving wind and light, no figure. */
+function drawWind(ctx, t) {
+  ctx.strokeStyle = 'rgba(255, 245, 210, 0.45)';
+  ctx.lineWidth = 2;
+  for (let i = 0; i < 12; i++) {
+    const x = ((t * 90 + i * 97) % 1100) - 70;
+    const y = 120 + ((i * 61) % 420);
+    ctx.beginPath();
+    ctx.moveTo(x, y);
+    ctx.bezierCurveTo(x + 20, y - 8, x + 40, y + 8, x + 70, y);
+    ctx.stroke();
+  }
+}
+
+/** Cherubims and a flaming sword which turned every way (Genesis 3:24): light only. */
+function drawFlame(ctx, t, { x, y }) {
+  for (const dy of [-70, 70]) {
+    const g = ctx.createRadialGradient(x, y + dy, 2, x, y + dy, 34);
+    g.addColorStop(0, 'rgba(255,255,255,0.9)');
+    g.addColorStop(1, 'rgba(255,255,255,0)');
+    ctx.fillStyle = g;
+    ctx.fillRect(x - 34, y + dy - 34, 68, 68);
+  }
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.rotate(t * 2.5);
+  for (let i = 0; i < 2; i++) {
+    ctx.rotate(Math.PI);
+    const g = ctx.createLinearGradient(0, 0, 48, 0);
+    g.addColorStop(0, 'rgba(255,240,180,0.95)');
+    g.addColorStop(1, 'rgba(255,120,30,0)');
+    ctx.fillStyle = g;
+    ctx.beginPath();
+    ctx.moveTo(0, -5);
+    ctx.lineTo(48, 0);
+    ctx.lineTo(0, 5);
+    ctx.fill();
+  }
+  ctx.restore();
+}
+
+// -------------------------------------------------------------- campfire
+
+const STARS = Array.from({ length: 70 }, (_, i) => ({
+  x: (i * 137.5) % WORLD.width,
+  y: (i * 71.3) % 300,
+  r: 0.6 + ((i * 7) % 3) * 0.5,
+}));
+
+export function drawCampfire(ctx, t, state) {
+  const sky = ctx.createLinearGradient(0, 0, 0, WORLD.height);
+  sky.addColorStop(0, '#0c1224');
+  sky.addColorStop(0.7, '#1c2238');
+  sky.addColorStop(1, '#2a2218');
+  ctx.fillStyle = sky;
+  ctx.fillRect(0, 0, WORLD.width, WORLD.height);
+  for (const s of STARS) {
+    ctx.fillStyle = `rgba(255,255,255,${0.4 + 0.4 * Math.sin(t + s.x)})`;
+    ctx.beginPath();
+    ctx.arc(s.x, s.y, s.r, 0, TAU);
+    ctx.fill();
+  }
+  ctx.fillStyle = '#1a140e';
+  ctx.fillRect(0, 500, WORLD.width, 100);
+  // tents
+  ctx.fillStyle = '#2b2219';
+  for (const [x, w] of [[90, 150], [760, 170]]) {
+    ctx.beginPath();
+    ctx.moveTo(x, 505);
+    ctx.lineTo(x + w / 2, 420);
+    ctx.lineTo(x + w, 505);
+    ctx.fill();
+  }
+  drawVision(ctx, t, state.sky ?? []);
+  drawFire(ctx, t, 480, 500);
+  drawSitting(ctx, 395, 500, 1.0, true);
+  drawSitting(ctx, 565, 505, 0.72, false);
+}
+
+function drawFire(ctx, t, x, y) {
+  const glow = ctx.createRadialGradient(x, y, 5, x, y, 180);
+  glow.addColorStop(0, 'rgba(255,160,60,0.45)');
+  glow.addColorStop(1, 'rgba(255,160,60,0)');
+  ctx.fillStyle = glow;
+  ctx.fillRect(x - 180, y - 180, 360, 360);
+  for (let i = 0; i < 3; i++) {
+    const h = 34 + Math.sin(t * 9 + i * 2) * 8 - i * 8;
+    ctx.fillStyle = ['#ff8a2a', '#ffb347', '#ffe08a'][i];
+    ctx.beginPath();
+    ctx.moveTo(x - 16 + i * 5, y);
+    ctx.quadraticCurveTo(x + Math.sin(t * 7 + i) * 6, y - h * 1.4, x + 16 - i * 5, y);
+    ctx.fill();
+  }
+  ctx.strokeStyle = '#3b2615';
+  ctx.lineWidth = 6;
+  ctx.beginPath();
+  ctx.moveTo(x - 24, y + 6);
+  ctx.lineTo(x + 24, y - 2);
+  ctx.moveTo(x - 22, y - 2);
+  ctx.lineTo(x + 22, y + 6);
+  ctx.stroke();
+}
+
+function drawSitting(ctx, x, y, s, bent) {
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.scale(s, s);
+  ctx.fillStyle = '#0d0a08';
+  ctx.beginPath();
+  ctx.moveTo(-26, 0);
+  ctx.quadraticCurveTo(-24, -44, bent ? -4 : 0, -52);
+  ctx.quadraticCurveTo(22, -40, 24, 0);
+  ctx.fill();
+  ctx.beginPath();
+  ctx.arc(bent ? 4 : 0, -62, 12, 0, TAU);
+  ctx.fill();
+  ctx.restore();
+}
+
+/** The picture that forms in the smoke as the old woman speaks. */
+function drawVision(ctx, t, items) {
+  if (!items.length) return;
+  const has = (k) => items.includes(k);
+  const cx = 480;
+  const cy = 230;
+  const r = 175;
+  ctx.save();
+  ctx.beginPath();
+  ctx.arc(cx, cy, r, 0, TAU);
+  ctx.clip();
+  const haze = ctx.createRadialGradient(cx, cy, 20, cx, cy, r);
+  haze.addColorStop(0, 'rgba(200,190,170,0.22)');
+  haze.addColorStop(1, 'rgba(200,190,170,0)');
+  ctx.fillStyle = haze;
+  ctx.fillRect(cx - r, cy - r, r * 2, r * 2);
+
+  if (has('light') || has('firmament')) {
+    const g = ctx.createRadialGradient(cx, cy - 40, 10, cx, cy - 40, r);
+    g.addColorStop(0, has('firmament') ? 'rgba(150,190,230,0.55)' : 'rgba(255,250,220,0.6)');
+    g.addColorStop(1, 'rgba(255,250,220,0)');
+    ctx.fillStyle = g;
+    ctx.fillRect(cx - r, cy - r, r * 2, r * 2);
+  }
+  if (has('deep') || has('fish')) {
+    ctx.strokeStyle = 'rgba(120,160,200,0.6)';
+    ctx.lineWidth = 3;
+    for (let i = 0; i < 4; i++) {
+      ctx.beginPath();
+      for (let x = cx - r; x <= cx + r; x += 12) {
+        const y = cy + 70 + i * 14 + Math.sin(x / 20 + t + i) * 4;
+        if (x === cx - r) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+    }
+  }
+  if (has('land') || has('garden') || has('mist')) {
+    ctx.fillStyle = 'rgba(110,130,70,0.75)';
+    ctx.beginPath();
+    ctx.moveTo(cx - r, cy + 70);
+    ctx.quadraticCurveTo(cx - 40, cy + 10, cx + 60, cy + 50);
+    ctx.quadraticCurveTo(cx + 120, cy + 70, cx + r, cy + 60);
+    ctx.lineTo(cx + r, cy + r);
+    ctx.lineTo(cx - r, cy + r);
+    ctx.fill();
+  }
+  if (has('plants') || has('garden')) {
+    for (let i = 0; i < 7; i++) drawTree(ctx, cx - 120 + i * 40, cy + 45 - (i % 2) * 10, 9, 'rgba(70,120,60,0.85)', null);
+  }
+  if (has('mist')) {
+    ctx.fillStyle = 'rgba(235,235,235,0.25)';
+    ctx.fillRect(cx - r, cy + 20, r * 2, 70);
+  }
+  if (has('sun')) {
+    ctx.fillStyle = 'rgba(255,210,90,0.9)';
+    ctx.beginPath();
+    ctx.arc(cx - 90, cy - 80, 22, 0, TAU);
+    ctx.fill();
+  }
+  if (has('moon')) {
+    ctx.fillStyle = 'rgba(235,235,220,0.85)';
+    ctx.beginPath();
+    ctx.arc(cx + 95, cy - 85, 13, 0, TAU);
+    ctx.fill();
+  }
+  if (has('stars')) {
+    ctx.fillStyle = 'rgba(255,255,255,0.8)';
+    for (let i = 0; i < 14; i++) {
+      ctx.beginPath();
+      ctx.arc(cx - 140 + ((i * 47) % 280), cy - 130 + ((i * 29) % 60), 1.4, 0, TAU);
+      ctx.fill();
+    }
+  }
+  if (has('birds')) {
+    ctx.strokeStyle = 'rgba(30,30,30,0.7)';
+    ctx.lineWidth = 2;
+    for (let i = 0; i < 5; i++) {
+      const x = cx - 60 + i * 30 + Math.sin(t + i) * 5;
+      const y = cy - 30 - (i % 2) * 15;
+      ctx.beginPath();
+      ctx.moveTo(x - 6, y - 3);
+      ctx.lineTo(x, y);
+      ctx.lineTo(x + 6, y - 3);
+      ctx.stroke();
+    }
+  }
+  if (has('fish')) {
+    ctx.fillStyle = 'rgba(200,220,240,0.7)';
+    for (let i = 0; i < 4; i++) {
+      ctx.beginPath();
+      ctx.ellipse(cx - 100 + i * 70 + Math.sin(t + i) * 8, cy + 100, 8, 3.5, 0, 0, TAU);
+      ctx.fill();
+    }
+  }
+  if (has('beasts')) {
+    for (let i = 0; i < 3; i++) {
+      drawAnimal(ctx, { x: cx - 80 + i * 60, y: cy + 52, kind: i === 1 ? 'lamb' : 'cow', facing: 1, seed: i }, t);
+    }
+  }
+  if (has('people') || has('man')) {
+    drawPerson(ctx, { x: cx + 90, y: cy + 30, alpha: 0.85 }, t);
+    if (has('people')) drawPerson(ctx, { x: cx + 115, y: cy + 32, alpha: 0.85 }, t);
+  }
+  if (has('two-trees')) {
+    drawTree(ctx, cx - 25, cy + 5, 22, '#5f9e45', '#e8c45a');
+    drawTree(ctx, cx + 25, cy + 10, 22, '#3f6b47', '#c9654a');
+  }
+  if (has('one-tree')) {
+    ctx.strokeStyle = 'rgba(255,230,180,0.8)';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.arc(cx + 25, cy + 4, 32, 0, TAU);
+    ctx.stroke();
+  }
+  if (has('four-rivers')) {
+    ctx.strokeStyle = 'rgba(110,170,220,0.85)';
+    ctx.lineWidth = 4;
+    for (const a of [0.3, 1.2, 2.0, 2.9]) {
+      ctx.beginPath();
+      ctx.moveTo(cx, cy + 40);
+      ctx.lineTo(cx + Math.cos(a) * 150, cy + 40 + Math.sin(a) * 80);
+      ctx.stroke();
+    }
+  }
+  if (has('lion')) drawLion(ctx, { x: cx - 60, y: cy + 60, facing: 1, pose: 'walk' }, t);
+  if (has('rest')) {
+    ctx.fillStyle = 'rgba(255,230,180,0.12)';
+    ctx.fillRect(cx - r, cy - r, r * 2, r * 2);
+  }
+  ctx.restore();
+}

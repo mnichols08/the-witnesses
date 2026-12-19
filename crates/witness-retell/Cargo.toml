@@ -1,0 +1,10 @@
+[package]
+name = "witness-retell"
+description = "Campfire retell scoring and gentle hints for The Witnesses"
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+authors.workspace = true
+
+[dependencies]
+witness-chapter.workspace = true

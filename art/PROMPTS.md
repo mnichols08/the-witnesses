@@ -96,3 +96,67 @@ Small ground details on magenta, each 128x128, same style and scale:
 1. Save each image with the asset name above (`.jpg` or `.png`) in one folder.
 2. Add new names to `ART` in `tools/prepare_art.py` and `ART_NAMES` in `web/src/assets.js`.
 3. Run `python3 tools/prepare_art.py <folder>`.
+
+## Round 3: what is still drawn in code
+
+These replace the last shapes the game draws itself. Use the shared style block first, as before.
+
+### 9. Garden ground
+
+```text
+Asset: garden_ground, 1920x1200, NOT on magenta. The whole garden floor seen from above, as one painting, with NO trees, animals, people, paths or large rocks (the game places those as sprites). Positions are given as percent of width (x) and height (y):
+- A river enters at the left edge at y=10% and flows right in a gentle wave between y=8% and y=16%. At x=72%, y=10% it splits into four heads: one runs to the top edge at x=86%; one to the right edge at y=3%; one to the right edge at y=20%; one to the right edge at y=29%. Grassy banks with a thin line of damp earth; no reeds (the game adds them).
+- A circle of pale sunlit earth and short grass centred at x=54%, y=57%, radius about 13% of the width, with soft edges.
+- A lighter meadow with tiny wildflowers as a soft ellipse centred at x=83%, y=82%, about 21% wide and 20% tall (as radii).
+- Everything else is plain garden grass matching the reference grass tile.
+```
+
+### 10. The flaming sword
+
+```text
+Asset: flaming_sword, 8 frames on magenta, each 256x256. A single long blade made of flame, with no hilt, no hand and no figure, centred in the frame and turning: frame 1 points up, and each next frame rotates it 45 degrees clockwise, so the 8 frames make one full turn ("a flaming sword which turned every way", Genesis 3:24). White-gold core, orange edges, soft glow fading into the magenta. The cherubims are shown separately as plain light, so do not draw any angel, wings or face.
+```
+
+### 11. More lion poses
+
+```text
+Asset: lion_extra sprite sheet on magenta, each frame 256x256, the same lion as the reference sheet:
+Row 1: 2 frames facing right, head raised, mouth open in a calm roar (not aggressive, no teeth bared at anything).
+Row 2: 6-frame walk cycle seen from behind, walking up-screen (away from the viewer).
+Row 3: 6-frame walk cycle seen from the front, walking down-screen (toward the viewer).
+```
+
+### 12. The picture in the firelight
+
+The old woman's telling forms a picture in the night sky. Each layer is drawn alone, in the same place, so the game can add them one by one as she speaks.
+
+```text
+Asset: vision layers, each 800x800 on magenta. Every layer uses the same circular frame: a circle 760 pixels across, centred. Paint as if formed from smoke lit by a fire: soft, warm grey-gold, gentle, slightly dreamlike. Each layer contains ONLY its own element in its own place, so the layers stack cleanly in this order:
+- vision_deep: dark rolling waters across the lower half, with wind moving over them (Genesis 1:2). No figure and no face anywhere.
+- vision_light: a soft burst of light, upper centre.
+- vision_firmament: a band of sky blue dividing faint waters above from the waters below.
+- vision_land: dry land rising from the water in the lower third.
+- vision_plants: grass, seed plants and fruit trees on that land.
+- vision_lights: a large sun upper left, a smaller moon upper right, scattered stars.
+- vision_creatures: fish and one great whale in the water, birds in the sky.
+- vision_beasts: cattle, a creeping thing and wild beasts standing on the land.
+- vision_people: two tiny faceless silhouettes standing together on the land.
+Then a second set for the next telling, same frame:
+- vision_mist: white mist rising from bare ground (Genesis 2:6).
+- vision_man: one tiny faceless silhouette standing on the ground.
+- vision_garden: a small garden of trees.
+- vision_two_trees: two distinct trees at the centre, one broad with gold fruit, one taller with red-orange oval fruit.
+- vision_rivers: one river from the centre parting into four heads.
+- vision_lion: a small lion standing in the garden.
+```
+
+### 13. Title, sharing and icons
+
+```text
+Assets:
+- title_art, 1600x900, NOT on magenta: the garden at dawn seen from a distance, a river, scattered trees, and a lion resting in the grass. No people. Keep the left third calm and simple, because the game sets the title text there. No text in the image.
+- social_preview, 1200x630, NOT on magenta: the same scene, cropped for a link preview. No text.
+- app_icon, 1024x1024, NOT on magenta: a lion's head in profile facing right, on a warm amber circle, simple enough to read at 32x32.
+- heirloom_lamp, 512x512 on magenta: a small ancient clay oil lamp, as used in the ancient Near East (a shallow bowl pinched into a spout), with a few small scratched tally marks on its side. Later chapters add a mark for each teller.
+- parchment, 512x512, NOT on magenta, seamless tile: warm old parchment for the retell cards and the codex.
+```

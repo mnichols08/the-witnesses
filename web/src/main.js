@@ -15,6 +15,7 @@ import {
 } from './draw.js';
 import { drawLand, propSprites, drawWeather, drawPlayer, playerBounds } from './land.js';
 import { drawBeast } from './kit/creatures.js';
+import { drawBackdrop } from './kit/backdrop.js';
 import { loadArt } from './assets.js';
 import { Sound } from './audio.js';
 import { SOUND_FILES, riverGain } from './sounds.js';
@@ -645,7 +646,7 @@ function draw(t) {
   } else {
     const garden = scene.mode === 'garden';
     if (garden) drawGarden(ctx, t, scene);
-    else drawLand(ctx, t, scene);
+    else if (scene.backdrop === false || !drawBackdrop(ctx, s.view?.scene?.id, WORLD.width, WORLD.height)) drawLand(ctx, t, scene);
     const animals = s.animals.filter((a) => !a.gone);
     const ground = animals.filter((a) => a.kind !== 'bird');
     const kind = playerKind();

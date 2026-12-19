@@ -103,6 +103,8 @@ These replace the last shapes the game draws itself. Use the shared style block 
 
 ### 9. Garden ground
 
+Status: still needed. The first try came back as a small portrait GIF (380x508); the game needs a still landscape image at 1920x1200. Add this line to the prompt: "Output a single still PNG, landscape, exactly 1920 pixels wide and 1200 pixels tall. Not a GIF, not portrait."
+
 ```text
 Asset: garden_ground, 1920x1200, NOT on magenta. The whole garden floor seen from above, as one painting, with NO trees, animals, people, paths or large rocks (the game places those as sprites). Positions are given as percent of width (x) and height (y):
 - A river enters at the left edge at y=10% and flows right in a gentle wave between y=8% and y=16%. At x=72%, y=10% it splits into four heads: one runs to the top edge at x=86%; one to the right edge at y=3%; one to the right edge at y=20%; one to the right edge at y=29%. Grassy banks with a thin line of damp earth; no reeds (the game adds them).

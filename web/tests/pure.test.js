@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 
 import { regionAt, clamp, stepToward, keyDirection, toWorld, rng, BOUNDS } from '../src/world.js';
 import { readable, lineIds, pages } from '../src/story.js';
-import { sceneState, isCampfire, SCENE_IDS, CUE_IDS } from '../src/cues.js';
+import { sceneState, isCampfire, visionLayer, VISION_LAYER_NAMES, SCENE_IDS, CUE_IDS } from '../src/cues.js';
 
 const chapter = readFileSync(new URL('../../chapters/01-eden.toml', import.meta.url), 'utf8');
 
@@ -72,4 +72,14 @@ test('every art file in the manifest exists', () => {
   for (const file of Object.values(manifest)) {
     assert.ok(readFileSync(new URL(file, dir)).length > 0, file);
   }
+});
+
+test('the firelight picture follows the newest part of the telling', () => {
+  assert.equal(visionLayer([]), null);
+  assert.equal(visionLayer(['earth', 'deep', 'light']), 'vision_light');
+  assert.equal(visionLayer(['sun', 'moon', 'stars']), 'vision_lights');
+  assert.equal(visionLayer(['two-trees', 'four-rivers', 'one-tree']), 'vision_two_trees');
+  assert.equal(visionLayer(['people', 'rest']), 'vision_people');
+  const manifest = JSON.parse(readFileSync(new URL('../assets/manifest.json', import.meta.url), 'utf8'));
+  for (const name of VISION_LAYER_NAMES) assert.ok(manifest[name], `${name} in manifest`);
 });

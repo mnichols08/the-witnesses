@@ -269,6 +269,10 @@ function showCodex(outputs) {
     el('h2', { text: 'Codex unlocked' }),
     el('p', { text: 'You told the whole story back to the child.' }),
     ...notes.map(itemNode),
+    el('figure', { class: 'lamp' }, [
+      el('img', { src: 'assets/heirloom_lamp.png', alt: 'A small clay oil lamp with one scratched mark' }),
+      el('figcaption', { text: "The old woman scratches one mark on her lamp. It will pass down with the story, and every teller after her will add one." }),
+    ]),
     el('h3', { text: 'Hebrew words' }),
     el('div', { class: 'words' }, words.map(wordNode)),
     el('p', { class: 'note', text: 'These words still await review by a Hebrew scholar.' }),
@@ -287,6 +291,7 @@ function showCodex(outputs) {
 function update(dt, now) {
   if (!s.scene || s.scene.mode !== 'garden') return;
   const lion = s.lion;
+  const before = { x: lion.x, y: lion.y };
   const dir = keyDirection(s.keys);
   let moving = false;
   if (dir.x || dir.y) {
@@ -303,6 +308,7 @@ function update(dt, now) {
     if (!moving) s.target = null;
   }
   lion.moving = moving;
+  lion.heading = headingOf(lion.x - before.x, lion.y - before.y, lion.heading);
   if (moving) lion.poseUntil = 0;
   if (now > lion.poseUntil) lion.pose = 'walk';
 
@@ -314,6 +320,13 @@ function update(dt, now) {
     Object.assign(a, p);
   }
   updateAnimals(dt);
+}
+
+/** Which way the lion is walking: up or down the screen, or sideways. */
+function headingOf(dx, dy, previous = 'side') {
+  if (!dx && !dy) return previous;
+  if (Math.abs(dy) > Math.abs(dx) * 1.2) return dy < 0 ? 'up' : 'down';
+  return 'side';
 }
 
 function checkRegion() {

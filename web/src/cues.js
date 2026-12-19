@@ -126,3 +126,38 @@ export function isCampfire(sceneId) {
 
 export const SCENE_IDS = Object.keys(SCENES);
 export const CUE_IDS = Object.keys(CUES);
+
+// The painted picture for each part of the telling. When several have been
+// told, the newest one shows.
+const VISION_LAYERS = {
+  earth: 'vision_deep',
+  deep: 'vision_deep',
+  light: 'vision_light',
+  firmament: 'vision_firmament',
+  land: 'vision_land',
+  plants: 'vision_plants',
+  sun: 'vision_lights',
+  moon: 'vision_lights',
+  stars: 'vision_lights',
+  fish: 'vision_creatures',
+  birds: 'vision_creatures',
+  beasts: 'vision_beasts',
+  people: 'vision_people',
+  mist: 'vision_mist',
+  man: 'vision_man',
+  garden: 'vision_garden',
+  'two-trees': 'vision_two_trees',
+  'four-rivers': 'vision_rivers',
+  'one-tree': 'vision_two_trees',
+  lion: 'vision_lion',
+};
+
+export function visionLayer(sky) {
+  for (let i = sky.length - 1; i >= 0; i--) {
+    const layer = VISION_LAYERS[sky[i]];
+    if (layer) return layer;
+  }
+  return null;
+}
+
+export const VISION_LAYER_NAMES = [...new Set(Object.values(VISION_LAYERS))];

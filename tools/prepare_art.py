@@ -42,6 +42,27 @@ SPRITES = {
 # raw file -> (asset name, width, height): scaled to cover, then centre-cropped
 BACKGROUNDS = {
     "camp_background.png": ("camp_background", 1600, 1000),
+    "title_art.jpg": ("title_art", 1600, 900),
+    "social_preview.jpg": ("social_preview", 1200, 630),
+    "parchment.jpg": ("parchment", 512, 512),
+    "app_icon.jpg": ("app_icon", 512, 512),
+}
+# Sprites on a pink background that is not pure magenta; see corner_key.
+# Value: (asset name, width, colour kept, haze thinning) for warm_grade.
+CORNER_KEYED = {
+    "heirloom_lamp.jpg": ("heirloom_lamp", 256, 0.6, 2.2),
+    **{f"vision_{n}.jpg": (f"vision_{n}", 512, 0.25, 1.0) for n in [
+        "deep", "light", "firmament", "land", "plants", "lights", "creatures", "beasts", "people",
+        "mist", "man", "garden", "two_trees", "rivers", "lion",
+    ]},
+}
+# Animated GIFs on magenta: frame index -> asset name.
+GIFS = {
+    "flaming_sword.gif": {"scale": 0.6, "frames": {i: f"sword_{i}" for i in range(8)}},
+    "lion_extra.gif": {"scale": 0.55, "frames": {
+        0: "lion_roar_0", 1: "lion_roar_1", 2: "lion_up_0", 3: "lion_up_1",
+        4: "lion_down_0", 5: "lion_down_1", 6: "lion_down_2", 7: "lion_down_3",
+    }},
 }
 # raw file -> grid and the frames to keep: name -> (row, col).
 # `scale` resizes every frame of the sheet by the same factor, so poses
@@ -119,6 +140,57 @@ def unmagenta(img: Image.Image) -> Image.Image:
     out = np.dstack([fr, fg, fb, alpha * 255])
     out[alpha < 0.04] = 0
     return Image.fromarray(np.clip(out, 0, 255).astype(np.uint8), "RGBA")
+
+
+def corner_key(img: Image.Image) -> Image.Image:
+    """Keys out a pink or magenta background that is not pure #FF00FF.
+
+    The background colour is read from the corners. A pixel's "pinkness"
+    is how far green falls below red and blue, measured against the
+    background's own pinkness, so warm beige and gold stay solid.
+    """
+    rgb = np.asarray(img.convert("RGB")).astype(np.float32)
+    corners = np.concatenate([rgb[:8, :8], rgb[:8, -8:], rgb[-8:, :8], rgb[-8:, -8:]]).reshape(-1, 3)
+    bg = np.median(corners, axis=0)
+    bg_pink = max(1.0, min(bg[0], bg[2]) - bg[1])
+    pink = (np.minimum(rgb[..., 0], rgb[..., 2]) - rgb[..., 1]) / bg_pink
+    alpha = 1 - np.clip(pink, 0, 1)
+    safe = np.maximum(alpha, 1e-3)[..., None]
+    fg = np.clip((rgb - (1 - safe) * bg) / safe, 0, 255)
+    out = np.dstack([fg, alpha * 255])
+    out[alpha < 0.04] = 0
+    return Image.fromarray(out.astype(np.uint8), "RGBA")
+
+
+def warm_grade(img: Image.Image, keep: float = 0.2, haze: float = 1.0) -> Image.Image:
+    """Tones an image to warm grey-gold, like firelit smoke, removing pink casts.
+
+    `keep` is how much of the original colour survives; `haze` above 1
+    thins the faint, smoky parts of the alpha.
+    """
+    rgba = np.asarray(img.convert("RGBA")).astype(np.float32)
+    rgb, alpha = rgba[..., :3], rgba[..., 3:] / 255
+    lum = (rgb * [0.299, 0.587, 0.114]).sum(axis=-1, keepdims=True)
+    gold = np.clip(lum * np.array([1.08, 0.94, 0.72]), 0, 255)
+    rgb = gold * (1 - keep) + rgb * keep
+    alpha = alpha ** haze
+    return Image.fromarray(np.dstack([rgb, alpha * 255]).astype(np.uint8), "RGBA")
+
+
+def feather(img: Image.Image, width: float = 0.14) -> Image.Image:
+    """Fades the outer edge of a round picture so it dissolves into the sky."""
+    rgba = np.asarray(img.convert("RGBA")).astype(np.float32)
+    h, w = rgba.shape[:2]
+    yy, xx = np.mgrid[0:h, 0:w]
+    radius = min(w, h) / 2
+    dist = np.hypot(xx - w / 2, yy - h / 2)
+    rgba[..., 3] *= np.clip((radius - dist) / (radius * width), 0, 1)
+    return Image.fromarray(rgba.astype(np.uint8), "RGBA")
+
+
+def gif_frames(path: Path):
+    from PIL import ImageSequence
+    return [f.convert("RGB").copy() for f in ImageSequence.Iterator(Image.open(path))]
 
 
 def trim(img: Image.Image, threshold: int = 40) -> Image.Image:
@@ -214,6 +286,21 @@ def main(raw_dir: str) -> None:
     for file, (name, width, height) in BACKGROUNDS.items():
         if (raw / file).exists():
             save(name, cover(Image.open(raw / file), width, height), "jpg")
+            if name == "app_icon":
+                icon = Image.open(raw / file).convert("RGB")
+                for size, icon_name in [(180, "apple_touch_icon"), (64, "favicon")]:
+                    save(icon_name, icon.resize((size, size), Image.LANCZOS))
+    for file, (name, width, keep, haze) in CORNER_KEYED.items():
+        if (raw / file).exists():
+            keyed = trim(warm_grade(corner_key(Image.open(raw / file)), keep, haze))
+            if name.startswith("vision_"):
+                keyed = feather(keyed)
+            save(name, resize(keyed, width=width))
+    for file, spec in GIFS.items():
+        if (raw / file).exists():
+            frames = gif_frames(raw / file)
+            for index, name in spec["frames"].items():
+                save(name, resize(trim(unmagenta(frames[index])), scale=spec["scale"]))
     for file, spec in SHEETS.items():
         if not (raw / file).exists():
             continue

@@ -125,7 +125,14 @@ canvas {
 }
 .overlay[hidden] { display: none; }
 
-.intro { display: flex; align-items: center; justify-content: center; }
+.intro {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    linear-gradient(90deg, rgba(15, 11, 8, 0.92) 0%, rgba(15, 11, 8, 0.72) 55%, rgba(15, 11, 8, 0.35) 100%),
+    url("assets/title_art.jpg") center / cover;
+}
 .intro-body { max-width: 520px; }
 .intro h1 { font-family: var(--serif); font-weight: normal; font-size: 34px; margin: 0 0 12px; }
 .kicker { color: var(--accent); text-transform: uppercase; letter-spacing: .1em; font-size: 12px; margin: 0; }
@@ -158,11 +165,14 @@ canvas {
 .codex h2 { font-family: var(--serif); font-weight: normal; font-size: 26px; margin: 0 0 8px; }
 .codex h3 { font-size: 14px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin: 18px 0 8px; }
 .words { display: grid; gap: 10px; }
-.word { display: grid; grid-template-columns: auto 1fr; gap: 2px 14px; align-items: baseline; background: #2c241d; border-radius: 10px; padding: 10px 14px; }
-.word .hebrew { grid-row: span 4; font-size: 32px; font-family: "SBL Hebrew", "Ezra SIL", "Times New Roman", serif; color: var(--scripture); }
+.word { display: grid; grid-template-columns: auto 1fr; gap: 2px 14px; align-items: baseline; background: #e9dcc0 url("assets/parchment.jpg") center / 256px; color: #2b2013; border-radius: 10px; padding: 12px 16px; }
+.word .hebrew { grid-row: span 4; font-size: 34px; font-family: "SBL Hebrew", "Ezra SIL", "Times New Roman", serif; color: #3a2410; }
 .word .translit { font-style: italic; }
-.word .meaning { color: var(--muted); font-size: 14px; }
-.word cite { color: var(--muted); font-size: 12px; font-style: normal; }
+.word .meaning { color: #5a4630; font-size: 14px; }
+.word cite { color: #6b5638; font-size: 12px; font-style: normal; }
+.lamp { display: flex; gap: 14px; align-items: center; margin: 14px 0 4px; }
+.lamp img { width: 110px; height: auto; flex: none; }
+.lamp figcaption { color: var(--muted); font-size: 14px; line-height: 1.45; }
 
 @media (min-width: 900px) {
   .log { max-height: 32vh; }

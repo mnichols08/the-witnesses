@@ -2,6 +2,7 @@
 // People are faceless silhouettes; God is never drawn; angels are light.
 
 import { WORLD } from './world.js';
+import { visionLayer } from './cues.js';
 
 const TAU = Math.PI * 2;
 
@@ -41,6 +42,14 @@ function blit(ctx, name, x, y, k, flip = false, alpha = 1) {
   if (flip) ctx.scale(-1, 1);
   ctx.drawImage(img, -w / 2, -h, w, h);
   ctx.restore();
+  return true;
+}
+
+/** Draws a named image centred on (x, y). */
+function blitCentered(ctx, name, x, y, k) {
+  const img = art[name];
+  if (!img) return false;
+  ctx.drawImage(img, x - (img.width * k) / 2, y - (img.height * k) / 2, img.width * k, img.height * k);
   return true;
 }
 
@@ -264,11 +273,25 @@ export function drawLightOverlay(ctx, light) {
 export function drawLion(ctx, lion, t) {
   const { x, y, facing = 1, pose = 'walk', moving } = lion;
   if (art.lion_idle) {
+    const heading = lion.heading ?? 'side';
     let frame = 'lion_idle';
+    let k = fit('lion_idle', 56);
+    let flip = facing < 0;
     if (pose === 'rest') frame = 'lion_rest';
     else if (pose === 'drink') frame = `lion_drink_${Math.floor(t * 2) % 2}`;
-    else if (moving) frame = `lion_walk_${Math.floor(t * 12) % 10}`;
-    blit(ctx, frame, x, y + 14, fit('lion_idle', 56), facing < 0);
+    else if (pose === 'roar' && art.lion_roar_0) {
+      frame = `lion_roar_${Math.floor(t * 3) % 2}`;
+      k = fit('lion_roar_0', 58);
+    } else if (moving && heading === 'up' && art.lion_up_0) {
+      frame = `lion_up_${Math.floor(t * 6) % 2}`;
+      k = fitHeight('lion_up_0', 50);
+      flip = false;
+    } else if (moving && heading === 'down' && art.lion_down_0) {
+      frame = `lion_down_${Math.floor(t * 8) % 4}`;
+      k = fitHeight('lion_down_0', 50);
+      flip = false;
+    } else if (moving) frame = `lion_walk_${Math.floor(t * 12) % 10}`;
+    blit(ctx, frame, x, y + 14, k, flip);
     if (pose === 'roar') drawRoar(ctx, x, y, facing, t);
     return;
   }
@@ -529,6 +552,10 @@ function drawFlame(ctx, t, { x, y }) {
     ctx.fillStyle = g;
     ctx.fillRect(x - 34, y + dy - 34, 68, 68);
   }
+  if (art.sword_0) {
+    blitCentered(ctx, `sword_${Math.floor(t * 10) % 8}`, x, y, fitHeight('sword_0', 96));
+    return;
+  }
   ctx.save();
   ctx.translate(x, y);
   ctx.rotate(t * 2.5);
@@ -646,8 +673,42 @@ function drawSitting(ctx, x, y, s, bent) {
 }
 
 /** The picture that forms in the smoke as the old woman speaks. */
+// The painted picture fades from one layer to the next as she speaks.
+const vision = { current: null, previous: null, since: 0 };
+
+function drawPaintedVision(ctx, t, items, cx, cy, r) {
+  const name = visionLayer(items);
+  if (!name || !art[name]) return false;
+  if (name !== vision.current) {
+    vision.previous = vision.current;
+    vision.current = name;
+    vision.since = t;
+  }
+  const fade = Math.min(1, (t - vision.since) / 1.2);
+  const draw = (layer, alpha) => {
+    const img = art[layer];
+    if (!img || alpha <= 0) return;
+    const k = (r * 2) / Math.max(img.width, img.height);
+    ctx.save();
+    ctx.globalAlpha = alpha * 0.92;
+    ctx.drawImage(img, cx - (img.width * k) / 2, cy - (img.height * k) / 2, img.width * k, img.height * k);
+    ctx.restore();
+  };
+  if (fade < 1) draw(vision.previous, 1 - fade);
+  draw(name, fade);
+  if (items.at(-1) === 'one-tree') {
+    ctx.strokeStyle = 'rgba(255,230,180,0.8)';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.arc(cx + r * 0.22, cy, r * 0.32, 0, TAU);
+    ctx.stroke();
+  }
+  return true;
+}
+
 function drawVision(ctx, t, items, cx, cy, r) {
   if (!items.length) return;
+  if (drawPaintedVision(ctx, t, items, cx, cy, r)) return;
   const has = (k) => items.includes(k);
   const s = r / 175;
   ctx.save();

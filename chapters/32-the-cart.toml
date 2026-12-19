@@ -1,0 +1,196 @@
+# The Cart. Written with tools/chapter_writer.py; checked by `witness check`.
+id = "32-the-cart"
+number = 32
+title = "The Cart"
+witness = "A cow harnessed to a cart"
+passages = ["1 Samuel 4:3-4", "1 Samuel 4:10-11", "1 Samuel 5:1-5", "1 Samuel 5:8-10", "1 Samuel 6:1-2", "1 Samuel 6:7-13", "1 Samuel 6:16"]
+translation = "KJV"
+words = [
+  { hebrew = "אֲרוֹן", translit = "aron", meaning = "ark; a chest", ref = "1 Samuel 4:3" },
+  { hebrew = "פָּרוֹת", translit = "parot", meaning = "kine; cows", ref = "1 Samuel 6:7" },
+  { hebrew = "בֵּית שֶׁמֶשׁ", translit = "Beit Shemesh", meaning = "Bethshemesh; house of the sun", ref = "1 Samuel 6:9" },
+]
+
+[[scenes]]
+id = "ct-pens"
+title = "In the land of the Philistines"
+intro = [
+  { id = "ct-you", layer = "daily_life", text = "You are a milch cow in a pen in the land of the Philistines. Your calf sleeps against your side. The herdsmen talk while they work." },
+]
+tasks = [
+  { id = "t-ct-graze", verb = "graze", lines = [{ id = "t-ct-graze-l", layer = "daily_life", text = "You pull at the hay in the rack." }] },
+  { id = "t-ct-low", verb = "low", lines = [{ id = "t-ct-low-l", layer = "daily_life", text = "You low for your calf, and it answers." }] },
+]
+event = [
+  { id = "ct-4-3", layer = "retelling", ref = "1 Samuel 4:3-4", text = "The elders of Israel had said, let us fetch the ark of the covenant of the LORD out of Shiloh, that it may save us. They brought it from Shiloh, and the two sons of Eli, Hophni and Phinehas, were there with it." },
+  { id = "ct-4-10", layer = "retelling", ref = "1 Samuel 4:10", text = "The Philistines fought, and Israel was smitten, and they fled every man into his tent." },
+  { id = "ct-4-11", layer = "scripture", ref = "1 Samuel 4:11", text = "And the ark of God was taken; and the two sons of Eli, Hophni and Phinehas, were slain." },
+  { id = "ct-5-1", layer = "retelling", ref = "1 Samuel 5:1-2", text = "The Philistines took the ark of God from Ebenezer unto Ashdod, and brought it into the house of Dagon and set it by Dagon." },
+  { id = "ct-5-3", layer = "scripture", ref = "1 Samuel 5:3", text = "And when they of Ashdod arose early on the morrow, behold, Dagon was fallen upon his face to the earth before the ark of the LORD. And they took Dagon, and set him in his place again." },
+  { id = "ct-5-4", layer = "retelling", ref = "1 Samuel 5:4-5", text = "The next morning Dagon was fallen again before the ark, and his head and both palms of his hands were cut off upon the threshold. Therefore neither the priests of Dagon nor any that come into Dagon's house tread on the threshold of Dagon in Ashdod unto this day." },
+  { id = "ct-5-8", layer = "retelling", ref = "1 Samuel 5:8-10", text = "The lords of the Philistines carried the ark about unto Gath, and the hand of the LORD was against the city with a very great destruction, and they sent it to Ekron, and the Ekronites cried out, they have brought about the ark of the God of Israel to us, to slay us and our people." },
+  { id = "ct-6-1", layer = "retelling", ref = "1 Samuel 6:1-2", text = "The ark was in the country of the Philistines seven months, and they called for the priests and the diviners, asking what they should do with it, and how they should send it to his place." },
+]
+marks = [
+  { id = "m-ct-4-11", label = "The ark of God was taken", line = "ct-4-11" },
+  { id = "m-ct-5-3", label = "Dagon was fallen upon his face", line = "ct-5-3" },
+  { id = "m-ct-6-1", label = "Seven months", line = "ct-6-1" },
+]
+
+[[scenes.beats]]
+id = "ct-talk"
+when = "watch"
+hint = "Listen to the herdsmen."
+lines = ["ct-4-3", "ct-4-10", "ct-4-11"]
+
+[[scenes.beats]]
+id = "ct-dagon"
+when = "watch"
+hint = "Keep listening."
+lines = ["ct-5-1", "ct-5-3", "ct-5-4"]
+
+[[scenes.beats]]
+id = "ct-cities"
+when = "ask"
+lines = ["ct-5-8", "ct-6-1"]
+ask = { prompt = "How long was the ark in the country of the Philistines?", options = [
+  { text = "Seven months", correct = true, line = "ct-6-1" },
+  { text = "Seven days" },
+  { text = "Seven years" },
+] }
+
+[[scenes]]
+id = "ct-yoke"
+title = "The new cart"
+intro = [
+  { id = "ct-men", layer = "daily_life", text = "Men come into the pen with a yoke. They choose you, and one other cow. Your calf is pushed back behind the gate." },
+]
+event = [
+  { id = "ct-6-7", layer = "scripture", ref = "1 Samuel 6:7", text = "Now therefore make a new cart, and take two milch kine, on which there hath come no yoke, and tie the kine to the cart, and bring their calves home from them:" },
+  { id = "ct-6-8", layer = "retelling", ref = "1 Samuel 6:8-9", text = "They were to lay the ark upon the cart, with jewels of gold in a coffer by its side, and send it away and watch: if it went up by the way of his own coast to Bethshemesh, then the LORD had done them this great evil, and if not, it was a chance that happened to them." },
+  { id = "ct-6-10", layer = "scripture", ref = "1 Samuel 6:10", text = "And the men did so; and took two milch kine, and tied them to the cart, and shut up their calves at home:" },
+  { id = "ct-6-11", layer = "retelling", ref = "1 Samuel 6:11", text = "They laid the ark of the LORD upon the cart, and the coffer with the mice of gold and the images of their emerods." },
+]
+marks = [
+  { id = "m-ct-6-7", label = "Two milch kine, on which there hath come no yoke", line = "ct-6-7" },
+  { id = "m-ct-6-10", label = "Shut up their calves at home", line = "ct-6-10" },
+]
+
+[[scenes.beats]]
+id = "ct-chosen"
+when = "watch"
+hint = "Stand in the yoke."
+lines = ["ct-6-7", "ct-6-8"]
+
+[[scenes.beats]]
+id = "ct-calves"
+when = "ask"
+lines = ["ct-6-10", "ct-6-11"]
+ask = { prompt = "What did the Philistines do with the calves?", options = [
+  { text = "Shut up their calves at home", correct = true, line = "ct-6-10" },
+  { text = "Tied them behind the cart" },
+  { text = "Sent them ahead" },
+] }
+
+[[scenes]]
+id = "ct-road"
+title = "The straight way"
+intro = [
+  { id = "ct-pull", layer = "daily_life", text = "The cart is heavy. Behind you, your calf is calling. The road goes up toward the hills." },
+]
+event = [
+  { id = "ct-6-12", layer = "scripture", ref = "1 Samuel 6:12", text = "And the kine took the straight way to the way of Bethshemesh, and went along the highway, lowing as they went, and turned not aside to the right hand or to the left; and the lords of the Philistines went after them unto the border of Bethshemesh." },
+  { id = "ct-wheat", layer = "daily_life", text = "The road comes out among wheat fields. People are reaping in the valley, and they stop." },
+  { id = "ct-6-13", layer = "scripture", ref = "1 Samuel 6:13", text = "And they of Bethshemesh were reaping their wheat harvest in the valley: and they lifted up their eyes, and saw the ark, and rejoiced to see it." },
+  { id = "ct-6-16", layer = "retelling", ref = "1 Samuel 6:16", text = "When the five lords of the Philistines had seen it, they returned to Ekron the same day." },
+]
+marks = [
+  { id = "m-ct-6-12", label = "Lowing as they went, and turned not aside", line = "ct-6-12" },
+  { id = "m-ct-6-13", label = "They rejoiced to see it", line = "ct-6-13" },
+]
+
+[[scenes.beats]]
+id = "ct-straight"
+when = "near bethshemesh"
+hint = "Pull the cart up the road. Do not turn aside."
+lines = ["ct-6-12"]
+
+[[scenes.beats]]
+id = "ct-field"
+when = "near stone"
+hint = "Walk on into the field, to the great stone."
+lines = ["ct-wheat", "ct-6-13"]
+
+[[scenes.beats]]
+id = "ct-lords"
+when = "ask"
+lines = ["ct-6-16"]
+ask = { prompt = "What did the lords of the Philistines do when they saw?", options = [
+  { text = "They returned to Ekron the same day", correct = true, line = "ct-6-16" },
+  { text = "They took the ark back" },
+  { text = "They followed to Shiloh" },
+] }
+
+[retell]
+teller = "A reaper of Bethshemesh"
+listener = "A child"
+intro = [
+  { id = "rt-ct", layer = "daily_life", text = "A reaper of Bethshemesh tells of the day two cows brought the ark home up the road. The child tells it back." },
+]
+
+[[retell.cards]]
+id = "c-ct-taken"
+kind = "pick"
+prompt = "What happened at the battle?"
+hint = "The ark and Eli's sons."
+options = [
+  { text = "The ark of God was taken, and Hophni and Phinehas were slain", correct = true, line = "ct-4-11" },
+  { text = "Israel won and kept the ark" },
+  { text = "The ark was hidden in a cave" },
+]
+
+[[retell.cards]]
+id = "c-ct-dagon"
+kind = "pick"
+prompt = "What happened to Dagon in the morning?"
+hint = "In front of the ark."
+options = [
+  { text = "He was fallen upon his face to the earth", correct = true, line = "ct-5-3" },
+  { text = "He was gone from the house" },
+  { text = "He was covered in gold" },
+]
+
+[[retell.cards]]
+id = "c-ct-order"
+kind = "order"
+prompt = "Put the ark's journey in order."
+hint = "From the battle to the field."
+items = [
+  { text = "The ark is taken", line = "ct-4-11" },
+  { text = "Into the house of Dagon at Ashdod", line = "ct-5-1" },
+  { text = "Carried about to Gath, then Ekron", line = "ct-5-8" },
+  { text = "Laid on a new cart with two kine", line = "ct-6-11" },
+  { text = "The reapers of Bethshemesh rejoice", line = "ct-6-13" },
+]
+
+[[retell.cards]]
+id = "c-ct-test"
+kind = "pick"
+prompt = "What was the test of the cart?"
+hint = "Which way would they go?"
+options = [
+  { text = "Whether the kine took the straight way to Bethshemesh", correct = true, line = "ct-6-8" },
+  { text = "Whether the cart broke" },
+  { text = "Whether it rained" },
+]
+
+[[retell.cards]]
+id = "c-ct-way"
+kind = "pick"
+prompt = "How did the kine go?"
+hint = "Even though their calves were behind."
+options = [
+  { text = "Lowing as they went, and turned not aside", correct = true, line = "ct-6-12" },
+  { text = "Running back toward home" },
+  { text = "Slowly, stopping to graze" },
+]

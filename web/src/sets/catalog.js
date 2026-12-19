@@ -16,6 +16,10 @@ export const ACTS = [
   {
     "number": 4,
     "title": "The land"
+  },
+  {
+    "number": 5,
+    "title": "The kingdom"
   }
 ];
 
@@ -259,5 +263,77 @@ export const CHAPTERS = [
     "title": "Ruth",
     "witness": "A gleaner beside Ruth",
     "passages": "Ruth 1–4"
+  },
+  {
+    "id": "31-shiloh",
+    "act": 5,
+    "number": 31,
+    "title": "Shiloh",
+    "witness": "A temple child at Shiloh",
+    "passages": "1 Samuel 1–3"
+  },
+  {
+    "id": "32-the-cart",
+    "act": 5,
+    "number": 32,
+    "title": "The Cart",
+    "witness": "A cow harnessed to a cart",
+    "passages": "1 Samuel 4–6"
+  },
+  {
+    "id": "33-a-king",
+    "act": 5,
+    "number": 33,
+    "title": "A King",
+    "witness": "A donkey herder at Gibeah",
+    "passages": "1 Samuel 8–11"
+  },
+  {
+    "id": "34-the-sling",
+    "act": 5,
+    "number": 34,
+    "title": "The Sling",
+    "witness": "A water boy in Saul's camp",
+    "passages": "1 Samuel 16–17"
+  },
+  {
+    "id": "35-the-cave",
+    "act": 5,
+    "number": 35,
+    "title": "The Cave",
+    "witness": "A harpist's attendant",
+    "passages": "1 Samuel 18–24"
+  },
+  {
+    "id": "36-the-procession",
+    "act": 5,
+    "number": 36,
+    "title": "The Procession",
+    "witness": "A Levite's child in a procession",
+    "passages": "2 Samuel 5–7"
+  },
+  {
+    "id": "37-the-parable",
+    "act": 5,
+    "number": 37,
+    "title": "The Parable",
+    "witness": "A scribe's apprentice",
+    "passages": "2 Samuel 11–18"
+  },
+  {
+    "id": "38-the-temple",
+    "act": 5,
+    "number": 38,
+    "title": "The Temple",
+    "witness": "A stonemason's helper",
+    "passages": "1 Kings 3–10"
+  },
+  {
+    "id": "39-the-split",
+    "act": 5,
+    "number": 39,
+    "title": "The Split",
+    "witness": "A conscripted laborer",
+    "passages": "1 Kings 11–12"
   }
 ];

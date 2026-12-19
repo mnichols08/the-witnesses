@@ -1,0 +1,276 @@
+# The Parable. Written with tools/chapter_writer.py; checked by `witness check`.
+id = "37-the-parable"
+number = 37
+title = "The Parable"
+witness = "A scribe's apprentice"
+passages = ["2 Samuel 11:1-5", "2 Samuel 11:14-17", "2 Samuel 11:26-27", "2 Samuel 12:1-7", "2 Samuel 12:13", "2 Samuel 12:15-23", "2 Samuel 15:1-6", "2 Samuel 15:13-14", "2 Samuel 18:33"]
+translation = "KJV"
+words = [
+  { hebrew = "כִּבְשָׂה", translit = "kivsah", meaning = "a ewe lamb", ref = "2 Samuel 12:3" },
+  { hebrew = "אַתָּה הָאִישׁ", translit = "atah ha'ish", meaning = "thou art the man", ref = "2 Samuel 12:7" },
+  { hebrew = "חָטָאתִי", translit = "chatati", meaning = "I have sinned", ref = "2 Samuel 12:13" },
+]
+
+[[scenes]]
+id = "pb-letter"
+title = "The letter"
+intro = [
+  { id = "pb-note", layer = "daily_life", text = "This story has a wrong done by a king, and a death in battle, and a father's grief. It is told plainly, as the text tells it." },
+  { id = "pb-you", layer = "daily_life", text = "You grind ink and copy records for the king's scribe in Jerusalem. In spring the army goes out to war, and the king stays home." },
+]
+tasks = [
+  { id = "t-pb-ink", verb = "grind ink", lines = [{ id = "t-pb-ink-l", layer = "daily_life", text = "You grind soot and gum with a little water until it is black and smooth." }] },
+  { id = "t-pb-copy", verb = "copy lines", lines = [{ id = "t-pb-copy-l", layer = "daily_life", text = "You copy a list of names, letter by letter, slowly." }] },
+]
+event = [
+  { id = "pb-11-1", layer = "retelling", ref = "2 Samuel 11:1", text = "At the time when kings go forth to battle, David sent Joab and all Israel, and they besieged Rabbah. But David tarried still at Jerusalem." },
+  { id = "pb-11-2", layer = "retelling", ref = "2 Samuel 11:2-5", text = "From the roof of the king's house David saw a woman, Bathsheba, the wife of Uriah the Hittite. He sent messengers and took her, and she conceived, and sent and told David." },
+  { id = "pb-write", layer = "daily_life", text = "The king calls for a scroll and writes a letter himself. You see the seal pressed on it. It is given to a soldier, Uriah, to carry to Joab." },
+  { id = "pb-11-14", layer = "retelling", ref = "2 Samuel 11:14-15", text = "David wrote a letter to Joab and sent it by the hand of Uriah. In the letter he wrote, set ye Uriah in the forefront of the hottest battle, and retire ye from him, that he may be smitten, and die." },
+  { id = "pb-11-16", layer = "retelling", ref = "2 Samuel 11:16-17", text = "Joab assigned Uriah to a place where he knew valiant men were, and the men of the city went out and fought, and there fell some of the servants of David, and Uriah the Hittite died also." },
+  { id = "pb-11-26", layer = "retelling", ref = "2 Samuel 11:26-27", text = "When Uriah's wife heard that he was dead, she mourned for her husband. When the mourning was past, David sent and fetched her to his house, and she became his wife and bare him a son. But the thing that David had done displeased the LORD." },
+]
+marks = [
+  { id = "m-pb-11-1", label = "David tarried still at Jerusalem", line = "pb-11-1" },
+  { id = "m-pb-11-14", label = "Sent it by the hand of Uriah", line = "pb-11-14" },
+  { id = "m-pb-11-26", label = "The thing displeased the LORD", line = "pb-11-26" },
+]
+
+[[scenes.beats]]
+id = "pb-tarry"
+when = "watch"
+hint = "Copy in the corner of the scribe's room."
+lines = ["pb-11-1", "pb-11-2"]
+
+[[scenes.beats]]
+id = "pb-seal"
+when = "near desk"
+hint = "Bring ink to the king's table."
+lines = ["pb-write"]
+
+[[scenes.beats]]
+id = "pb-sent"
+when = "watch"
+hint = "Watch the road to Rabbah."
+lines = ["pb-11-14", "pb-11-16"]
+
+[[scenes.beats]]
+id = "pb-displeased"
+when = "ask"
+lines = ["pb-11-26"]
+ask = { prompt = "What does the text say about what David had done?", options = [
+  { text = "The thing that David had done displeased the LORD", correct = true, line = "pb-11-26" },
+  { text = "No one ever knew" },
+  { text = "It was forgotten" },
+] }
+
+[[scenes]]
+id = "pb-nathan"
+title = "One little ewe lamb"
+intro = [
+  { id = "pb-prophet", layer = "daily_life", text = "The prophet Nathan comes to the king's house. You are copying in the corner and keep your head down." },
+]
+tasks = [
+  { id = "t-pb-quiet", verb = "copy lines", lines = [{ id = "t-pb-quiet-l", layer = "daily_life", text = "Your pen stops halfway through a word." }] },
+]
+event = [
+  { id = "pb-12-1", layer = "scripture", ref = "2 Samuel 12:1", text = "And the LORD sent Nathan unto David. And he came unto him, and said unto him, There were two men in one city; the one rich, and the other poor." },
+  { id = "pb-12-2", layer = "scripture", ref = "2 Samuel 12:2", text = "The rich man had exceeding many flocks and herds:" },
+  { id = "pb-12-3", layer = "scripture", ref = "2 Samuel 12:3", text = "But the poor man had nothing, save one little ewe lamb, which he had bought and nourished up: and it grew up together with him, and with his children; it did eat of his own meat, and drank of his own cup, and lay in his bosom, and was unto him as a daughter." },
+  { id = "pb-12-4", layer = "scripture", ref = "2 Samuel 12:4", text = "And there came a traveller unto the rich man, and he spared to take of his own flock and of his own herd, to dress for the wayfaring man that was come unto him; but took the poor man’s lamb, and dressed it for the man that was come to him." },
+  { id = "pb-12-5", layer = "retelling", ref = "2 Samuel 12:5-6", text = "David's anger was greatly kindled against the man, and he said to Nathan, as the LORD liveth, the man that hath done this thing shall surely die, and he shall restore the lamb fourfold, because he did this thing, and because he had no pity." },
+  { id = "pb-12-7", layer = "scripture", ref = "2 Samuel 12:7", text = "And Nathan said to David, Thou art the man. Thus saith the LORD God of Israel, I anointed thee king over Israel, and I delivered thee out of the hand of Saul;" },
+  { id = "pb-12-13", layer = "scripture", ref = "2 Samuel 12:13", text = "And David said unto Nathan, I have sinned against the LORD. And Nathan said unto David, The LORD also hath put away thy sin; thou shalt not die." },
+]
+marks = [
+  { id = "m-pb-12-3", label = "Nothing, save one little ewe lamb", line = "pb-12-3" },
+  { id = "m-pb-12-7", label = "Thou art the man", line = "pb-12-7" },
+  { id = "m-pb-12-13", label = "I have sinned against the LORD", line = "pb-12-13" },
+]
+
+[[scenes.beats]]
+id = "pb-story"
+when = "watch"
+hint = "Listen to Nathan's story."
+lines = ["pb-12-1", "pb-12-2", "pb-12-3"]
+
+[[scenes.beats]]
+id = "pb-rich"
+when = "ask"
+lines = ["pb-12-4"]
+ask = { prompt = "What did the rich man take for his guest?", options = [
+  { text = "The poor man's one little ewe lamb", correct = true, line = "pb-12-4" },
+  { text = "One of his own flock" },
+  { text = "A calf from the market" },
+] }
+
+[[scenes.beats]]
+id = "pb-anger"
+when = "watch"
+hint = "Watch the king."
+lines = ["pb-12-5"]
+
+[[scenes.beats]]
+id = "pb-man"
+when = "ask"
+lines = ["pb-12-7", "pb-12-13"]
+ask = { prompt = "What did Nathan say to David?", options = [
+  { text = "Thou art the man", correct = true, line = "pb-12-7" },
+  { text = "Find the rich man" },
+  { text = "Forgive him" },
+] }
+
+[[scenes]]
+id = "pb-child"
+title = "Seven days"
+intro = [
+  { id = "pb-sick", layer = "daily_life", text = "The child is very sick. The king lies on the ground all night and will not eat." },
+]
+tasks = [
+  { id = "t-pb-bread", verb = "carry bread", lines = [{ id = "t-pb-bread-l", layer = "daily_life", text = "You carry bread to the king. He does not take it." }] },
+]
+event = [
+  { id = "pb-12-15", layer = "retelling", ref = "2 Samuel 12:15-18", text = "The LORD struck the child that Uriah's wife bare unto David, and it was very sick. David besought God for the child, and fasted, and lay all night upon the earth, and would not eat with the elders. On the seventh day the child died, and the servants feared to tell him." },
+  { id = "pb-12-19", layer = "retelling", ref = "2 Samuel 12:19-22", text = "When David saw his servants whispering, he perceived that the child was dead. He arose from the earth, washed, changed his apparel, came into the house of the LORD and worshipped, and then did eat. He said, while the child was yet alive, I fasted and wept, for I said, who can tell whether GOD will be gracious to me, that the child may live?" },
+  { id = "pb-12-23", layer = "scripture", ref = "2 Samuel 12:23", text = "But now he is dead, wherefore should I fast? can I bring him back again? I shall go to him, but he shall not return to me." },
+]
+marks = [
+  { id = "m-pb-12-15", label = "He lay all night upon the earth", line = "pb-12-15" },
+  { id = "m-pb-12-23", label = "He shall not return to me", line = "pb-12-23" },
+]
+
+[[scenes.beats]]
+id = "pb-fast"
+when = "near king"
+hint = "Carry the bread in."
+lines = ["pb-12-15"]
+
+[[scenes.beats]]
+id = "pb-arose"
+when = "rest"
+hint = "Wait through the seven days."
+lines = ["pb-12-19"]
+
+[[scenes.beats]]
+id = "pb-return"
+when = "ask"
+lines = ["pb-12-23"]
+ask = { prompt = "What does David say when the child has died?", options = [
+  { text = "I shall go to him, but he shall not return to me", correct = true, line = "pb-12-23" },
+  { text = "I will fast forever" },
+  { text = "Bring the prophet back" },
+] }
+
+[[scenes]]
+id = "pb-absalom"
+title = "The hearts of the men of Israel"
+intro = [
+  { id = "pb-years", layer = "daily_life", text = "Years later. You are a scribe yourself now, and you work at the gate, writing what people need written." },
+]
+tasks = [
+  { id = "t-pb-run", verb = "run message", lines = [{ id = "t-pb-run-l", layer = "daily_life", text = "You run a sealed message up the hill to the palace." }] },
+]
+event = [
+  { id = "pb-15-1", layer = "retelling", ref = "2 Samuel 15:1-5", text = "Absalom prepared him chariots and horses and fifty men to run before him, and rose up early and stood beside the way of the gate. When any man came to the king for judgment, Absalom said, thy matters are good and right, but there is no man deputed of the king to hear thee. Oh that I were made judge in the land." },
+  { id = "pb-15-6", layer = "scripture", ref = "2 Samuel 15:6", text = "And on this manner did Absalom to all Israel that came to the king for judgment: so Absalom stole the hearts of the men of Israel." },
+  { id = "pb-15-13", layer = "retelling", ref = "2 Samuel 15:13-14", text = "A messenger came to David saying, the hearts of the men of Israel are after Absalom. David said to his servants, arise, and let us flee, for we shall not else escape from Absalom." },
+  { id = "pb-news", layer = "daily_life", text = "Much later, a runner comes up from the wood of Ephraim. The battle is over. Absalom is dead. The king goes up to the chamber over the gate." },
+  { id = "pb-18-33", layer = "scripture", ref = "2 Samuel 18:33", text = "And the king was much moved, and went up to the chamber over the gate, and wept: and as he went, thus he said, O my son Absalom, my son, my son Absalom! would God I had died for thee, O Absalom, my son, my son!" },
+]
+marks = [
+  { id = "m-pb-15-6", label = "Absalom stole the hearts of the men of Israel", line = "pb-15-6" },
+  { id = "m-pb-15-13", label = "Arise, and let us flee", line = "pb-15-13" },
+  { id = "m-pb-18-33", label = "Would God I had died for thee", line = "pb-18-33" },
+]
+
+[[scenes.beats]]
+id = "pb-gate"
+when = "near absalom"
+hint = "Go to the young man standing by the gate."
+lines = ["pb-15-1"]
+
+[[scenes.beats]]
+id = "pb-stole"
+when = "ask"
+lines = ["pb-15-6"]
+ask = { prompt = "What did Absalom steal?", options = [
+  { text = "The hearts of the men of Israel", correct = true, line = "pb-15-6" },
+  { text = "The king's crown" },
+  { text = "The ark of God" },
+] }
+
+[[scenes.beats]]
+id = "pb-flee"
+when = "watch"
+hint = "Watch the palace."
+lines = ["pb-15-13"]
+
+[[scenes.beats]]
+id = "pb-weep"
+when = "near gate"
+hint = "Go to the gate when the runner comes."
+lines = ["pb-news", "pb-18-33"]
+
+[retell]
+teller = "The old scribe"
+listener = "A child"
+intro = [
+  { id = "rt-pb", layer = "daily_life", text = "The old scribe tells the story of the parable to a child learning letters, and the child tells it back." },
+]
+
+[[retell.cards]]
+id = "c-pb-lamb"
+kind = "pick"
+prompt = "In Nathan's story, what did the poor man have?"
+hint = "Nothing else."
+options = [
+  { text = "One little ewe lamb, which he had bought and nourished", correct = true, line = "pb-12-3" },
+  { text = "A field of barley" },
+  { text = "A herd of cattle" },
+]
+
+[[retell.cards]]
+id = "c-pb-man"
+kind = "pick"
+prompt = "Who was the rich man in the parable?"
+hint = "Nathan said it to the king."
+options = [
+  { text = "Thou art the man", correct = true, line = "pb-12-7" },
+  { text = "Joab" },
+  { text = "Uriah" },
+]
+
+[[retell.cards]]
+id = "c-pb-sinned"
+kind = "pick"
+prompt = "What did David say to Nathan?"
+hint = "Two words in Hebrew."
+options = [
+  { text = "I have sinned against the LORD", correct = true, line = "pb-12-13" },
+  { text = "Get out of my house" },
+  { text = "It was Joab's doing" },
+]
+
+[[retell.cards]]
+id = "c-pb-order"
+kind = "order"
+prompt = "Put these in order."
+hint = "From the letter to the gate."
+items = [
+  { text = "David tarries at Jerusalem", line = "pb-11-1" },
+  { text = "The letter is sent by Uriah's hand", line = "pb-11-14" },
+  { text = "Nathan tells of the ewe lamb", line = "pb-12-3" },
+  { text = "Absalom steals the hearts of Israel", line = "pb-15-6" },
+  { text = "O my son Absalom", line = "pb-18-33" },
+]
+
+[[retell.cards]]
+id = "c-pb-grief"
+kind = "pick"
+prompt = "What did David cry over Absalom?"
+hint = "My son, my son."
+options = [
+  { text = "Would God I had died for thee", correct = true, line = "pb-18-33" },
+  { text = "You deserved it" },
+  { text = "Bury him far away" },
+]

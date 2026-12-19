@@ -552,6 +552,7 @@ function update(dt, now) {
   }
   if (now > lion.poseUntil) lion.pose = 'walk';
 
+  towProp();
   sound.setLoopGain('gentle_river', riverGain(lion.y));
   checkRegion();
   checkNear();
@@ -562,6 +563,14 @@ function update(dt, now) {
     Object.assign(a, p);
   }
   updateAnimals(dt);
+}
+
+/** A scene can name a prop the player pulls along, such as a cart. */
+function towProp() {
+  const prop = s.scene?.tow && (s.scene.props ?? []).find((p) => p.id === s.scene.tow);
+  if (!prop) return;
+  prop.x = s.lion.x - (s.lion.facing ?? 1) * 56;
+  prop.y = s.lion.y + 4;
 }
 
 function checkRegion() {

@@ -1,0 +1,269 @@
+# The Sling. Written with tools/chapter_writer.py; checked by `witness check`.
+id = "34-the-sling"
+number = 34
+title = "The Sling"
+witness = "A water boy in Saul's camp"
+passages = ["1 Samuel 16:6-13", "1 Samuel 17:4-11", "1 Samuel 17:17-18", "1 Samuel 17:20", "1 Samuel 17:23-26", "1 Samuel 17:32-47", "1 Samuel 17:49-51"]
+translation = "KJV"
+words = [
+  { hebrew = "לֵבָב", translit = "levav", meaning = "heart", ref = "1 Samuel 16:7" },
+  { hebrew = "דָּוִד", translit = "David", meaning = "David; the name is close to the word for beloved", ref = "1 Samuel 16:13" },
+  { hebrew = "קֶלַע", translit = "kela", meaning = "sling", ref = "1 Samuel 17:40" },
+]
+
+[[scenes]]
+id = "sl-bethlehem"
+title = "The youngest"
+intro = [
+  { id = "sl-you", layer = "daily_life", text = "You are a Bethlehem child. Today the prophet Samuel has come to a sacrifice, and everyone has washed." },
+]
+tasks = [
+  { id = "t-sl-water", verb = "carry water", lines = [{ id = "t-sl-water-l", layer = "daily_life", text = "You carry water to the elders at the sacrifice." }] },
+]
+event = [
+  { id = "sl-16-6", layer = "retelling", ref = "1 Samuel 16:6", text = "When they were come, Samuel looked on Eliab, the eldest son of Jesse, and said, surely the LORD'S anointed is before him." },
+  { id = "sl-16-7", layer = "scripture", ref = "1 Samuel 16:7", text = "But the LORD said unto Samuel, Look not on his countenance, or on the height of his stature; because I have refused him: for the LORD seeth not as man seeth; for man looketh on the outward appearance, but the LORD looketh on the heart." },
+  { id = "sl-16-8", layer = "retelling", ref = "1 Samuel 16:8-10", text = "Jesse made Abinadab and Shammah and seven of his sons pass before Samuel, and Samuel said, the LORD hath not chosen these." },
+  { id = "sl-16-11", layer = "scripture", ref = "1 Samuel 16:11", text = "And Samuel said unto Jesse, Are here all thy children? And he said, There remaineth yet the youngest, and, behold, he keepeth the sheep. And Samuel said unto Jesse, Send and fetch him: for we will not sit down till he come hither." },
+  { id = "sl-fetch", layer = "daily_life", text = "Someone points at you. Run, they say. You run all the way to the sheep on the hill." },
+  { id = "sl-16-12", layer = "scripture", ref = "1 Samuel 16:12", text = "And he sent, and brought him in. Now he was ruddy, and withal of a beautiful countenance, and goodly to look to. And the LORD said, Arise, anoint him: for this is he." },
+  { id = "sl-16-13", layer = "retelling", ref = "1 Samuel 16:13", text = "Samuel took the horn of oil and anointed him in the midst of his brethren, and the Spirit of the LORD came upon David from that day forward." },
+]
+marks = [
+  { id = "m-sl-16-7", label = "The LORD looketh on the heart", line = "sl-16-7" },
+  { id = "m-sl-16-11", label = "He keepeth the sheep", line = "sl-16-11" },
+  { id = "m-sl-16-13", label = "Anointed him in the midst of his brethren", line = "sl-16-13" },
+]
+
+[[scenes.beats]]
+id = "sl-eliab"
+when = "watch"
+hint = "Watch Samuel and the sons of Jesse."
+lines = ["sl-16-6", "sl-16-7"]
+
+[[scenes.beats]]
+id = "sl-seven"
+when = "watch"
+hint = "Keep watching."
+lines = ["sl-16-8", "sl-16-11"]
+
+[[scenes.beats]]
+id = "sl-run"
+when = "near david"
+hint = "Run to the hill and fetch the youngest son."
+lines = ["sl-fetch"]
+
+[[scenes.beats]]
+id = "sl-heart"
+when = "ask"
+lines = ["sl-16-12", "sl-16-13"]
+ask = { prompt = "Why was Eliab not chosen, though he was tall?", options = [
+  { text = "Man looketh on the outward appearance, but the LORD looketh on the heart", correct = true, line = "sl-16-7" },
+  { text = "He was too old" },
+  { text = "He was not at the sacrifice" },
+] }
+
+[[scenes]]
+id = "sl-elah"
+title = "The valley of Elah"
+intro = [
+  { id = "sl-camp", layer = "daily_life", text = "Now you carry water in Saul's camp on one side of the valley of Elah. The Philistines are on the other." },
+]
+tasks = [
+  { id = "t-sl-carry", verb = "carry water", lines = [{ id = "t-sl-carry-l", layer = "daily_life", text = "You carry water skins along the line of soldiers." }] },
+]
+event = [
+  { id = "sl-17-4", layer = "scripture", ref = "1 Samuel 17:4", text = "And there went out a champion out of the camp of the Philistines, named Goliath, of Gath, whose height was six cubits and a span." },
+  { id = "sl-17-5", layer = "retelling", ref = "1 Samuel 17:5-7", text = "He had an helmet of brass, a coat of mail weighing five thousand shekels of brass, greaves of brass on his legs, and a target of brass between his shoulders. The staff of his spear was like a weaver's beam, and one bearing a shield went before him." },
+  { id = "sl-17-8", layer = "retelling", ref = "1 Samuel 17:8-10", text = "He stood and cried unto the armies of Israel, choose you a man for you, and let him come down to me. If he be able to kill me, we will be your servants, and if I prevail, ye shall be our servants. I defy the armies of Israel this day." },
+  { id = "sl-17-11", layer = "scripture", ref = "1 Samuel 17:11", text = "When Saul and all Israel heard those words of the Philistine, they were dismayed, and greatly afraid." },
+  { id = "sl-17-17", layer = "retelling", ref = "1 Samuel 17:17-18", text = "Jesse told David to take for his brethren an ephah of parched corn and ten loaves and run to the camp, and to carry ten cheeses to the captain of their thousand." },
+  { id = "sl-17-20", layer = "retelling", ref = "1 Samuel 17:20", text = "David rose up early, left the sheep with a keeper, and came to the trench as the host was going forth to the fight and shouted for the battle." },
+]
+marks = [
+  { id = "m-sl-17-4", label = "Goliath, of Gath", line = "sl-17-4" },
+  { id = "m-sl-17-5", label = "A spear like a weaver's beam", line = "sl-17-5" },
+  { id = "m-sl-17-11", label = "They were dismayed, and greatly afraid", line = "sl-17-11" },
+]
+
+[[scenes.beats]]
+id = "sl-champion"
+when = "near line"
+hint = "Carry water to the front of the line."
+lines = ["sl-17-4", "sl-17-5"]
+
+[[scenes.beats]]
+id = "sl-defy"
+when = "watch"
+hint = "Look across the valley."
+lines = ["sl-17-8", "sl-17-11"]
+
+[[scenes.beats]]
+id = "sl-loaves"
+when = "near david"
+hint = "Go to the young man arriving with loaves and cheeses."
+lines = ["sl-17-17", "sl-17-20"]
+
+[[scenes]]
+id = "sl-who"
+title = "Who is this Philistine?"
+intro = [
+  { id = "sl-again", layer = "daily_life", text = "The giant comes out again, as he does every morning and evening." },
+]
+event = [
+  { id = "sl-17-23", layer = "retelling", ref = "1 Samuel 17:23-25", text = "As David talked with his brethren, the champion came up and spake the same words, and David heard them. All the men of Israel fled from him and were sore afraid, and said the king would enrich the man who killed him." },
+  { id = "sl-17-26", layer = "scripture", ref = "1 Samuel 17:26", text = "And David spake to the men that stood by him, saying, What shall be done to the man that killeth this Philistine, and taketh away the reproach from Israel? for who is this uncircumcised Philistine, that he should defy the armies of the living God?" },
+  { id = "sl-17-32", layer = "scripture", ref = "1 Samuel 17:32", text = "And David said to Saul, Let no man’s heart fail because of him; thy servant will go and fight with this Philistine." },
+  { id = "sl-17-33", layer = "retelling", ref = "1 Samuel 17:33", text = "Saul said, thou art not able to go against this Philistine to fight with him, for thou art but a youth, and he a man of war from his youth." },
+  { id = "sl-17-34", layer = "retelling", ref = "1 Samuel 17:34-36", text = "David said he kept his father's sheep, and when a lion and a bear came and took a lamb out of the flock, he went after it and delivered it out of its mouth. Both the lion and the bear he had slain, and this Philistine would be as one of them." },
+  { id = "sl-17-37", layer = "scripture", ref = "1 Samuel 17:37", text = "David said moreover, The LORD that delivered me out of the paw of the lion, and out of the paw of the bear, he will deliver me out of the hand of this Philistine. And Saul said unto David, Go, and the LORD be with thee." },
+  { id = "sl-17-38", layer = "retelling", ref = "1 Samuel 17:38-39", text = "Saul armed David with his armour, an helmet of brass and a coat of mail, and David girded his sword and tried to go, but said, I cannot go with these, for I have not proved them. And he put them off." },
+  { id = "sl-17-40", layer = "scripture", ref = "1 Samuel 17:40", text = "And he took his staff in his hand, and chose him five smooth stones out of the brook, and put them in a shepherd’s bag which he had, even in a scrip; and his sling was in his hand: and he drew near to the Philistine." },
+]
+marks = [
+  { id = "m-sl-17-26", label = "Defy the armies of the living God", line = "sl-17-26" },
+  { id = "m-sl-17-34", label = "A lion, and a bear", line = "sl-17-34" },
+  { id = "m-sl-17-37", label = "The LORD will deliver me", line = "sl-17-37" },
+  { id = "m-sl-17-40", label = "Five smooth stones out of the brook", line = "sl-17-40" },
+]
+
+[[scenes.beats]]
+id = "sl-heard"
+when = "watch"
+hint = "Watch the young man from Bethlehem."
+lines = ["sl-17-23", "sl-17-26"]
+
+[[scenes.beats]]
+id = "sl-saul"
+when = "near saul"
+hint = "Carry water to the king's tent."
+lines = ["sl-17-32", "sl-17-33", "sl-17-34", "sl-17-37"]
+
+[[scenes.beats]]
+id = "sl-armour"
+when = "watch"
+hint = "Watch David try on the armour."
+lines = ["sl-17-38"]
+
+[[scenes.beats]]
+id = "sl-stones"
+when = "ask"
+lines = ["sl-17-40"]
+ask = { prompt = "What does David take instead of the armour?", options = [
+  { text = "His staff, five smooth stones, and his sling", correct = true, line = "sl-17-40" },
+  { text = "A sword and shield" },
+  { text = "A bow and arrows" },
+] }
+
+[[scenes]]
+id = "sl-stone"
+title = "The stone"
+intro = [
+  { id = "sl-brook", layer = "daily_life", text = "David goes down to the brook and kneels. You are close enough to hear the stones click in his bag." },
+]
+event = [
+  { id = "sl-17-41", layer = "retelling", ref = "1 Samuel 17:41-44", text = "The Philistine came on and drew near, and when he looked about and saw David, he disdained him, for he was but a youth, and said, am I a dog, that thou comest to me with staves? He cursed David by his gods." },
+  { id = "sl-17-45", layer = "scripture", ref = "1 Samuel 17:45", text = "Then said David to the Philistine, Thou comest to me with a sword, and with a spear, and with a shield: but I come to thee in the name of the LORD of hosts, the God of the armies of Israel, whom thou hast defied." },
+  { id = "sl-17-46", layer = "retelling", ref = "1 Samuel 17:46", text = "This day will the LORD deliver thee into mine hand, that all the earth may know that there is a God in Israel." },
+  { id = "sl-17-47", layer = "scripture", ref = "1 Samuel 17:47", text = "And all this assembly shall know that the LORD saveth not with sword and spear: for the battle is the LORD’s, and he will give you into our hands." },
+  { id = "sl-17-49", layer = "scripture", ref = "1 Samuel 17:49", text = "And David put his hand in his bag, and took thence a stone, and slang it, and smote the Philistine in his forehead, that the stone sunk into his forehead; and he fell upon his face to the earth." },
+  { id = "sl-17-50", layer = "scripture", ref = "1 Samuel 17:50", text = "So David prevailed over the Philistine with a sling and with a stone, and smote the Philistine, and slew him; but there was no sword in the hand of David." },
+  { id = "sl-17-51", layer = "retelling", ref = "1 Samuel 17:51", text = "David ran and stood upon the Philistine, and when the Philistines saw their champion was dead, they fled." },
+]
+marks = [
+  { id = "m-sl-17-45", label = "In the name of the LORD of hosts", line = "sl-17-45" },
+  { id = "m-sl-17-47", label = "The battle is the LORD'S", line = "sl-17-47" },
+  { id = "m-sl-17-50", label = "There was no sword in the hand of David", line = "sl-17-50" },
+]
+
+[[scenes.beats]]
+id = "sl-near"
+when = "near brook"
+hint = "Go down toward the brook behind David, but no farther."
+lines = ["sl-17-41"]
+
+[[scenes.beats]]
+id = "sl-name"
+when = "ask"
+lines = ["sl-17-45"]
+ask = { prompt = "In whose name does David say he comes?", options = [
+  { text = "In the name of the LORD of hosts", correct = true, line = "sl-17-45" },
+  { text = "In the name of King Saul" },
+  { text = "In his father's name" },
+] }
+
+[[scenes.beats]]
+id = "sl-battle"
+when = "watch"
+hint = "Watch from the brook."
+lines = ["sl-17-46", "sl-17-47"]
+
+[[scenes.beats]]
+id = "sl-fell"
+when = "watch"
+hint = "Watch."
+lines = ["sl-17-49", "sl-17-50", "sl-17-51"]
+
+[retell]
+teller = "The old water carrier of Elah"
+listener = "A child"
+intro = [
+  { id = "rt-sl", layer = "daily_life", text = "The old water carrier keeps a smooth stone from the brook of Elah in his pocket. He tells it, and the child tells it back." },
+]
+
+[[retell.cards]]
+id = "c-sl-heart"
+kind = "pick"
+prompt = "What does the LORD look on?"
+hint = "Not the outward appearance."
+options = [
+  { text = "The heart", correct = true, line = "sl-16-7" },
+  { text = "The height" },
+  { text = "The family" },
+]
+
+[[retell.cards]]
+id = "c-sl-where"
+kind = "pick"
+prompt = "Where was David when Samuel came?"
+hint = "The youngest."
+options = [
+  { text = "Keeping the sheep", correct = true, line = "sl-16-11" },
+  { text = "In the king's court" },
+  { text = "At the battle" },
+]
+
+[[retell.cards]]
+id = "c-sl-armour"
+kind = "pick"
+prompt = "Why did David put off Saul's armour?"
+hint = "He had not tried it."
+options = [
+  { text = "He said, I cannot go with these, for I have not proved them", correct = true, line = "sl-17-38" },
+  { text = "It was too small" },
+  { text = "Saul took it back" },
+]
+
+[[retell.cards]]
+id = "c-sl-order"
+kind = "order"
+prompt = "Put these in order."
+hint = "From Bethlehem to the brook."
+items = [
+  { text = "Samuel anoints David", line = "sl-16-13" },
+  { text = "Goliath defies Israel", line = "sl-17-8" },
+  { text = "David brings loaves to his brothers", line = "sl-17-20" },
+  { text = "He chooses five smooth stones", line = "sl-17-40" },
+  { text = "The stone sinks into his forehead", line = "sl-17-49" },
+]
+
+[[retell.cards]]
+id = "c-sl-battle"
+kind = "pick"
+prompt = "What did David say the battle is?"
+hint = "Whose battle."
+options = [
+  { text = "The LORD'S", correct = true, line = "sl-17-47" },
+  { text = "Saul's" },
+  { text = "Israel's alone" },
+]

@@ -1,0 +1,268 @@
+# The Cave. Written with tools/chapter_writer.py; checked by `witness check`.
+id = "35-the-cave"
+number = 35
+title = "The Cave"
+witness = "A harpist's attendant"
+passages = ["1 Samuel 18:1-4", "1 Samuel 18:6-9", "1 Samuel 19:9-12", "1 Samuel 20:35-41", "1 Samuel 24:1-7", "1 Samuel 24:16-17"]
+translation = "KJV"
+words = [
+  { hebrew = "נֶפֶשׁ", translit = "nefesh", meaning = "soul; life, self", ref = "1 Samuel 18:1" },
+  { hebrew = "חִצִּים", translit = "chitzim", meaning = "arrows", ref = "1 Samuel 20:36" },
+  { hebrew = "מְעָרָה", translit = "me'arah", meaning = "cave", ref = "1 Samuel 24:3" },
+]
+
+[[scenes]]
+id = "cv-court"
+title = "Knit to his soul"
+intro = [
+  { id = "cv-you", layer = "daily_life", text = "You serve the young harpist at King Saul's court. You tune his strings, carry his scrolls, and keep out of the way." },
+]
+tasks = [
+  { id = "t-cv-tune", verb = "tune strings", lines = [{ id = "t-cv-tune-l", layer = "daily_life", text = "You turn a peg until the string sounds right, the way he showed you." }] },
+]
+event = [
+  { id = "cv-18-1", layer = "scripture", ref = "1 Samuel 18:1", text = "And it came to pass, when he had made an end of speaking unto Saul, that the soul of Jonathan was knit with the soul of David, and Jonathan loved him as his own soul." },
+  { id = "cv-18-2", layer = "retelling", ref = "1 Samuel 18:2", text = "Saul took him that day, and would let him go no more home to his father's house." },
+  { id = "cv-18-3", layer = "scripture", ref = "1 Samuel 18:3", text = "Then Jonathan and David made a covenant, because he loved him as his own soul." },
+  { id = "cv-18-4", layer = "scripture", ref = "1 Samuel 18:4", text = "And Jonathan stripped himself of the robe that was upon him, and gave it to David, and his garments, even to his sword, and to his bow, and to his girdle." },
+  { id = "cv-18-6", layer = "retelling", ref = "1 Samuel 18:6", text = "As they came home from the slaughter of the Philistine, the women came out of all cities of Israel singing and dancing to meet king Saul, with tabrets, with joy, and with instruments of musick." },
+  { id = "cv-18-7", layer = "scripture", ref = "1 Samuel 18:7", text = "And the women answered one another as they played, and said, Saul hath slain his thousands, and David his ten thousands." },
+  { id = "cv-18-8", layer = "retelling", ref = "1 Samuel 18:8-9", text = "Saul was very wroth, and the saying displeased him: they have ascribed unto David ten thousands, and to me but thousands, and what can he have more but the kingdom? Saul eyed David from that day and forward." },
+]
+marks = [
+  { id = "m-cv-18-1", label = "The soul of Jonathan was knit with the soul of David", line = "cv-18-1" },
+  { id = "m-cv-18-4", label = "Stripped himself of the robe", line = "cv-18-4" },
+  { id = "m-cv-18-7", label = "His thousands, and David his ten thousands", line = "cv-18-7" },
+]
+
+[[scenes.beats]]
+id = "cv-knit"
+when = "watch"
+hint = "Watch the king's son with your master."
+lines = ["cv-18-1", "cv-18-2", "cv-18-3"]
+
+[[scenes.beats]]
+id = "cv-robe"
+when = "ask"
+lines = ["cv-18-4"]
+ask = { prompt = "What did Jonathan give David?", options = [
+  { text = "His robe, garments, sword, bow and girdle", correct = true, line = "cv-18-4" },
+  { text = "A field in Gibeah" },
+  { text = "A gold ring" },
+] }
+
+[[scenes.beats]]
+id = "cv-women"
+when = "near gate"
+hint = "Go to the gate as the army comes home."
+lines = ["cv-18-6", "cv-18-7"]
+
+[[scenes.beats]]
+id = "cv-eyed"
+when = "watch"
+hint = "Watch the king."
+lines = ["cv-18-8"]
+
+[[scenes]]
+id = "cv-javelin"
+title = "Through a window"
+intro = [
+  { id = "cv-night", layer = "daily_life", text = "An evil night. The king sits in his house with his javelin across his knees, and your master plays." },
+]
+tasks = [
+  { id = "t-cv-hold", verb = "hold the lamp", lines = [{ id = "t-cv-hold-l", layer = "daily_life", text = "You hold the lamp so your master can see the strings." }] },
+]
+event = [
+  { id = "cv-19-9", layer = "retelling", ref = "1 Samuel 19:9", text = "The evil spirit from the LORD was upon Saul as he sat in his house with his javelin in his hand, and David played with his hand." },
+  { id = "cv-19-10", layer = "scripture", ref = "1 Samuel 19:10", text = "And Saul sought to smite David even to the wall with the javelin, but he slipped away out of Saul’s presence, and he smote the javelin into the wall: and David fled, and escaped that night." },
+  { id = "cv-19-11", layer = "retelling", ref = "1 Samuel 19:11-12", text = "Saul sent messengers to David's house to watch him and slay him in the morning. Michal his wife told him, if thou save not thy life to night, to morrow thou shalt be slain. So Michal let David down through a window, and he went, and fled, and escaped." },
+]
+marks = [
+  { id = "m-cv-19-10", label = "He smote the javelin into the wall", line = "cv-19-10" },
+  { id = "m-cv-19-11", label = "Let David down through a window", line = "cv-19-11" },
+]
+
+[[scenes.beats]]
+id = "cv-play"
+when = "near david"
+hint = "Bring the harp to your master."
+lines = ["cv-19-9"]
+
+[[scenes.beats]]
+id = "cv-slipped"
+when = "ask"
+lines = ["cv-19-10"]
+ask = { prompt = "Saul threw the javelin. What happened?", options = [
+  { text = "David slipped away, and it smote into the wall", correct = true, line = "cv-19-10" },
+  { text = "It struck the harp" },
+  { text = "Jonathan caught it" },
+] }
+
+[[scenes.beats]]
+id = "cv-window"
+when = "watch"
+hint = "Watch at night."
+lines = ["cv-19-11"]
+
+[[scenes]]
+id = "cv-arrows"
+title = "The arrows"
+intro = [
+  { id = "cv-field", layer = "daily_life", text = "Jonathan takes you out to a field with his bow. You are to run and find the arrows. You do not know why." },
+]
+event = [
+  { id = "cv-20-35", layer = "retelling", ref = "1 Samuel 20:35-37", text = "In the morning Jonathan went out into the field at the time appointed with David, and a little lad with him. He said, run, find out now the arrows which I shoot. As the lad ran, he shot an arrow beyond him, and cried after the lad, is not the arrow beyond thee?" },
+  { id = "cv-20-38", layer = "retelling", ref = "1 Samuel 20:38", text = "Jonathan cried after the lad, make speed, haste, stay not. The lad gathered up the arrows and came to his master." },
+  { id = "cv-20-39", layer = "scripture", ref = "1 Samuel 20:39", text = "But the lad knew not any thing: only Jonathan and David knew the matter." },
+  { id = "cv-20-40", layer = "retelling", ref = "1 Samuel 20:40-41", text = "Jonathan gave his artillery unto his lad and said, go, carry them to the city. As soon as the lad was gone, David arose out of a place toward the south and bowed himself three times, and they kissed one another and wept one with another, until David exceeded." },
+]
+marks = [
+  { id = "m-cv-20-35", label = "Is not the arrow beyond thee?", line = "cv-20-35" },
+  { id = "m-cv-20-39", label = "The lad knew not any thing", line = "cv-20-39" },
+  { id = "m-cv-20-40", label = "They kissed one another, and wept", line = "cv-20-40" },
+]
+
+[[scenes.beats]]
+id = "cv-run"
+when = "near arrow"
+hint = "Run and find the arrow."
+lines = ["cv-20-35"]
+
+[[scenes.beats]]
+id = "cv-haste"
+when = "near arrow2"
+hint = "Run farther. Make speed."
+lines = ["cv-20-38"]
+
+[[scenes.beats]]
+id = "cv-knew"
+when = "ask"
+lines = ["cv-20-39"]
+ask = { prompt = "What did the lad know about the arrows?", options = [
+  { text = "Nothing; only Jonathan and David knew the matter", correct = true, line = "cv-20-39" },
+  { text = "That they were a sign of war" },
+  { text = "That they were for a hunt" },
+] }
+
+[[scenes.beats]]
+id = "cv-gone"
+when = "near city"
+hint = "Carry the bow back to the city."
+lines = ["cv-20-40"]
+
+[[scenes]]
+id = "cv-engedi"
+title = "The cave at En-gedi"
+intro = [
+  { id = "cv-hills", layer = "daily_life", text = "You have gone with David into the wilderness. Now you hide with his men deep in a cave among the rocks of the wild goats." },
+]
+tasks = [
+  { id = "t-cv-still", verb = "keep still", lines = [{ id = "t-cv-still-l", layer = "daily_life", text = "You hold your breath in the dark of the cave." }] },
+]
+event = [
+  { id = "cv-24-1", layer = "retelling", ref = "1 Samuel 24:1-2", text = "Saul was told that David was in the wilderness of En-gedi, and took three thousand chosen men to seek David upon the rocks of the wild goats." },
+  { id = "cv-24-3", layer = "retelling", ref = "1 Samuel 24:3", text = "He came to the sheepcotes by the way, where was a cave, and Saul went in, and David and his men remained in the sides of the cave." },
+  { id = "cv-24-4", layer = "retelling", ref = "1 Samuel 24:4", text = "David's men said, behold the day of which the LORD said, I will deliver thine enemy into thine hand. Then David arose and cut off the skirt of Saul's robe privily." },
+  { id = "cv-24-5", layer = "scripture", ref = "1 Samuel 24:5", text = "And it came to pass afterward, that David’s heart smote him, because he had cut off Saul’s skirt." },
+  { id = "cv-24-6", layer = "scripture", ref = "1 Samuel 24:6", text = "And he said unto his men, The LORD forbid that I should do this thing unto my master, the LORD’s anointed, to stretch forth mine hand against him, seeing he is the anointed of the LORD." },
+  { id = "cv-24-7", layer = "retelling", ref = "1 Samuel 24:7", text = "David stayed his servants with these words and suffered them not to rise against Saul. Saul rose up out of the cave and went on his way." },
+  { id = "cv-24-16", layer = "retelling", ref = "1 Samuel 24:16", text = "When David called after him and showed the skirt, Saul said, is this thy voice, my son David? And Saul lifted up his voice and wept." },
+  { id = "cv-24-17", layer = "scripture", ref = "1 Samuel 24:17", text = "And he said to David, Thou art more righteous than I: for thou hast rewarded me good, whereas I have rewarded thee evil." },
+]
+marks = [
+  { id = "m-cv-24-4", label = "Cut off the skirt of Saul's robe", line = "cv-24-4" },
+  { id = "m-cv-24-6", label = "The LORD'S anointed", line = "cv-24-6" },
+  { id = "m-cv-24-17", label = "Thou art more righteous than I", line = "cv-24-17" },
+]
+
+[[scenes.beats]]
+id = "cv-seek"
+when = "watch"
+hint = "Watch the mouth of the cave."
+lines = ["cv-24-1", "cv-24-3"]
+
+[[scenes.beats]]
+id = "cv-skirt"
+when = "rest"
+hint = "Keep still in the dark."
+lines = ["cv-24-4", "cv-24-5"]
+
+[[scenes.beats]]
+id = "cv-anointed"
+when = "ask"
+lines = ["cv-24-6", "cv-24-7"]
+ask = { prompt = "Why did David not harm Saul?", options = [
+  { text = "He is the anointed of the LORD", correct = true, line = "cv-24-6" },
+  { text = "He was afraid of Saul's men" },
+  { text = "Saul was his friend" },
+] }
+
+[[scenes.beats]]
+id = "cv-wept"
+when = "near mouth"
+hint = "Creep to the mouth of the cave."
+lines = ["cv-24-16", "cv-24-17"]
+
+[retell]
+teller = "The old harpist's attendant"
+listener = "A child"
+intro = [
+  { id = "rt-cv", layer = "daily_life", text = "The old attendant tunes a harp while he talks, and tells it. The child tells it back." },
+]
+
+[[retell.cards]]
+id = "c-cv-knit"
+kind = "pick"
+prompt = "How does the text describe Jonathan's love for David?"
+hint = "Soul."
+options = [
+  { text = "He loved him as his own soul", correct = true, line = "cv-18-1" },
+  { text = "He loved him like a brother in arms" },
+  { text = "He feared him" },
+]
+
+[[retell.cards]]
+id = "c-cv-song"
+kind = "pick"
+prompt = "What did the women sing?"
+hint = "Thousands."
+options = [
+  { text = "Saul hath slain his thousands, and David his ten thousands", correct = true, line = "cv-18-7" },
+  { text = "Long live king Saul" },
+  { text = "The giant is fallen" },
+]
+
+[[retell.cards]]
+id = "c-cv-order"
+kind = "order"
+prompt = "Put these in order."
+hint = "From the court to the cave."
+items = [
+  { text = "Jonathan makes a covenant with David", line = "cv-18-3" },
+  { text = "The women sing of ten thousands", line = "cv-18-7" },
+  { text = "The javelin strikes the wall", line = "cv-19-10" },
+  { text = "Jonathan shoots the arrows", line = "cv-20-35" },
+  { text = "David cuts Saul's skirt in the cave", line = "cv-24-4" },
+]
+
+[[retell.cards]]
+id = "c-cv-lad"
+kind = "pick"
+prompt = "What did the lad know when he ran for the arrows?"
+hint = "Only two knew."
+options = [
+  { text = "Nothing at all", correct = true, line = "cv-20-39" },
+  { text = "That David was hiding" },
+  { text = "That Saul was coming" },
+]
+
+[[retell.cards]]
+id = "c-cv-righteous"
+kind = "pick"
+prompt = "What did Saul say to David at En-gedi?"
+hint = "He wept."
+options = [
+  { text = "Thou art more righteous than I", correct = true, line = "cv-24-17" },
+  { text = "I will find you yet" },
+  { text = "Give me back my robe" },
+]

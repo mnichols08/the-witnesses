@@ -447,7 +447,7 @@ export function drawAnimal(ctx, a, t) {
 export function drawPerson(ctx, p, t) {
   const figure = p.figure ?? (p.id === 'woman' ? 'woman' : 'man');
   const who = figure === 'woman' ? 'woman' : 'man';
-  const height = figure === 'child' ? 34 : who === 'man' ? 50 : 46;
+  const height = (figure === 'child' ? 34 : who === 'man' ? 50 : 46) * (p.size ?? 1);
   const dress = p.tint === 'fig' || p.tint === 'skins' ? p.tint : 'base';
   const stand = `person_${who}_${dress}_stand`;
   if (art[stand]) {

@@ -1,0 +1,282 @@
+# Shiloh. Written with tools/chapter_writer.py; checked by `witness check`.
+id = "31-shiloh"
+number = 31
+title = "Shiloh"
+witness = "A temple child at Shiloh"
+passages = ["1 Samuel 1:9-20", "1 Samuel 1:24-28", "1 Samuel 2:18-19", "1 Samuel 3:1-21"]
+translation = "KJV"
+words = [
+  { hebrew = "שְׁמוּאֵל", translit = "Shmuel", meaning = "Samuel; the text ties it to asking of the LORD", ref = "1 Samuel 1:20" },
+  { hebrew = "נֵר", translit = "ner", meaning = "lamp", ref = "1 Samuel 3:3" },
+  { hebrew = "דַּבֵּר", translit = "dabber", meaning = "speak", ref = "1 Samuel 3:9" },
+]
+
+[[scenes]]
+id = "sh-prayer"
+title = "Hannah"
+intro = [
+  { id = "sh-you", layer = "daily_life", text = "You sweep the floor of the house of the LORD at Shiloh, trim the lamps, and carry water for the priests." },
+]
+tasks = [
+  { id = "t-sh-sweep", verb = "sweep", lines = [{ id = "t-sh-sweep-l", layer = "daily_life", text = "You sweep the steps. Pilgrims bring a great deal of dust." }] },
+  { id = "t-sh-water", verb = "carry water", lines = [{ id = "t-sh-water-l", layer = "daily_life", text = "You carry water to the basin by the door." }] },
+]
+event = [
+  { id = "sh-1-9", layer = "retelling", ref = "1 Samuel 1:9", text = "After they had eaten in Shiloh, Hannah rose up. Eli the priest sat upon a seat by a post of the temple of the LORD." },
+  { id = "sh-1-10", layer = "scripture", ref = "1 Samuel 1:10", text = "And she was in bitterness of soul, and prayed unto the LORD, and wept sore." },
+  { id = "sh-1-11", layer = "scripture", ref = "1 Samuel 1:11", text = "And she vowed a vow, and said, O LORD of hosts, if thou wilt indeed look on the affliction of thine handmaid, and remember me, and not forget thine handmaid, but wilt give unto thine handmaid a man child, then I will give him unto the LORD all the days of his life, and there shall no razor come upon his head." },
+  { id = "sh-1-12", layer = "retelling", ref = "1 Samuel 1:12-14", text = "As she prayed, Eli marked her mouth. She spake in her heart, only her lips moved, but her voice was not heard, and Eli thought she had been drunken, and asked how long she would be drunken." },
+  { id = "sh-1-15", layer = "retelling", ref = "1 Samuel 1:15-16", text = "Hannah answered, no, my lord, I am a woman of a sorrowful spirit. I have drunk neither wine nor strong drink, but have poured out my soul before the LORD." },
+  { id = "sh-1-17", layer = "scripture", ref = "1 Samuel 1:17", text = "Then Eli answered and said, Go in peace: and the God of Israel grant thee thy petition that thou hast asked of him." },
+  { id = "sh-1-18", layer = "retelling", ref = "1 Samuel 1:18-19", text = "She went her way and did eat, and her countenance was no more sad. They rose up early, worshipped, and returned to their house to Ramah, and the LORD remembered her." },
+  { id = "sh-1-20", layer = "scripture", ref = "1 Samuel 1:20", text = "Wherefore it came to pass, when the time was come about after Hannah had conceived, that she bare a son, and called his name Samuel, saying, Because I have asked him of the LORD." },
+]
+marks = [
+  { id = "m-sh-1-10", label = "She was in bitterness of soul", line = "sh-1-10" },
+  { id = "m-sh-1-11", label = "There shall no razor come upon his head", line = "sh-1-11" },
+  { id = "m-sh-1-17", label = "Go in peace", line = "sh-1-17" },
+  { id = "m-sh-1-20", label = "Because I have asked him of the LORD", line = "sh-1-20" },
+]
+
+[[scenes.beats]]
+id = "sh-eli"
+when = "watch"
+hint = "Watch the woman by the door."
+lines = ["sh-1-9", "sh-1-10"]
+
+[[scenes.beats]]
+id = "sh-vow"
+when = "watch"
+hint = "Keep sweeping, quietly."
+lines = ["sh-1-11", "sh-1-12"]
+
+[[scenes.beats]]
+id = "sh-soul"
+when = "near eli"
+hint = "Bring water to Eli's seat."
+lines = ["sh-1-15", "sh-1-17"]
+
+[[scenes.beats]]
+id = "sh-named"
+when = "ask"
+lines = ["sh-1-18", "sh-1-20"]
+ask = { prompt = "Why did Hannah call her son Samuel?", options = [
+  { text = "Because I have asked him of the LORD", correct = true, line = "sh-1-20" },
+  { text = "After her father" },
+  { text = "Because he was born at Shiloh" },
+] }
+
+[[scenes]]
+id = "sh-lent"
+title = "Lent to the LORD"
+intro = [
+  { id = "sh-back", layer = "daily_life", text = "A few years later Hannah comes back up to Shiloh with a small boy holding her hand." },
+]
+tasks = [
+  { id = "t-sh-show", verb = "show around", lines = [{ id = "t-sh-show-l", layer = "daily_life", text = "You show the new boy where the brooms are kept." }] },
+]
+event = [
+  { id = "sh-1-24", layer = "retelling", ref = "1 Samuel 1:24-25", text = "When she had weaned him, she brought him to the house of the LORD in Shiloh with three bullocks, an ephah of flour and a bottle of wine, and the child was young. They brought the child to Eli." },
+  { id = "sh-1-26", layer = "retelling", ref = "1 Samuel 1:26", text = "She said, oh my lord, I am the woman that stood by thee here, praying unto the LORD." },
+  { id = "sh-1-27", layer = "scripture", ref = "1 Samuel 1:27", text = "For this child I prayed; and the LORD hath given me my petition which I asked of him:" },
+  { id = "sh-1-28", layer = "retelling", ref = "1 Samuel 1:28", text = "Therefore also I have lent him to the LORD; as long as he liveth he shall be lent to the LORD. And he worshipped the LORD there." },
+  { id = "sh-2-18", layer = "retelling", ref = "1 Samuel 2:18-19", text = "Samuel ministered before the LORD, being a child, girded with a linen ephod. His mother made him a little coat and brought it to him from year to year, when she came up with her husband to offer the yearly sacrifice." },
+]
+marks = [
+  { id = "m-sh-1-27", label = "For this child I prayed", line = "sh-1-27" },
+  { id = "m-sh-1-28", label = "Lent to the LORD", line = "sh-1-28" },
+  { id = "m-sh-2-18", label = "A linen ephod, a little coat", line = "sh-2-18" },
+]
+
+[[scenes.beats]]
+id = "sh-come"
+when = "near hannah"
+hint = "Go to the woman at the gate with the boy."
+lines = ["sh-1-24", "sh-1-26"]
+
+[[scenes.beats]]
+id = "sh-lent-ask"
+when = "ask"
+lines = ["sh-1-27", "sh-1-28"]
+ask = { prompt = "What does Hannah say she has done with the child?", options = [
+  { text = "Lent him to the LORD as long as he liveth", correct = true, line = "sh-1-28" },
+  { text = "Sold him to Eli" },
+  { text = "Brought him only for a feast" },
+] }
+
+[[scenes.beats]]
+id = "sh-coat"
+when = "rest"
+hint = "The years go by."
+lines = ["sh-2-18"]
+
+[[scenes]]
+id = "sh-night"
+title = "Speak, LORD"
+intro = [
+  { id = "sh-dark", layer = "daily_life", text = "Night in the house of the LORD. You and Samuel sleep near the lamp. Your job is to keep it from going out." },
+]
+tasks = [
+  { id = "t-sh-trim", verb = "trim lamp", lines = [{ id = "t-sh-trim-l", layer = "daily_life", text = "You trim the wick and add a little oil. The flame stands up straight." }] },
+]
+event = [
+  { id = "sh-3-1", layer = "scripture", ref = "1 Samuel 3:1", text = "And the child Samuel ministered unto the LORD before Eli. And the word of the LORD was precious in those days; there was no open vision." },
+  { id = "sh-3-2", layer = "retelling", ref = "1 Samuel 3:2-3", text = "At that time Eli's eyes began to wax dim, that he could not see, and he lay down in his place, and ere the lamp of God went out in the temple of the LORD, where the ark of God was, Samuel was laid down to sleep." },
+  { id = "sh-3-4", layer = "scripture", ref = "1 Samuel 3:4", text = "That the LORD called Samuel: and he answered, Here am I." },
+  { id = "sh-3-5", layer = "scripture", ref = "1 Samuel 3:5", text = "And he ran unto Eli, and said, Here am I; for thou calledst me. And he said, I called not; lie down again. And he went and lay down." },
+  { id = "sh-3-6", layer = "retelling", ref = "1 Samuel 3:6", text = "The LORD called yet again, Samuel. Samuel arose and went to Eli and said, here am I, for thou didst call me. He answered, I called not, my son, lie down again." },
+  { id = "sh-3-7", layer = "retelling", ref = "1 Samuel 3:7", text = "Samuel did not yet know the LORD, and the word of the LORD was not yet revealed unto him." },
+  { id = "sh-3-8", layer = "retelling", ref = "1 Samuel 3:8", text = "The LORD called Samuel again the third time, and he went to Eli, and Eli perceived that the LORD had called the child." },
+  { id = "sh-3-9", layer = "scripture", ref = "1 Samuel 3:9", text = "Therefore Eli said unto Samuel, Go, lie down: and it shall be, if he call thee, that thou shalt say, Speak, LORD; for thy servant heareth. So Samuel went and lay down in his place." },
+  { id = "sh-3-10", layer = "scripture", ref = "1 Samuel 3:10", text = "And the LORD came, and stood, and called as at other times, Samuel, Samuel. Then Samuel answered, Speak; for thy servant heareth." },
+  { id = "sh-3-11", layer = "retelling", ref = "1 Samuel 3:11-14", text = "The LORD told Samuel he would do a thing in Israel at which both the ears of every one that heareth it shall tingle, and that he would judge the house of Eli, because his sons made themselves vile and he restrained them not." },
+]
+marks = [
+  { id = "m-sh-3-1", label = "The word of the LORD was precious in those days", line = "sh-3-1" },
+  { id = "m-sh-3-4", label = "Here am I", line = "sh-3-4" },
+  { id = "m-sh-3-9", label = "Speak, LORD; for thy servant heareth", line = "sh-3-9" },
+  { id = "m-sh-3-10", label = "Samuel, Samuel", line = "sh-3-10" },
+]
+
+[[scenes.beats]]
+id = "sh-rare"
+when = "watch"
+hint = "Lie down by the lamp."
+lines = ["sh-3-1", "sh-3-2"]
+
+[[scenes.beats]]
+id = "sh-first"
+when = "rest"
+hint = "Sleep."
+lines = ["sh-3-4", "sh-3-5"]
+
+[[scenes.beats]]
+id = "sh-again"
+when = "watch"
+hint = "Listen in the dark."
+lines = ["sh-3-6", "sh-3-7", "sh-3-8"]
+
+[[scenes.beats]]
+id = "sh-answer"
+when = "ask"
+lines = ["sh-3-9", "sh-3-10"]
+ask = { prompt = "What does Eli tell Samuel to say?", options = [
+  { text = "Speak, LORD; for thy servant heareth", correct = true, line = "sh-3-9" },
+  { text = "Who is there?" },
+  { text = "Let me sleep" },
+] }
+
+[[scenes.beats]]
+id = "sh-tingle"
+when = "near lamp"
+hint = "Keep the lamp burning."
+lines = ["sh-3-11"]
+
+[[scenes]]
+id = "sh-morning"
+title = "Morning"
+intro = [
+  { id = "sh-doors", layer = "daily_life", text = "In the morning Samuel opens the doors of the house of the LORD, as he does every day. He does not look at Eli." },
+]
+tasks = [
+  { id = "t-sh-doors", verb = "open doors", lines = [{ id = "t-sh-doors-l", layer = "daily_life", text = "You help push the heavy doors open to the morning." }] },
+]
+event = [
+  { id = "sh-3-15", layer = "scripture", ref = "1 Samuel 3:15", text = "And Samuel lay until the morning, and opened the doors of the house of the LORD. And Samuel feared to shew Eli the vision." },
+  { id = "sh-3-16", layer = "retelling", ref = "1 Samuel 3:16-17", text = "Eli called Samuel, my son, and asked him what the thing was that the LORD had said, and told him to hide nothing from him." },
+  { id = "sh-3-18", layer = "retelling", ref = "1 Samuel 3:18", text = "Samuel told him every whit and hid nothing. And Eli said, it is the LORD: let him do what seemeth him good." },
+  { id = "sh-3-19", layer = "scripture", ref = "1 Samuel 3:19", text = "And Samuel grew, and the LORD was with him, and did let none of his words fall to the ground." },
+  { id = "sh-3-20", layer = "scripture", ref = "1 Samuel 3:20", text = "And all Israel from Dan even to Beersheba knew that Samuel was established to be a prophet of the LORD." },
+  { id = "sh-3-21", layer = "retelling", ref = "1 Samuel 3:21", text = "The LORD appeared again in Shiloh, for he revealed himself to Samuel in Shiloh by the word of the LORD." },
+]
+marks = [
+  { id = "m-sh-3-15", label = "Samuel feared to shew Eli the vision", line = "sh-3-15" },
+  { id = "m-sh-3-18", label = "It is the LORD", line = "sh-3-18" },
+  { id = "m-sh-3-20", label = "From Dan even to Beersheba", line = "sh-3-20" },
+]
+
+[[scenes.beats]]
+id = "sh-open"
+when = "near doors"
+hint = "Go to the doors with Samuel."
+lines = ["sh-3-15"]
+
+[[scenes.beats]]
+id = "sh-told"
+when = "watch"
+hint = "Watch Eli and Samuel."
+lines = ["sh-3-16", "sh-3-18"]
+
+[[scenes.beats]]
+id = "sh-grew"
+when = "ask"
+lines = ["sh-3-19", "sh-3-20", "sh-3-21"]
+ask = { prompt = "As Samuel grew, what happened to his words?", options = [
+  { text = "The LORD let none of his words fall to the ground", correct = true, line = "sh-3-19" },
+  { text = "No one listened" },
+  { text = "He wrote them on the walls" },
+] }
+
+[retell]
+teller = "The old temple servant"
+listener = "A child"
+intro = [
+  { id = "rt-sh", layer = "daily_life", text = "The old temple servant still trims lamps, though his hands shake. He tells it, and the child tells it back." },
+]
+
+[[retell.cards]]
+id = "c-sh-vow"
+kind = "pick"
+prompt = "What did Hannah vow?"
+hint = "If she were given a son."
+options = [
+  { text = "To give him unto the LORD all the days of his life", correct = true, line = "sh-1-11" },
+  { text = "To build a new altar" },
+  { text = "To make a pilgrimage every year" },
+]
+
+[[retell.cards]]
+id = "c-sh-eli"
+kind = "pick"
+prompt = "What did Eli first think of Hannah praying?"
+hint = "Her lips moved, but no sound."
+options = [
+  { text = "That she was drunken", correct = true, line = "sh-1-12" },
+  { text = "That she was sick" },
+  { text = "That she was a prophetess" },
+]
+
+[[retell.cards]]
+id = "c-sh-order"
+kind = "order"
+prompt = "Put the night in order."
+hint = "How many times was he called?"
+items = [
+  { text = "The LORD called Samuel", line = "sh-3-4" },
+  { text = "He ran to Eli, here am I", line = "sh-3-5" },
+  { text = "He was called yet again", line = "sh-3-6" },
+  { text = "The third time, Eli perceived", line = "sh-3-8" },
+  { text = "Speak; for thy servant heareth", line = "sh-3-10" },
+]
+
+[[retell.cards]]
+id = "c-sh-lamp"
+kind = "pick"
+prompt = "Where was Samuel laid down to sleep?"
+hint = "Near the ark."
+options = [
+  { text = "In the temple of the LORD, where the ark of God was", correct = true, line = "sh-3-2" },
+  { text = "In his mother's house" },
+  { text = "Outside the gate" },
+]
+
+[[retell.cards]]
+id = "c-sh-known"
+kind = "pick"
+prompt = "Who knew Samuel was a prophet?"
+hint = "From the north to the south."
+options = [
+  { text = "All Israel from Dan even to Beersheba", correct = true, line = "sh-3-20" },
+  { text = "Only Eli" },
+  { text = "Only his mother" },
+]

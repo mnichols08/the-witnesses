@@ -1,0 +1,248 @@
+# The Split. Written with tools/chapter_writer.py; checked by `witness check`.
+id = "39-the-split"
+number = 39
+title = "The Split"
+witness = "A conscripted laborer"
+passages = ["1 Kings 11:4", "1 Kings 11:11", "1 Kings 11:29-31", "1 Kings 12:3-17", "1 Kings 12:19-20", "1 Kings 12:28-29"]
+translation = "KJV"
+words = [
+  { hebrew = "עֹל", translit = "ol", meaning = "yoke", ref = "1 Kings 12:4" },
+  { hebrew = "זְקֵנִים", translit = "zekenim", meaning = "old men; elders", ref = "1 Kings 12:6" },
+  { hebrew = "לְאֹהָלֶיךָ", translit = "le'ohalekha", meaning = "to your tents", ref = "1 Kings 12:16" },
+]
+
+[[scenes]]
+id = "sp-levy"
+title = "The heavy yoke"
+intro = [
+  { id = "sp-you", layer = "daily_life", text = "You were taken from your village for the king's work: a month in Lebanon, two months at home, and back again. Your hands are rope burns and splinters." },
+]
+tasks = [
+  { id = "t-sp-haul", verb = "haul timber", lines = [{ id = "t-sp-haul-l", layer = "daily_life", text = "You lean into the rope with twenty others, and the log moves a little." }] },
+]
+event = [
+  { id = "sp-11-4", layer = "scripture", ref = "1 Kings 11:4", text = "For it came to pass, when Solomon was old, that his wives turned away his heart after other gods: and his heart was not perfect with the LORD his God, as was the heart of David his father." },
+  { id = "sp-11-11", layer = "retelling", ref = "1 Kings 11:11", text = "The LORD said unto Solomon, forasmuch as thou hast not kept my covenant and my statutes, I will surely rend the kingdom from thee, and will give it to thy servant." },
+  { id = "sp-told", layer = "daily_life", text = "Your overseer, Jeroboam, comes back from the road alone, in a new torn piece of cloth. That night the story goes round the camp." },
+  { id = "sp-11-29", layer = "retelling", ref = "1 Kings 11:29-30", text = "When Jeroboam went out of Jerusalem, the prophet Ahijah the Shilonite found him in the way, clad with a new garment, and they two were alone in the field. Ahijah caught the new garment that was on him and rent it in twelve pieces." },
+  { id = "sp-11-31", layer = "scripture", ref = "1 Kings 11:31", text = "And he said to Jeroboam, Take thee ten pieces: for thus saith the LORD, the God of Israel, Behold, I will rend the kingdom out of the hand of Solomon, and will give ten tribes to thee:" },
+]
+marks = [
+  { id = "m-sp-11-4", label = "His wives turned away his heart", line = "sp-11-4" },
+  { id = "m-sp-11-29", label = "Rent it in twelve pieces", line = "sp-11-29" },
+  { id = "m-sp-11-31", label = "Take thee ten pieces", line = "sp-11-31" },
+]
+
+[[scenes.beats]]
+id = "sp-old"
+when = "watch"
+hint = "Listen to the laborers talk about the old king."
+lines = ["sp-11-4", "sp-11-11"]
+
+[[scenes.beats]]
+id = "sp-cloth"
+when = "near jeroboam"
+hint = "Go to your overseer at the fire."
+lines = ["sp-told", "sp-11-29"]
+
+[[scenes.beats]]
+id = "sp-ten"
+when = "ask"
+lines = ["sp-11-31"]
+ask = { prompt = "How many pieces was Jeroboam told to take?", options = [
+  { text = "Ten", correct = true, line = "sp-11-31" },
+  { text = "Twelve" },
+  { text = "Two" },
+] }
+
+[[scenes]]
+id = "sp-shechem"
+title = "Three days"
+intro = [
+  { id = "sp-new", layer = "daily_life", text = "Solomon is dead. All Israel goes to Shechem to make his son Rehoboam king. You go too, hoping." },
+]
+event = [
+  { id = "sp-12-3", layer = "retelling", ref = "1 Kings 12:3", text = "They sent and called Jeroboam, and all the congregation of Israel came and spake unto Rehoboam, saying," },
+  { id = "sp-12-4", layer = "scripture", ref = "1 Kings 12:4", text = "Thy father made our yoke grievous: now therefore make thou the grievous service of thy father, and his heavy yoke which he put upon us, lighter, and we will serve thee." },
+  { id = "sp-12-5", layer = "retelling", ref = "1 Kings 12:5", text = "He said unto them, depart yet for three days, then come again to me. And the people departed." },
+  { id = "sp-12-6", layer = "retelling", ref = "1 Kings 12:6-7", text = "Rehoboam consulted with the old men that stood before Solomon. They said, if thou wilt be a servant unto this people this day, and answer them, and speak good words to them, then they will be thy servants for ever." },
+  { id = "sp-12-8", layer = "retelling", ref = "1 Kings 12:8-10", text = "But he forsook the counsel of the old men and consulted with the young men that were grown up with him, and they told him to say, my little finger shall be thicker than my father's loins." },
+  { id = "sp-12-11", layer = "scripture", ref = "1 Kings 12:11", text = "And now whereas my father did lade you with a heavy yoke, I will add to your yoke: my father hath chastised you with whips, but I will chastise you with scorpions." },
+]
+marks = [
+  { id = "m-sp-12-4", label = "Make his heavy yoke lighter", line = "sp-12-4" },
+  { id = "m-sp-12-6", label = "Be a servant unto this people", line = "sp-12-6" },
+  { id = "m-sp-12-11", label = "I will chastise you with scorpions", line = "sp-12-11" },
+]
+
+[[scenes.beats]]
+id = "sp-ask"
+when = "near crowd"
+hint = "Stand with the crowd before the new king."
+lines = ["sp-12-3", "sp-12-4"]
+
+[[scenes.beats]]
+id = "sp-wait"
+when = "rest"
+hint = "Wait three days."
+lines = ["sp-12-5"]
+
+[[scenes.beats]]
+id = "sp-counsel"
+when = "watch"
+hint = "Watch the king's two groups of counsellors."
+lines = ["sp-12-6", "sp-12-8"]
+
+[[scenes.beats]]
+id = "sp-scorpions"
+when = "ask"
+lines = ["sp-12-11"]
+ask = { prompt = "Which counsel did Rehoboam follow?", options = [
+  { text = "The young men's: I will add to your yoke", correct = true, line = "sp-12-11" },
+  { text = "The old men's: speak good words to them" },
+  { text = "Neither" },
+] }
+
+[[scenes]]
+id = "sp-tents"
+title = "To your tents, O Israel"
+intro = [
+  { id = "sp-third", layer = "daily_life", text = "On the third day everyone comes back to hear the answer." },
+]
+event = [
+  { id = "sp-12-12", layer = "retelling", ref = "1 Kings 12:12-15", text = "Jeroboam and all the people came to Rehoboam the third day, and the king answered the people roughly, after the counsel of the young men. The king hearkened not unto the people, for the cause was from the LORD, that he might perform his saying by Ahijah the Shilonite." },
+  { id = "sp-12-16", layer = "scripture", ref = "1 Kings 12:16", text = "So when all Israel saw that the king hearkened not unto them, the people answered the king, saying, What portion have we in David? neither have we inheritance in the son of Jesse: to your tents, O Israel: now see to thine own house, David. So Israel departed unto their tents." },
+  { id = "sp-12-17", layer = "retelling", ref = "1 Kings 12:17", text = "But as for the children of Israel which dwelt in the cities of Judah, Rehoboam reigned over them." },
+  { id = "sp-12-19", layer = "retelling", ref = "1 Kings 12:19-20", text = "So Israel rebelled against the house of David unto this day. When all Israel heard that Jeroboam was come again, they called him unto the congregation and made him king over all Israel. There was none that followed the house of David, but the tribe of Judah only." },
+]
+marks = [
+  { id = "m-sp-12-16", label = "To your tents, O Israel", line = "sp-12-16" },
+  { id = "m-sp-12-19", label = "Israel rebelled against the house of David", line = "sp-12-19" },
+]
+
+[[scenes.beats]]
+id = "sp-rough"
+when = "watch"
+hint = "Listen to the king's answer."
+lines = ["sp-12-12"]
+
+[[scenes.beats]]
+id = "sp-cry"
+when = "ask"
+lines = ["sp-12-16"]
+ask = { prompt = "What did the people cry when the king answered roughly?", options = [
+  { text = "To your tents, O Israel", correct = true, line = "sp-12-16" },
+  { text = "Long live the king" },
+  { text = "Give us Solomon back" },
+] }
+
+[[scenes.beats]]
+id = "sp-home"
+when = "near road"
+hint = "Walk home with the crowd."
+lines = ["sp-12-17", "sp-12-19"]
+
+[[scenes]]
+id = "sp-calves"
+title = "Bethel and Dan"
+intro = [
+  { id = "sp-work", layer = "daily_life", text = "Under the new king there is work again. This time you haul stone to Bethel." },
+]
+tasks = [
+  { id = "t-sp-stone", verb = "haul stone", lines = [{ id = "t-sp-stone-l", layer = "daily_life", text = "You drag a stone on a sledge up the road to Bethel." }] },
+]
+event = [
+  { id = "sp-12-28", layer = "retelling", ref = "1 Kings 12:28", text = "The king took counsel and made two calves of gold, and said unto them, it is too much for you to go up to Jerusalem: behold thy gods, O Israel, which brought thee up out of the land of Egypt." },
+  { id = "sp-12-29", layer = "scripture", ref = "1 Kings 12:29", text = "And he set the one in Bethel, and the other put he in Dan." },
+  { id = "sp-heard", layer = "daily_life", text = "You have heard those words before, in the old stories of the wilderness. You set your stone down and do not pick it up again." },
+]
+marks = [
+  { id = "m-sp-12-28", label = "Too much for you to go up to Jerusalem", line = "sp-12-28" },
+  { id = "m-sp-12-29", label = "One in Bethel, and the other in Dan", line = "sp-12-29" },
+]
+
+[[scenes.beats]]
+id = "sp-made"
+when = "watch"
+hint = "Watch at the new altar."
+lines = ["sp-12-28"]
+
+[[scenes.beats]]
+id = "sp-where"
+when = "ask"
+lines = ["sp-12-29"]
+ask = { prompt = "Where did Jeroboam set the two calves?", options = [
+  { text = "One in Bethel, and the other in Dan", correct = true, line = "sp-12-29" },
+  { text = "Both in Shechem" },
+  { text = "In Jerusalem" },
+] }
+
+[[scenes.beats]]
+id = "sp-down"
+when = "near altar"
+hint = "Bring your stone to the altar."
+lines = ["sp-heard"]
+
+[retell]
+teller = "The old laborer"
+listener = "A child"
+intro = [
+  { id = "rt-sp", layer = "daily_life", text = "The old laborer still has the rope scars. He tells how the kingdom split, and the child tells it back." },
+]
+
+[[retell.cards]]
+id = "c-sp-pieces"
+kind = "pick"
+prompt = "Into how many pieces did Ahijah rend the garment?"
+hint = "One for each tribe."
+options = [
+  { text = "Twelve", correct = true, line = "sp-11-29" },
+  { text = "Ten" },
+  { text = "Two" },
+]
+
+[[retell.cards]]
+id = "c-sp-old"
+kind = "pick"
+prompt = "What did the old men counsel?"
+hint = "Be a servant."
+options = [
+  { text = "Speak good words, and they will serve thee for ever", correct = true, line = "sp-12-6" },
+  { text = "Raise the taxes" },
+  { text = "Go to war" },
+]
+
+[[retell.cards]]
+id = "c-sp-young"
+kind = "pick"
+prompt = "What did the young men tell Rehoboam to say?"
+hint = "His finger."
+options = [
+  { text = "My little finger shall be thicker than my father's loins", correct = true, line = "sp-12-8" },
+  { text = "I will lighten your yoke" },
+  { text = "Go home in peace" },
+]
+
+[[retell.cards]]
+id = "c-sp-order"
+kind = "order"
+prompt = "Put these in order."
+hint = "From the torn garment to Dan."
+items = [
+  { text = "Ahijah rends the garment", line = "sp-11-29" },
+  { text = "Make his heavy yoke lighter", line = "sp-12-4" },
+  { text = "I will chastise you with scorpions", line = "sp-12-11" },
+  { text = "To your tents, O Israel", line = "sp-12-16" },
+  { text = "Calves of gold at Bethel and Dan", line = "sp-12-29" },
+]
+
+[[retell.cards]]
+id = "c-sp-judah"
+kind = "pick"
+prompt = "Which tribe still followed the house of David?"
+hint = "The southern one."
+options = [
+  { text = "Judah only", correct = true, line = "sp-12-19" },
+  { text = "Ephraim" },
+  { text = "Dan" },
+]

@@ -1,0 +1,246 @@
+# The Procession. Written with tools/chapter_writer.py; checked by `witness check`.
+id = "36-the-procession"
+number = 36
+title = "The Procession"
+witness = "A Levite's child in a procession"
+passages = ["2 Samuel 5:3-4", "2 Samuel 5:6-7", "2 Samuel 6:3-7", "2 Samuel 6:12-17", "2 Samuel 7:1-3", "2 Samuel 7:12-16", "2 Samuel 7:18"]
+translation = "KJV"
+words = [
+  { hebrew = "צִיּוֹן", translit = "Tziyon", meaning = "Zion", ref = "2 Samuel 5:7" },
+  { hebrew = "תְּרוּעָה", translit = "teruah", meaning = "shouting; a trumpet blast", ref = "2 Samuel 6:15" },
+  { hebrew = "בַּיִת", translit = "bayit", meaning = "house; also a family line", ref = "2 Samuel 7:13" },
+]
+
+[[scenes]]
+id = "pr-zion"
+title = "The strong hold of Zion"
+intro = [
+  { id = "pr-you", layer = "daily_life", text = "You are the child of a Levite, and you can already play the timbrel better than your brother." },
+]
+tasks = [
+  { id = "t-pr-carry", verb = "carry instruments", lines = [{ id = "t-pr-carry-l", layer = "daily_life", text = "You carry the harps wrapped in cloth, one under each arm." }] },
+]
+event = [
+  { id = "pr-5-3", layer = "retelling", ref = "2 Samuel 5:3", text = "All the elders of Israel came to the king to Hebron, and king David made a league with them before the LORD, and they anointed David king over Israel." },
+  { id = "pr-5-4", layer = "scripture", ref = "2 Samuel 5:4", text = "David was thirty years old when he began to reign, and he reigned forty years." },
+  { id = "pr-5-6", layer = "retelling", ref = "2 Samuel 5:6", text = "The king and his men went to Jerusalem unto the Jebusites, who said, except thou take away the blind and the lame, thou shalt not come in hither, thinking David could not come in." },
+  { id = "pr-5-7", layer = "scripture", ref = "2 Samuel 5:7", text = "Nevertheless David took the strong hold of Zion: the same is the city of David." },
+]
+marks = [
+  { id = "m-pr-5-4", label = "Thirty years old when he began to reign", line = "pr-5-4" },
+  { id = "m-pr-5-7", label = "The strong hold of Zion", line = "pr-5-7" },
+]
+
+[[scenes.beats]]
+id = "pr-king"
+when = "watch"
+hint = "Watch the elders at Hebron."
+lines = ["pr-5-3", "pr-5-4"]
+
+[[scenes.beats]]
+id = "pr-city"
+when = "ask"
+lines = ["pr-5-6", "pr-5-7"]
+ask = { prompt = "What was the strong hold David took called?", options = [
+  { text = "Zion, the city of David", correct = true, line = "pr-5-7" },
+  { text = "Shiloh" },
+  { text = "Bethel" },
+] }
+
+[[scenes]]
+id = "pr-cart"
+title = "A new cart"
+intro = [
+  { id = "pr-first", layer = "daily_life", text = "The first time, the ark is set on a new cart from the house of Abinadab. You walk behind, playing." },
+]
+tasks = [
+  { id = "t-pr-play", verb = "play timbrel", lines = [{ id = "t-pr-play-l", layer = "daily_life", text = "You beat the timbrel with the heel of your hand, in time with the cymbals." }] },
+]
+event = [
+  { id = "pr-6-3", layer = "retelling", ref = "2 Samuel 6:3-4", text = "They set the ark of God upon a new cart and brought it out of the house of Abinadab in Gibeah, and Uzzah and Ahio, the sons of Abinadab, drave the new cart, and Ahio went before the ark." },
+  { id = "pr-6-5", layer = "scripture", ref = "2 Samuel 6:5", text = "And David and all the house of Israel played before the LORD on all manner of instruments made of fir wood, even on harps, and on psalteries, and on timbrels, and on cornets, and on cymbals." },
+  { id = "pr-6-6", layer = "retelling", ref = "2 Samuel 6:6-7", text = "When they came to Nachon's threshingfloor, Uzzah put forth his hand to the ark of God and took hold of it, for the oxen shook it. The anger of the LORD was kindled against Uzzah, and God smote him there, and there he died by the ark of God." },
+  { id = "pr-stop", layer = "daily_life", text = "The music stops all at once. You stand in the road holding your timbrel, and no one moves." },
+]
+marks = [
+  { id = "m-pr-6-3", label = "A new cart", line = "pr-6-3" },
+  { id = "m-pr-6-5", label = "On all manner of instruments", line = "pr-6-5" },
+  { id = "m-pr-6-6", label = "Uzzah put forth his hand", line = "pr-6-6" },
+]
+
+[[scenes.beats]]
+id = "pr-out"
+when = "near cart"
+hint = "Walk behind the cart."
+lines = ["pr-6-3"]
+
+[[scenes.beats]]
+id = "pr-music"
+when = "ask"
+lines = ["pr-6-5"]
+ask = { prompt = "What did David and all Israel play before the LORD?", options = [
+  { text = "Harps, psalteries, timbrels, cornets and cymbals", correct = true, line = "pr-6-5" },
+  { text = "Only trumpets" },
+  { text = "Nothing; they walked in silence" },
+] }
+
+[[scenes.beats]]
+id = "pr-uzzah"
+when = "watch"
+hint = "Watch the cart at the threshingfloor."
+lines = ["pr-6-6", "pr-stop"]
+
+[[scenes]]
+id = "pr-dance"
+title = "With all his might"
+intro = [
+  { id = "pr-again", layer = "daily_life", text = "Three months later they go again. This time the Levites carry the ark on their shoulders. Your father is one of them." },
+]
+tasks = [
+  { id = "t-pr-dance", verb = "dance", lines = [{ id = "t-pr-dance-l", layer = "daily_life", text = "You dance in the road until your timbrel is a blur." }] },
+]
+event = [
+  { id = "pr-6-12", layer = "retelling", ref = "2 Samuel 6:12", text = "It was told king David that the LORD had blessed the house of Obededom because of the ark of God. So David went and brought up the ark of God from the house of Obededom into the city of David with gladness." },
+  { id = "pr-6-13", layer = "retelling", ref = "2 Samuel 6:13", text = "When they that bare the ark of the LORD had gone six paces, he sacrificed oxen and fatlings." },
+  { id = "pr-6-14", layer = "scripture", ref = "2 Samuel 6:14", text = "And David danced before the LORD with all his might; and David was girded with a linen ephod." },
+  { id = "pr-6-15", layer = "scripture", ref = "2 Samuel 6:15", text = "So David and all the house of Israel brought up the ark of the LORD with shouting, and with the sound of the trumpet." },
+  { id = "pr-6-16", layer = "retelling", ref = "2 Samuel 6:16", text = "As the ark came into the city, Michal Saul's daughter looked through a window and saw king David leaping and dancing before the LORD, and she despised him in her heart." },
+  { id = "pr-6-17", layer = "scripture", ref = "2 Samuel 6:17", text = "And they brought in the ark of the LORD, and set it in his place, in the midst of the tabernacle that David had pitched for it: and David offered burnt offerings and peace offerings before the LORD." },
+]
+marks = [
+  { id = "m-pr-6-13", label = "Six paces", line = "pr-6-13" },
+  { id = "m-pr-6-14", label = "David danced before the LORD with all his might", line = "pr-6-14" },
+  { id = "m-pr-6-15", label = "With shouting, and with the sound of the trumpet", line = "pr-6-15" },
+  { id = "m-pr-6-17", label = "In the midst of the tabernacle that David had pitched", line = "pr-6-17" },
+]
+
+[[scenes.beats]]
+id = "pr-six"
+when = "near ark"
+hint = "Walk beside the bearers of the ark."
+lines = ["pr-6-12", "pr-6-13"]
+
+[[scenes.beats]]
+id = "pr-might"
+when = "watch"
+hint = "Dance with the procession."
+lines = ["pr-6-14", "pr-6-15"]
+
+[[scenes.beats]]
+id = "pr-window"
+when = "ask"
+lines = ["pr-6-16", "pr-6-17"]
+ask = { prompt = "Who looked through a window and despised David?", options = [
+  { text = "Michal, Saul's daughter", correct = true, line = "pr-6-16" },
+  { text = "Bathsheba" },
+  { text = "The Jebusite king" },
+] }
+
+[[scenes]]
+id = "pr-house"
+title = "An house of cedar"
+intro = [
+  { id = "pr-quiet", layer = "daily_life", text = "Years later, the king lives in a house of cedar. You carry instruments up to the palace for the evening." },
+]
+tasks = [
+  { id = "t-pr-wrap", verb = "wrap harps", lines = [{ id = "t-pr-wrap-l", layer = "daily_life", text = "You wrap each harp in its cloth and lay it down gently." }] },
+]
+event = [
+  { id = "pr-7-1", layer = "retelling", ref = "2 Samuel 7:1-2", text = "When the king sat in his house and the LORD had given him rest round about, he said to Nathan the prophet, see now, I dwell in an house of cedar, but the ark of God dwelleth within curtains." },
+  { id = "pr-7-3", layer = "scripture", ref = "2 Samuel 7:3", text = "And Nathan said to the king, Go, do all that is in thine heart; for the LORD is with thee." },
+  { id = "pr-7-12", layer = "retelling", ref = "2 Samuel 7:12-15", text = "The word of the LORD came to Nathan that night for David: when thy days be fulfilled, I will set up thy seed after thee, and he shall build an house for my name, and I will stablish the throne of his kingdom for ever. I will be his father, and he shall be my son, and my mercy shall not depart away from him." },
+  { id = "pr-7-16", layer = "scripture", ref = "2 Samuel 7:16", text = "And thine house and thy kingdom shall be established for ever before thee: thy throne shall be established for ever." },
+  { id = "pr-7-18", layer = "scripture", ref = "2 Samuel 7:18", text = "Then went king David in, and sat before the LORD, and he said, Who am I, O Lord GOD? and what is my house, that thou hast brought me hitherto?" },
+]
+marks = [
+  { id = "m-pr-7-1", label = "An house of cedar", line = "pr-7-1" },
+  { id = "m-pr-7-12", label = "He shall build an house for my name", line = "pr-7-12" },
+  { id = "m-pr-7-16", label = "Established for ever", line = "pr-7-16" },
+  { id = "m-pr-7-18", label = "Who am I, O Lord GOD?", line = "pr-7-18" },
+]
+
+[[scenes.beats]]
+id = "pr-cedar"
+when = "near king"
+hint = "Carry the harps to the king's house."
+lines = ["pr-7-1", "pr-7-3"]
+
+[[scenes.beats]]
+id = "pr-seed"
+when = "watch"
+hint = "Listen to Nathan in the morning."
+lines = ["pr-7-12"]
+
+[[scenes.beats]]
+id = "pr-ever"
+when = "ask"
+lines = ["pr-7-16", "pr-7-18"]
+ask = { prompt = "What was promised about David's house?", options = [
+  { text = "Thy throne shall be established for ever", correct = true, line = "pr-7-16" },
+  { text = "It would be burned" },
+  { text = "It would move to Egypt" },
+] }
+
+[retell]
+teller = "The old Levite"
+listener = "A child"
+intro = [
+  { id = "rt-pr", layer = "daily_life", text = "The old Levite still keeps his timbrel. He tells of the procession, and the child tells it back." },
+]
+
+[[retell.cards]]
+id = "c-pr-age"
+kind = "pick"
+prompt = "How old was David when he began to reign?"
+hint = "He reigned forty years."
+options = [
+  { text = "Thirty years old", correct = true, line = "pr-5-4" },
+  { text = "Twenty" },
+  { text = "Forty" },
+]
+
+[[retell.cards]]
+id = "c-pr-uzzah"
+kind = "pick"
+prompt = "What happened to Uzzah?"
+hint = "He touched the ark."
+options = [
+  { text = "He took hold of the ark, and died by it", correct = true, line = "pr-6-6" },
+  { text = "He drove the cart home" },
+  { text = "He became a priest" },
+]
+
+[[retell.cards]]
+id = "c-pr-dance"
+kind = "pick"
+prompt = "How did David dance before the LORD?"
+hint = "Linen ephod."
+options = [
+  { text = "With all his might, girded with a linen ephod", correct = true, line = "pr-6-14" },
+  { text = "Quietly, in a crown" },
+  { text = "He did not dance" },
+]
+
+[[retell.cards]]
+id = "c-pr-order"
+kind = "order"
+prompt = "Put these in order."
+hint = "From Hebron to the house of cedar."
+items = [
+  { text = "David is anointed king at Hebron", line = "pr-5-3" },
+  { text = "He takes the strong hold of Zion", line = "pr-5-7" },
+  { text = "The ark on a new cart", line = "pr-6-3" },
+  { text = "Six paces, and sacrifice", line = "pr-6-13" },
+  { text = "Thy throne shall be established for ever", line = "pr-7-16" },
+]
+
+[[retell.cards]]
+id = "c-pr-who"
+kind = "pick"
+prompt = "When the promise came, what did David ask?"
+hint = "He sat before the LORD."
+options = [
+  { text = "Who am I, O Lord GOD, and what is my house?", correct = true, line = "pr-7-18" },
+  { text = "When will I build?" },
+  { text = "Why not me?" },
+]

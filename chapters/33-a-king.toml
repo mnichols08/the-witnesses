@@ -1,0 +1,230 @@
+# A King. Written with tools/chapter_writer.py; checked by `witness check`.
+id = "33-a-king"
+number = 33
+title = "A King"
+witness = "A donkey herder at Gibeah"
+passages = ["1 Samuel 8:4-7", "1 Samuel 8:11-22", "1 Samuel 9:3-4", "1 Samuel 9:15-17", "1 Samuel 10:1", "1 Samuel 10:17-24"]
+translation = "KJV"
+words = [
+  { hebrew = "מֶלֶךְ", translit = "melekh", meaning = "king", ref = "1 Samuel 8:5" },
+  { hebrew = "אֲתֹנוֹת", translit = "atonot", meaning = "she asses", ref = "1 Samuel 9:3" },
+  { hebrew = "כֵּלִים", translit = "kelim", meaning = "stuff; baggage, vessels", ref = "1 Samuel 10:22" },
+]
+
+[[scenes]]
+id = "kg-ramah"
+title = "Make us a king"
+intro = [
+  { id = "kg-you", layer = "daily_life", text = "You herd donkeys for a man of Benjamin named Kish. On market days you go with the elders to Ramah." },
+]
+tasks = [
+  { id = "t-kg-herd", verb = "herd", lines = [{ id = "t-kg-herd-l", layer = "daily_life", text = "You keep the donkeys together at the edge of the crowd." }] },
+]
+event = [
+  { id = "kg-8-4", layer = "retelling", ref = "1 Samuel 8:4-5", text = "All the elders of Israel came to Samuel unto Ramah and said, thou art old, and thy sons walk not in thy ways: now make us a king to judge us like all the nations." },
+  { id = "kg-8-6", layer = "scripture", ref = "1 Samuel 8:6", text = "But the thing displeased Samuel, when they said, Give us a king to judge us. And Samuel prayed unto the LORD." },
+  { id = "kg-8-7", layer = "scripture", ref = "1 Samuel 8:7", text = "And the LORD said unto Samuel, Hearken unto the voice of the people in all that they say unto thee: for they have not rejected thee, but they have rejected me, that I should not reign over them." },
+  { id = "kg-8-11", layer = "retelling", ref = "1 Samuel 8:11-18", text = "Samuel told them what the king would do: he would take their sons for his chariots and his horsemen, and to plow his ground and make his weapons; their daughters to be cooks and bakers; the best of their fields and vineyards; the tenth of their seed and their sheep; and they would be his servants, and cry out in that day because of the king, and the LORD would not hear them." },
+  { id = "kg-8-19", layer = "scripture", ref = "1 Samuel 8:19", text = "Nevertheless the people refused to obey the voice of Samuel; and they said, Nay; but we will have a king over us;" },
+  { id = "kg-8-20", layer = "scripture", ref = "1 Samuel 8:20", text = "That we also may be like all the nations; and that our king may judge us, and go out before us, and fight our battles." },
+  { id = "kg-8-21", layer = "retelling", ref = "1 Samuel 8:21-22", text = "Samuel rehearsed their words in the ears of the LORD, and the LORD told him to hearken unto their voice and make them a king. Samuel sent every man unto his city." },
+]
+marks = [
+  { id = "m-kg-8-7", label = "They have rejected me", line = "kg-8-7" },
+  { id = "m-kg-8-11", label = "He will take your sons", line = "kg-8-11" },
+  { id = "m-kg-8-20", label = "That we also may be like all the nations", line = "kg-8-20" },
+]
+
+[[scenes.beats]]
+id = "kg-elders"
+when = "near elders"
+hint = "Follow the elders into Ramah."
+lines = ["kg-8-4"]
+
+[[scenes.beats]]
+id = "kg-rejected"
+when = "watch"
+hint = "Watch Samuel."
+lines = ["kg-8-6", "kg-8-7"]
+
+[[scenes.beats]]
+id = "kg-warn"
+when = "watch"
+hint = "Listen to the warning."
+lines = ["kg-8-11"]
+
+[[scenes.beats]]
+id = "kg-nay"
+when = "ask"
+lines = ["kg-8-19", "kg-8-20", "kg-8-21"]
+ask = { prompt = "After the warning, what did the people say?", options = [
+  { text = "Nay; but we will have a king over us", correct = true, line = "kg-8-19" },
+  { text = "We will think again" },
+  { text = "Let Samuel be our king" },
+] }
+
+[[scenes]]
+id = "kg-lost"
+title = "The lost asses"
+intro = [
+  { id = "kg-gone", layer = "daily_life", text = "One morning the she asses are gone from the pen. You count twice. Every one is gone." },
+]
+tasks = [
+  { id = "t-kg-search", verb = "search", lines = [{ id = "t-kg-search-l", layer = "daily_life", text = "You climb a rock and look out over the hills. Nothing." }] },
+]
+event = [
+  { id = "kg-9-3", layer = "scripture", ref = "1 Samuel 9:3", text = "And the asses of Kish Saul’s father were lost. And Kish said to Saul his son, Take now one of the servants with thee, and arise, go seek the asses." },
+  { id = "kg-9-4", layer = "retelling", ref = "1 Samuel 9:4", text = "He passed through mount Ephraim and the land of Shalisha, the land of Shalim and the land of the Benjamites, but they found them not." },
+  { id = "kg-back", layer = "daily_life", text = "Days later the asses wander home on their own. Saul does not come back with them." },
+  { id = "kg-9-15", layer = "retelling", ref = "1 Samuel 9:15-16", text = "The LORD had told Samuel in his ear a day before Saul came, saying, tomorrow about this time I will send thee a man out of the land of Benjamin, and thou shalt anoint him to be captain over my people Israel." },
+  { id = "kg-9-17", layer = "scripture", ref = "1 Samuel 9:17", text = "And when Samuel saw Saul, the LORD said unto him, Behold the man whom I spake to thee of! this same shall reign over my people." },
+  { id = "kg-10-1", layer = "scripture", ref = "1 Samuel 10:1", text = "Then Samuel took a vial of oil, and poured it upon his head, and kissed him, and said, Is it not because the LORD hath anointed thee to be captain over his inheritance?" },
+]
+marks = [
+  { id = "m-kg-9-3", label = "The asses of Kish were lost", line = "kg-9-3" },
+  { id = "m-kg-9-17", label = "This same shall reign over my people", line = "kg-9-17" },
+  { id = "m-kg-10-1", label = "A vial of oil", line = "kg-10-1" },
+]
+
+[[scenes.beats]]
+id = "kg-send"
+when = "near saul"
+hint = "Go to Kish's tall son, Saul."
+lines = ["kg-9-3", "kg-9-4"]
+
+[[scenes.beats]]
+id = "kg-home"
+when = "near pen"
+hint = "Bring the asses back into the pen."
+lines = ["kg-back"]
+
+[[scenes.beats]]
+id = "kg-told"
+when = "watch"
+hint = "Listen to the news from the road."
+lines = ["kg-9-15", "kg-9-17"]
+
+[[scenes.beats]]
+id = "kg-oil"
+when = "ask"
+lines = ["kg-10-1"]
+ask = { prompt = "What did Samuel pour on Saul's head?", options = [
+  { text = "A vial of oil", correct = true, line = "kg-10-1" },
+  { text = "Water from a well" },
+  { text = "Ashes" },
+] }
+
+[[scenes]]
+id = "kg-mizpeh"
+title = "Hid among the stuff"
+intro = [
+  { id = "kg-gather", layer = "daily_life", text = "Samuel calls the people together at Mizpeh. Your master's whole family goes, and you carry their baggage." },
+]
+tasks = [
+  { id = "t-kg-bags", verb = "stack bags", lines = [{ id = "t-kg-bags-l", layer = "daily_life", text = "You stack the bags and bundles in a pile at the edge of the camp." }] },
+]
+event = [
+  { id = "kg-10-17", layer = "retelling", ref = "1 Samuel 10:17-19", text = "Samuel called the people unto the LORD to Mizpeh, and said, ye have this day rejected your God, who himself saved you out of all your adversities, and ye have said unto him, set a king over us. Now present yourselves before the LORD by your tribes and by your thousands." },
+  { id = "kg-10-20", layer = "retelling", ref = "1 Samuel 10:20-21", text = "The tribe of Benjamin was taken, then the family of Matri, and Saul the son of Kish was taken, and when they sought him, he could not be found." },
+  { id = "kg-10-22", layer = "scripture", ref = "1 Samuel 10:22", text = "Therefore they enquired of the LORD further, if the man should yet come thither. And the LORD answered, Behold, he hath hid himself among the stuff." },
+  { id = "kg-pile", layer = "daily_life", text = "You look at the pile of bags you made. A pair of very long legs sticks out of it." },
+  { id = "kg-10-23", layer = "scripture", ref = "1 Samuel 10:23", text = "And they ran and fetched him thence: and when he stood among the people, he was higher than any of the people from his shoulders and upward." },
+  { id = "kg-10-24", layer = "scripture", ref = "1 Samuel 10:24", text = "And Samuel said to all the people, See ye him whom the LORD hath chosen, that there is none like him among all the people? And all the people shouted, and said, God save the king." },
+]
+marks = [
+  { id = "m-kg-10-22", label = "He hath hid himself among the stuff", line = "kg-10-22" },
+  { id = "m-kg-10-23", label = "Higher than any of the people", line = "kg-10-23" },
+  { id = "m-kg-10-24", label = "God save the king", line = "kg-10-24" },
+]
+
+[[scenes.beats]]
+id = "kg-tribes"
+when = "watch"
+hint = "Watch the lots being taken."
+lines = ["kg-10-17", "kg-10-20"]
+
+[[scenes.beats]]
+id = "kg-stuff"
+when = "ask"
+lines = ["kg-10-22"]
+ask = { prompt = "Saul could not be found. Where was he?", options = [
+  { text = "Hid among the stuff", correct = true, line = "kg-10-22" },
+  { text = "Gone home to Gibeah" },
+  { text = "On the roof" },
+] }
+
+[[scenes.beats]]
+id = "kg-found"
+when = "near pile"
+hint = "Go to your pile of bags."
+lines = ["kg-pile", "kg-10-23"]
+
+[[scenes.beats]]
+id = "kg-cry"
+when = "watch"
+hint = "Watch the people."
+lines = ["kg-10-24"]
+
+[retell]
+teller = "The old donkey herder"
+listener = "A child"
+intro = [
+  { id = "rt-kg", layer = "daily_life", text = "The old herder laughs telling the part about the bags. Then he tells all of it, and the child tells it back." },
+]
+
+[[retell.cards]]
+id = "c-kg-why"
+kind = "pick"
+prompt = "Why did the elders want a king?"
+hint = "Like their neighbors."
+options = [
+  { text = "To judge us like all the nations", correct = true, line = "kg-8-4" },
+  { text = "Because Samuel asked them" },
+  { text = "Because Egypt had invaded" },
+]
+
+[[retell.cards]]
+id = "c-kg-warn"
+kind = "pick"
+prompt = "What did Samuel warn the king would take?"
+hint = "Many things."
+options = [
+  { text = "Their sons, daughters, fields, and a tenth of their seed and sheep", correct = true, line = "kg-8-11" },
+  { text = "Only their gold" },
+  { text = "Nothing at all" },
+]
+
+[[retell.cards]]
+id = "c-kg-order"
+kind = "order"
+prompt = "Put these in order."
+hint = "From Ramah to Mizpeh."
+items = [
+  { text = "Make us a king", line = "kg-8-4" },
+  { text = "The asses of Kish are lost", line = "kg-9-3" },
+  { text = "Samuel anoints Saul with oil", line = "kg-10-1" },
+  { text = "Saul is found hid among the stuff", line = "kg-10-22" },
+  { text = "God save the king", line = "kg-10-24" },
+]
+
+[[retell.cards]]
+id = "c-kg-tall"
+kind = "pick"
+prompt = "How tall was Saul?"
+hint = "Shoulders."
+options = [
+  { text = "Higher than any of the people from his shoulders upward", correct = true, line = "kg-10-23" },
+  { text = "The same as everyone" },
+  { text = "Shorter than his father" },
+]
+
+[[retell.cards]]
+id = "c-kg-rejected"
+kind = "pick"
+prompt = "Whom did the LORD say the people had rejected?"
+hint = "Not Samuel."
+options = [
+  { text = "Me, that I should not reign over them", correct = true, line = "kg-8-7" },
+  { text = "Samuel's sons" },
+  { text = "The Philistines" },
+]

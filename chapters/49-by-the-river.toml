@@ -1,0 +1,236 @@
+# By the River. Written with tools/chapter_writer.py; checked by `witness check`.
+id = "49-by-the-river"
+number = 49
+title = "By the River"
+witness = "A captive child by the river"
+passages = ["Psalms 137:1-6", "Ezekiel 1:1", "Ezekiel 1:4", "Ezekiel 1:26-28", "Ezekiel 3:15", "Ezekiel 37:1-14"]
+translation = "KJV"
+words = [
+  { hebrew = "נַהֲרוֹת בָּבֶל", translit = "naharot Bavel", meaning = "the rivers of Babylon", ref = "Psalms 137:1" },
+  { hebrew = "כְּבָר", translit = "Kevar", meaning = "Chebar, a river or canal in Babylon", ref = "Ezekiel 1:1" },
+  { hebrew = "רוּחַ", translit = "ruach", meaning = "breath; also wind, and spirit", ref = "Ezekiel 37:9" },
+]
+
+[[scenes]]
+id = "rv-willows"
+title = "Upon the willows"
+intro = [
+  { id = "bv-you", layer = "daily_life", text = "You were carried away from Jerusalem as a child. Now you dig canals by the rivers of Babylon, where the land is flat and green and not your own." },
+]
+tasks = [
+  { id = "t-bv-dig", verb = "dig canal", lines = [{ id = "t-bv-dig-l", layer = "daily_life", text = "You dig the canal bank with a wooden spade and pile the mud behind you." }] },
+  { id = "t-bv-gather", verb = "gather reeds", lines = [{ id = "t-bv-gather-l", layer = "daily_life", text = "You cut reeds at the edge of the canal for baskets." }] },
+]
+event = [
+  { id = "bv-137-1", layer = "scripture", ref = "Psalms 137:1", text = "By the rivers of Babylon, there we sat down, yea, we wept, when we remembered Zion." },
+  { id = "bv-137-2", layer = "scripture", ref = "Psalms 137:2", text = "We hanged our harps upon the willows in the midst thereof." },
+  { id = "bv-137-3", layer = "scripture", ref = "Psalms 137:3", text = "For there they that carried us away captive required of us a song; and they that wasted us required of us mirth, saying, Sing us one of the songs of Zion." },
+  { id = "bv-137-4", layer = "scripture", ref = "Psalms 137:4", text = "How shall we sing the LORD’s song in a strange land?" },
+  { id = "bv-137-5", layer = "scripture", ref = "Psalms 137:5", text = "If I forget thee, O Jerusalem, let my right hand forget her cunning." },
+  { id = "bv-137-6", layer = "scripture", ref = "Psalms 137:6", text = "If I do not remember thee, let my tongue cleave to the roof of my mouth; if I prefer not Jerusalem above my chief joy." },
+]
+marks = [
+  { id = "m-bv-137-1", label = "There we sat down, yea, we wept", line = "bv-137-1" },
+  { id = "m-bv-137-2", label = "We hanged our harps upon the willows", line = "bv-137-2" },
+  { id = "m-bv-137-5", label = "If I forget thee, O Jerusalem", line = "bv-137-5" },
+]
+
+[[scenes.beats]]
+id = "bv-wept"
+when = "rest"
+hint = "Sit down by the river at the end of the day."
+lines = ["bv-137-1", "bv-137-2"]
+
+[[scenes.beats]]
+id = "bv-song"
+when = "near guards"
+hint = "Walk past the guards on the bank."
+lines = ["bv-137-3"]
+
+[[scenes.beats]]
+id = "bv-strange"
+when = "ask"
+lines = ["bv-137-4"]
+ask = { prompt = "How shall we sing the LORD's song in what kind of land?", options = [
+  { text = "A strange land", correct = true, line = "bv-137-4" },
+  { text = "A dry land" },
+  { text = "A green land" },
+] }
+
+[[scenes.beats]]
+id = "bv-forget"
+when = "watch"
+hint = "Listen to the old ones."
+lines = ["bv-137-5", "bv-137-6"]
+
+[[scenes]]
+id = "rv-chebar"
+title = "By the river Chebar"
+intro = [
+  { id = "bv-priest", layer = "daily_life", text = "There is a priest among the captives, Ezekiel the son of Buzi. One day by the river Chebar he stands very still, staring north." },
+]
+tasks = [
+  { id = "t-bv-water", verb = "carry water", lines = [{ id = "t-bv-water-l", layer = "daily_life", text = "You carry water from the canal to the houses at Telabib." }] },
+]
+event = [
+  { id = "bv-ez-1-1", layer = "scripture", ref = "Ezekiel 1:1", text = "Now it came to pass in the thirtieth year, in the fourth month, in the fifth day of the month, as I was among the captives by the river of Chebar, that the heavens were opened, and I saw visions of God." },
+  { id = "bv-ez-1-4", layer = "scripture", ref = "Ezekiel 1:4", text = "And I looked, and, behold, a whirlwind came out of the north, a great cloud, and a fire infolding itself, and a brightness was about it, and out of the midst thereof as the colour of amber, out of the midst of the fire." },
+  { id = "bv-see", layer = "daily_life", text = "You look where he looks. You see weather coming, and a brightness in the cloud, and nothing else you can name." },
+  { id = "bv-ez-1-26", layer = "retelling", ref = "Ezekiel 1:26-28", text = "Ezekiel told of the likeness of a throne, and upon it a likeness as the appearance of a man, with brightness round about like the bow that is in the cloud in the day of rain. This was the appearance of the likeness of the glory of the LORD, and when he saw it, he fell upon his face." },
+  { id = "bv-ez-3-15", layer = "scripture", ref = "Ezekiel 3:15", text = "Then I came to them of the captivity at Telabib, that dwelt by the river of Chebar, and I sat where they sat, and remained there astonished among them seven days." },
+]
+marks = [
+  { id = "m-bv-ez-1-1", label = "The heavens were opened", line = "bv-ez-1-1" },
+  { id = "m-bv-ez-1-4", label = "A whirlwind came out of the north", line = "bv-ez-1-4" },
+  { id = "m-bv-ez-1-26", label = "The likeness of the glory of the LORD", line = "bv-ez-1-26" },
+]
+
+[[scenes.beats]]
+id = "bv-north"
+when = "near ezekiel"
+hint = "Go to the priest standing by the river."
+lines = ["bv-ez-1-1", "bv-ez-1-4"]
+
+[[scenes.beats]]
+id = "bv-cloud"
+when = "watch"
+hint = "Look north."
+lines = ["bv-see", "bv-ez-1-26"]
+
+[[scenes.beats]]
+id = "bv-astonished"
+when = "ask"
+lines = ["bv-ez-3-15"]
+ask = { prompt = "Afterward, how long did Ezekiel sit astonished at Telabib?", options = [
+  { text = "Seven days", correct = true, line = "bv-ez-3-15" },
+  { text = "Forty days" },
+  { text = "One night" },
+] }
+
+[[scenes]]
+id = "rv-bones"
+title = "Can these bones live?"
+intro = [
+  { id = "bv-gather", layer = "daily_life", text = "Years later the elders gather at Ezekiel's house. You sit at the back. He tells them what he saw in a valley." },
+]
+event = [
+  { id = "bv-37-1", layer = "scripture", ref = "Ezekiel 37:1", text = "The hand of the LORD was upon me, and carried me out in the spirit of the LORD, and set me down in the midst of the valley which was full of bones," },
+  { id = "bv-37-2", layer = "scripture", ref = "Ezekiel 37:2", text = "And caused me to pass by them round about: and, behold, there were very many in the open valley; and, lo, they were very dry." },
+  { id = "bv-37-3", layer = "scripture", ref = "Ezekiel 37:3", text = "And he said unto me, Son of man, can these bones live? And I answered, O Lord GOD, thou knowest." },
+  { id = "bv-37-4", layer = "retelling", ref = "Ezekiel 37:4-6", text = "He was told to prophesy upon these bones and say, O ye dry bones, hear the word of the LORD: I will cause breath to enter into you, and ye shall live, and I will lay sinews upon you, and bring up flesh, and cover you with skin, and ye shall know that I am the LORD." },
+  { id = "bv-37-7", layer = "scripture", ref = "Ezekiel 37:7", text = "So I prophesied as I was commanded: and as I prophesied, there was a noise, and behold a shaking, and the bones came together, bone to his bone." },
+  { id = "bv-37-8", layer = "retelling", ref = "Ezekiel 37:8", text = "When he beheld, the sinews and the flesh came up upon them, and the skin covered them above, but there was no breath in them." },
+  { id = "bv-37-9", layer = "retelling", ref = "Ezekiel 37:9", text = "He was told to prophesy unto the wind: come from the four winds, O breath, and breathe upon these slain, that they may live." },
+  { id = "bv-37-10", layer = "scripture", ref = "Ezekiel 37:10", text = "So I prophesied as he commanded me, and the breath came into them, and they lived, and stood up upon their feet, an exceeding great army." },
+  { id = "bv-37-11", layer = "scripture", ref = "Ezekiel 37:11", text = "Then he said unto me, Son of man, these bones are the whole house of Israel: behold, they say, Our bones are dried, and our hope is lost: we are cut off for our parts." },
+  { id = "bv-37-12", layer = "retelling", ref = "Ezekiel 37:12-14", text = "He was told to prophesy: O my people, I will open your graves and bring you into the land of Israel, and shall put my spirit in you, and ye shall live, and I shall place you in your own land." },
+]
+marks = [
+  { id = "m-bv-37-1", label = "The valley which was full of bones", line = "bv-37-1" },
+  { id = "m-bv-37-3", label = "Son of man, can these bones live?", line = "bv-37-3" },
+  { id = "m-bv-37-10", label = "An exceeding great army", line = "bv-37-10" },
+  { id = "m-bv-37-11", label = "Our hope is lost", line = "bv-37-11" },
+  { id = "m-bv-37-12", label = "I will open your graves", line = "bv-37-12" },
+]
+
+[[scenes.beats]]
+id = "bv-valley"
+when = "rest"
+hint = "Sit at the back of the room and listen."
+lines = ["bv-37-1", "bv-37-2"]
+
+[[scenes.beats]]
+id = "bv-live"
+when = "ask"
+lines = ["bv-37-3"]
+ask = { prompt = "Asked if the bones could live, what did Ezekiel answer?", options = [
+  { text = "O Lord GOD, thou knowest", correct = true, line = "bv-37-3" },
+  { text = "No, never" },
+  { text = "Yes, tomorrow" },
+] }
+
+[[scenes.beats]]
+id = "bv-shaking"
+when = "watch"
+hint = "Keep listening."
+lines = ["bv-37-4", "bv-37-7", "bv-37-8"]
+
+[[scenes.beats]]
+id = "bv-breath"
+when = "watch"
+hint = "Keep listening."
+lines = ["bv-37-9", "bv-37-10"]
+
+[[scenes.beats]]
+id = "bv-hope"
+when = "ask"
+lines = ["bv-37-11", "bv-37-12"]
+ask = { prompt = "What were the bones, Ezekiel said?", options = [
+  { text = "The whole house of Israel", correct = true, line = "bv-37-11" },
+  { text = "The army of Babylon" },
+  { text = "The bones of the kings" },
+] }
+
+[retell]
+teller = "The captive from Jerusalem"
+listener = "A child born in Babylon"
+intro = [
+  { id = "rt-bv", layer = "daily_life", text = "By the canal, the one who was carried away tells it to a child born in Babylon, who has never seen Jerusalem. The child tells it back." },
+]
+
+[[retell.cards]]
+id = "c-bv-harps"
+kind = "pick"
+prompt = "Where did they hang their harps?"
+hint = "By the rivers."
+options = [
+  { text = "Upon the willows", correct = true, line = "bv-137-2" },
+  { text = "In the temple" },
+  { text = "On the city wall" },
+]
+
+[[retell.cards]]
+id = "c-bv-forget"
+kind = "pick"
+prompt = "What did the singers promise never to forget?"
+hint = "The city."
+options = [
+  { text = "Jerusalem", correct = true, line = "bv-137-5" },
+  { text = "Egypt" },
+  { text = "Their harps" },
+]
+
+[[retell.cards]]
+id = "c-bv-north"
+kind = "pick"
+prompt = "What came out of the north as Ezekiel watched?"
+hint = "By the river Chebar."
+options = [
+  { text = "A whirlwind, a great cloud, and a fire", correct = true, line = "bv-ez-1-4" },
+  { text = "An army" },
+  { text = "A flood" },
+]
+
+[[retell.cards]]
+id = "c-bv-order"
+kind = "order"
+prompt = "Put these in order."
+hint = "From the willows to the valley."
+items = [
+  { text = "We hanged our harps upon the willows", line = "bv-137-2" },
+  { text = "The heavens were opened by Chebar", line = "bv-ez-1-1" },
+  { text = "A valley full of dry bones", line = "bv-37-1" },
+  { text = "Bone came together to his bone", line = "bv-37-7" },
+  { text = "Breath came into them, and they lived", line = "bv-37-10" },
+]
+
+[[retell.cards]]
+id = "c-bv-promise"
+kind = "pick"
+prompt = "What was promised to the house of Israel?"
+hint = "Graves opened."
+options = [
+  { text = "I will bring you into the land of Israel", correct = true, line = "bv-37-12" },
+  { text = "You will rule Babylon" },
+  { text = "You will never return" },
+]

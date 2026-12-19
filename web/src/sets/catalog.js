@@ -24,6 +24,10 @@ export const ACTS = [
   {
     "number": 6,
     "title": "The prophets"
+  },
+  {
+    "number": 7,
+    "title": "Exile and return"
   }
 ];
 
@@ -411,5 +415,61 @@ export const CHAPTERS = [
     "title": "The Siege",
     "witness": "A child in the besieged city",
     "passages": "2 Kings 25, Lamentations"
+  },
+  {
+    "id": "49-by-the-river",
+    "act": 7,
+    "number": 49,
+    "title": "By the River",
+    "witness": "A captive child by the river",
+    "passages": "Psalm 137, Ezekiel"
+  },
+  {
+    "id": "50-the-furnace",
+    "act": 7,
+    "number": 50,
+    "title": "The Furnace",
+    "witness": "A metalworker's child at Dura",
+    "passages": "Daniel 3"
+  },
+  {
+    "id": "51-the-den",
+    "act": 7,
+    "number": 51,
+    "title": "The Den",
+    "witness": "A lion in the den",
+    "passages": "Daniel 6"
+  },
+  {
+    "id": "52-esther",
+    "act": 7,
+    "number": 52,
+    "title": "Esther",
+    "witness": "A palace maid in Susa",
+    "passages": "Esther 1–10"
+  },
+  {
+    "id": "53-the-foundation",
+    "act": 7,
+    "number": 53,
+    "title": "The Foundation",
+    "witness": "A returning child",
+    "passages": "Ezra 1–6"
+  },
+  {
+    "id": "54-the-wall",
+    "act": 7,
+    "number": 54,
+    "title": "The Wall",
+    "witness": "A wall builder's child",
+    "passages": "Nehemiah 1–8"
+  },
+  {
+    "id": "55-what-next",
+    "act": 7,
+    "number": 55,
+    "title": "What Next?",
+    "witness": "A child at the rebuilt temple",
+    "passages": "Malachi"
   }
 ];

@@ -1,0 +1,241 @@
+# The Den. Written with tools/chapter_writer.py; checked by `witness check`.
+id = "51-the-den"
+number = 51
+title = "The Den"
+witness = "A lion in the den"
+passages = ["Daniel 6:1-23", "Daniel 6:25-28"]
+translation = "KJV"
+words = [
+  { hebrew = "גֻּבָּא", translit = "gubba", meaning = "a den; a pit (Aramaic)", ref = "Daniel 6:7" },
+  { hebrew = "אַרְיָוָתָא", translit = "aryavata", meaning = "the lions (Aramaic)", ref = "Daniel 6:7" },
+  { hebrew = "כַּוִּין", translit = "kavvin", meaning = "windows (Aramaic)", ref = "Daniel 6:10" },
+]
+
+[[scenes]]
+id = "dn-keepers"
+title = "The keepers talk"
+intro = [
+  { id = "dn-you", layer = "daily_life", text = "You are a lion in a den in Babylon. Stone walls all around, and an opening high above where the keepers look down." },
+  { id = "dn-talk", layer = "daily_life", text = "The keepers talk while they throw down meat. You listen to the voices, not the words." },
+]
+tasks = [
+  { id = "t-dn-pace", verb = "pace", lines = [{ id = "t-dn-pace-l", layer = "daily_life", text = "You walk the length of the den and back, and again." }] },
+  { id = "t-dn-roar", verb = "roar", lines = [{ id = "t-dn-roar-l", layer = "daily_life", text = "You roar. It fills the stone pit and the keepers jump back." }] },
+]
+event = [
+  { id = "dn-6-1", layer = "retelling", ref = "Daniel 6:1-3", text = "It pleased Darius to set over the kingdom an hundred and twenty princes, and over them three presidents, of whom Daniel was first. Daniel was preferred above them all, because an excellent spirit was in him, and the king thought to set him over the whole realm." },
+  { id = "dn-6-4", layer = "retelling", ref = "Daniel 6:4", text = "The presidents and princes sought to find occasion against Daniel concerning the kingdom, but they could find none occasion nor fault, forasmuch as he was faithful." },
+  { id = "dn-6-5", layer = "scripture", ref = "Daniel 6:5", text = "Then said these men, We shall not find any occasion against this Daniel, except we find it against him concerning the law of his God." },
+  { id = "dn-6-6", layer = "retelling", ref = "Daniel 6:6-9", text = "They came to the king and asked him to establish a decree that whosoever should ask a petition of any God or man for thirty days, save of the king, should be cast into the den of lions, and to sign it, according to the law of the Medes and Persians, which altereth not. King Darius signed the writing and the decree." },
+]
+marks = [
+  { id = "m-dn-6-1", label = "An hundred and twenty princes", line = "dn-6-1" },
+  { id = "m-dn-6-5", label = "Concerning the law of his God", line = "dn-6-5" },
+  { id = "m-dn-6-6", label = "The law of the Medes and Persians", line = "dn-6-6" },
+]
+
+[[scenes.beats]]
+id = "dn-meat"
+when = "near opening"
+hint = "Go to where the keepers throw down meat."
+lines = ["dn-6-1", "dn-6-4"]
+
+[[scenes.beats]]
+id = "dn-occasion"
+when = "watch"
+hint = "Lie in the shade and listen."
+lines = ["dn-6-5"]
+
+[[scenes.beats]]
+id = "dn-decree"
+when = "ask"
+lines = ["dn-6-6"]
+ask = { prompt = "What did the decree forbid for thirty days?", options = [
+  { text = "To ask a petition of any God or man, save of the king", correct = true, line = "dn-6-6" },
+  { text = "To feed the lions" },
+  { text = "To leave Babylon" },
+] }
+
+[[scenes]]
+id = "dn-window"
+title = "Three times a day"
+intro = [
+  { id = "dn-news", layer = "daily_life", text = "Days later, the keepers' voices are different, low and fast." },
+]
+event = [
+  { id = "dn-6-10", layer = "scripture", ref = "Daniel 6:10", text = "Now when Daniel knew that the writing was signed, he went into his house; and his windows being open in his chamber toward Jerusalem, he kneeled upon his knees three times a day, and prayed, and gave thanks before his God, as he did aforetime." },
+  { id = "dn-6-11", layer = "retelling", ref = "Daniel 6:11-13", text = "Those men assembled and found Daniel praying and making supplication before his God, and they told the king that Daniel, which is of the children of the captivity of Judah, regarded not the king nor the decree, but maketh his petition three times a day." },
+  { id = "dn-6-14", layer = "retelling", ref = "Daniel 6:14-15", text = "The king was sore displeased with himself and set his heart on Daniel to deliver him, and laboured till the going down of the sun. But the men said, know, O king, that no decree nor statute which the king establisheth may be changed." },
+  { id = "dn-stone", layer = "daily_life", text = "Above you, the stone over the opening is rolled away. Torches. Someone is let down on ropes into the den." },
+  { id = "dn-6-16", layer = "scripture", ref = "Daniel 6:16", text = "Then the king commanded, and they brought Daniel, and cast him into the den of lions. Now the king spake and said unto Daniel, Thy God whom thou servest continually, he will deliver thee." },
+  { id = "dn-6-17", layer = "scripture", ref = "Daniel 6:17", text = "And a stone was brought, and laid upon the mouth of the den; and the king sealed it with his own signet, and with the signet of his lords; that the purpose might not be changed concerning Daniel." },
+]
+marks = [
+  { id = "m-dn-6-10", label = "His windows being open toward Jerusalem", line = "dn-6-10" },
+  { id = "m-dn-6-16", label = "Thy God whom thou servest continually", line = "dn-6-16" },
+  { id = "m-dn-6-17", label = "Sealed it with his own signet", line = "dn-6-17" },
+]
+
+[[scenes.beats]]
+id = "dn-praying"
+when = "watch"
+hint = "Listen to the keepers."
+lines = ["dn-6-10", "dn-6-11"]
+
+[[scenes.beats]]
+id = "dn-labour"
+when = "watch"
+hint = "Lie still as the light goes."
+lines = ["dn-6-14"]
+
+[[scenes.beats]]
+id = "dn-cast"
+when = "near opening"
+hint = "Go to the place under the opening."
+lines = ["dn-stone", "dn-6-16"]
+
+[[scenes.beats]]
+id = "dn-sealed"
+when = "ask"
+lines = ["dn-6-17"]
+ask = { prompt = "What was laid upon the mouth of the den?", options = [
+  { text = "A stone, sealed with the king's signet", correct = true, line = "dn-6-17" },
+  { text = "A net" },
+  { text = "A wooden door" },
+] }
+
+[[scenes]]
+id = "dn-night"
+title = "The night"
+intro = [
+  { id = "dn-dark", layer = "daily_life", text = "It is dark in the den. There is a man here. He kneels against the wall." },
+]
+tasks = [
+  { id = "t-dn-still", verb = "stay still", lines = [{ id = "t-dn-still-l", layer = "daily_life", text = "You lie down. You do not move." }] },
+]
+event = [
+  { id = "dn-6-18", layer = "retelling", ref = "Daniel 6:18", text = "The king went to his palace and passed the night fasting. Neither were instruments of musick brought before him, and his sleep went from him." },
+  { id = "dn-light", layer = "daily_life", text = "Light stands in the den, between you and the man. You put your head down on your paws." },
+  { id = "dn-6-22", layer = "scripture", ref = "Daniel 6:22", text = "My God hath sent his angel, and hath shut the lions’ mouths, that they have not hurt me: forasmuch as before him innocency was found in me; and also before thee, O king, have I done no hurt." },
+]
+marks = [
+  { id = "m-dn-6-18", label = "His sleep went from him", line = "dn-6-18" },
+  { id = "m-dn-6-22", label = "Hath shut the lions' mouths", line = "dn-6-22" },
+]
+
+[[scenes.beats]]
+id = "dn-fasting"
+when = "rest"
+hint = "Lie down."
+lines = ["dn-6-18"]
+
+[[scenes.beats]]
+id = "dn-shut"
+when = "watch"
+hint = "Watch the light."
+lines = ["dn-light", "dn-6-22"]
+
+[[scenes]]
+id = "dn-morning"
+title = "Very early in the morning"
+intro = [
+  { id = "dn-dawn", layer = "daily_life", text = "Grey light at the opening. Someone is running toward the den." },
+]
+event = [
+  { id = "dn-6-19", layer = "retelling", ref = "Daniel 6:19-20", text = "The king arose very early in the morning and went in haste unto the den of lions, and cried with a lamentable voice unto Daniel: O Daniel, servant of the living God, is thy God, whom thou servest continually, able to deliver thee from the lions?" },
+  { id = "dn-6-21", layer = "retelling", ref = "Daniel 6:21", text = "Then said Daniel unto the king, O king, live for ever." },
+  { id = "dn-6-23", layer = "scripture", ref = "Daniel 6:23", text = "Then was the king exceeding glad for him, and commanded that they should take Daniel up out of the den. So Daniel was taken up out of the den, and no manner of hurt was found upon him, because he believed in his God." },
+  { id = "dn-6-25", layer = "retelling", ref = "Daniel 6:25-27", text = "King Darius wrote unto all people, nations and languages, peace be multiplied unto you: I make a decree that in every dominion of my kingdom men tremble and fear before the God of Daniel, for he is the living God, and stedfast for ever, who delivereth and rescueth, who hath delivered Daniel from the power of the lions." },
+  { id = "dn-6-28", layer = "scripture", ref = "Daniel 6:28", text = "So this Daniel prospered in the reign of Darius, and in the reign of Cyrus the Persian." },
+]
+marks = [
+  { id = "m-dn-6-19", label = "Very early in the morning", line = "dn-6-19" },
+  { id = "m-dn-6-23", label = "No manner of hurt was found upon him", line = "dn-6-23" },
+  { id = "m-dn-6-25", label = "The living God, stedfast for ever", line = "dn-6-25" },
+]
+
+[[scenes.beats]]
+id = "dn-cry"
+when = "near opening"
+hint = "Look up at the voice."
+lines = ["dn-6-19", "dn-6-21"]
+
+[[scenes.beats]]
+id = "dn-taken"
+when = "ask"
+lines = ["dn-6-23"]
+ask = { prompt = "When Daniel was taken up, what was found on him?", options = [
+  { text = "No manner of hurt", correct = true, line = "dn-6-23" },
+  { text = "Scratches from the lions" },
+  { text = "Burns" },
+] }
+
+[[scenes.beats]]
+id = "dn-prospered"
+when = "watch"
+hint = "Lie in the morning light."
+lines = ["dn-6-25", "dn-6-28"]
+
+[retell]
+teller = "A keeper of the den"
+listener = "A child"
+intro = [
+  { id = "rt-dn", layer = "daily_life", text = "An old keeper of the king's lions tells it to a child at the edge of the den, and the child tells it back." },
+]
+
+[[retell.cards]]
+id = "c-dn-fault"
+kind = "pick"
+prompt = "Why could they find no fault in Daniel?"
+hint = "He was faithful."
+options = [
+  { text = "He was faithful, and no error or fault was found in him", correct = true, line = "dn-6-4" },
+  { text = "He was hidden" },
+  { text = "He was the king's son" },
+]
+
+[[retell.cards]]
+id = "c-dn-window"
+kind = "pick"
+prompt = "What did Daniel do when he knew the decree was signed?"
+hint = "Three times a day."
+options = [
+  { text = "Prayed at his open windows toward Jerusalem, as before", correct = true, line = "dn-6-10" },
+  { text = "Fled the city" },
+  { text = "Stopped praying" },
+]
+
+[[retell.cards]]
+id = "c-dn-order"
+kind = "order"
+prompt = "Put these in order."
+hint = "From the decree to the morning."
+items = [
+  { text = "The king signs the decree", line = "dn-6-6" },
+  { text = "Daniel prays at his window", line = "dn-6-10" },
+  { text = "He is cast into the den", line = "dn-6-16" },
+  { text = "The lions' mouths are shut", line = "dn-6-22" },
+  { text = "He is taken up with no hurt", line = "dn-6-23" },
+]
+
+[[retell.cards]]
+id = "c-dn-shut"
+kind = "pick"
+prompt = "What did Daniel say shut the lions' mouths?"
+hint = "Sent by God."
+options = [
+  { text = "His angel", correct = true, line = "dn-6-22" },
+  { text = "A stone" },
+  { text = "The keepers" },
+]
+
+[[retell.cards]]
+id = "c-dn-why"
+kind = "pick"
+prompt = "Why was no hurt found upon him?"
+hint = "The last words of the verse."
+options = [
+  { text = "Because he believed in his God", correct = true, line = "dn-6-23" },
+  { text = "Because the lions were old" },
+  { text = "Because the king paid them" },
+]

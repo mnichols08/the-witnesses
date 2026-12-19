@@ -1,0 +1,245 @@
+# The Furnace. Written with tools/chapter_writer.py; checked by `witness check`.
+id = "50-the-furnace"
+number = 50
+title = "The Furnace"
+witness = "A metalworker's child at Dura"
+passages = ["Daniel 3:1-30"]
+translation = "KJV"
+notes = [
+  "Daniel 3:25 in the King James Version reads, like the Son of God. The Aramaic can also be read, like a son of the gods, and many translations give it that way. The text leaves the fourth unnamed.",
+]
+words = [
+  { hebrew = "צְלֵם", translit = "tzelem", meaning = "an image (Aramaic)", ref = "Daniel 3:1" },
+  { hebrew = "אַתּוּן נוּרָא", translit = "attun nura", meaning = "the burning fiery furnace (Aramaic)", ref = "Daniel 3:6" },
+  { hebrew = "רְבִיעָאָה", translit = "revi'a'ah", meaning = "the fourth (Aramaic)", ref = "Daniel 3:25" },
+]
+
+[[scenes]]
+id = "fu-image"
+title = "The image of gold"
+intro = [
+  { id = "fu-you", layer = "daily_life", text = "You work the bellows for a metalworker in Babylon. For months the whole shop has made one thing: sheets of gold for the king's image." },
+]
+tasks = [
+  { id = "t-fu-pump", verb = "pump bellows", lines = [{ id = "t-fu-pump-l", layer = "daily_life", text = "You push the bellows down with both hands and the coals go white." }] },
+  { id = "t-fu-sweep", verb = "sweep filings", lines = [{ id = "t-fu-sweep-l", layer = "daily_life", text = "You sweep up gold filings into a dish. Not one may be lost." }] },
+]
+event = [
+  { id = "fu-3-1", layer = "scripture", ref = "Daniel 3:1", text = "Nebuchadnezzar the king made an image of gold, whose height was threescore cubits, and the breadth thereof six cubits: he set it up in the plain of Dura, in the province of Babylon." },
+  { id = "fu-3-2", layer = "retelling", ref = "Daniel 3:2-3", text = "Nebuchadnezzar sent to gather the princes, governors, captains, judges, treasurers, counsellors, sheriffs and all the rulers of the provinces to the dedication of the image, and they stood before it." },
+  { id = "fu-3-4", layer = "retelling", ref = "Daniel 3:4-6", text = "A herald cried aloud that when they heard the sound of the cornet, flute, harp, sackbut, psaltery, dulcimer and all kinds of musick, all people, nations and languages should fall down and worship the golden image, and whoso fell not down should the same hour be cast into the midst of a burning fiery furnace." },
+  { id = "fu-3-7", layer = "retelling", ref = "Daniel 3:7", text = "When all the people heard the sound of the musick, they fell down and worshipped the golden image that Nebuchadnezzar the king had set up." },
+]
+marks = [
+  { id = "m-fu-3-1", label = "Threescore cubits high, in the plain of Dura", line = "fu-3-1" },
+  { id = "m-fu-3-4", label = "A burning fiery furnace", line = "fu-3-4" },
+]
+
+[[scenes.beats]]
+id = "fu-set"
+when = "watch"
+hint = "Look out at the plain of Dura."
+lines = ["fu-3-1"]
+
+[[scenes.beats]]
+id = "fu-gather"
+when = "near crowd"
+hint = "Go with your master to the plain."
+lines = ["fu-3-2", "fu-3-4"]
+
+[[scenes.beats]]
+id = "fu-music"
+when = "ask"
+lines = ["fu-3-7"]
+ask = { prompt = "When the music played, what were the people to do?", options = [
+  { text = "Fall down and worship the golden image", correct = true, line = "fu-3-4" },
+  { text = "Dance" },
+  { text = "Go home" },
+] }
+
+[[scenes]]
+id = "fu-three"
+title = "Three who stood"
+intro = [
+  { id = "fu-standing", layer = "daily_life", text = "Everyone is face down. You peek up. Far off, three men are still standing." },
+]
+event = [
+  { id = "fu-3-8", layer = "retelling", ref = "Daniel 3:8-12", text = "Certain Chaldeans came and accused the Jews to the king: there are certain Jews whom thou hast set over the affairs of the province of Babylon, Shadrach, Meshach and Abednego. These men, O king, have not regarded thee: they serve not thy gods, nor worship the golden image." },
+  { id = "fu-3-13", layer = "retelling", ref = "Daniel 3:13-15", text = "Nebuchadnezzar in his rage and fury commanded them brought, and asked if it were true. He gave them one more chance to fall down at the sound of the musick, and if not, they would be cast the same hour into the furnace, and asked, who is that God that shall deliver you out of my hands?" },
+  { id = "fu-3-16", layer = "scripture", ref = "Daniel 3:16", text = "Shadrach, Meshach, and Abednego, answered and said to the king, O Nebuchadnezzar, we are not careful to answer thee in this matter." },
+  { id = "fu-3-17", layer = "scripture", ref = "Daniel 3:17", text = "If it be so, our God whom we serve is able to deliver us from the burning fiery furnace, and he will deliver us out of thine hand, O king." },
+  { id = "fu-3-18", layer = "scripture", ref = "Daniel 3:18", text = "But if not, be it known unto thee, O king, that we will not serve thy gods, nor worship the golden image which thou hast set up." },
+]
+marks = [
+  { id = "m-fu-3-8", label = "Shadrach, Meshach, and Abednego", line = "fu-3-8" },
+  { id = "m-fu-3-17", label = "Our God whom we serve is able to deliver us", line = "fu-3-17" },
+  { id = "m-fu-3-18", label = "But if not", line = "fu-3-18" },
+]
+
+[[scenes.beats]]
+id = "fu-accused"
+when = "watch"
+hint = "Stay down, and watch."
+lines = ["fu-3-8"]
+
+[[scenes.beats]]
+id = "fu-brought"
+when = "near king"
+hint = "Creep closer to the king's seat."
+lines = ["fu-3-13"]
+
+[[scenes.beats]]
+id = "fu-ifnot"
+when = "ask"
+lines = ["fu-3-16", "fu-3-17", "fu-3-18"]
+ask = { prompt = "What did the three say if God did not deliver them?", options = [
+  { text = "Be it known, we will not serve thy gods", correct = true, line = "fu-3-18" },
+  { text = "Then we will bow" },
+  { text = "Then we will run" },
+] }
+
+[[scenes]]
+id = "fu-fire"
+title = "Seven times hotter"
+intro = [
+  { id = "fu-ordered", layer = "daily_life", text = "Your master is ordered to heat the furnace. You work the bellows until your arms shake." },
+]
+tasks = [
+  { id = "t-fu-pump2", verb = "pump bellows", lines = [{ id = "t-fu-pump2-l", layer = "daily_life", text = "You pump the bellows. The heat comes through the wall at you." }] },
+]
+event = [
+  { id = "fu-3-19", layer = "retelling", ref = "Daniel 3:19", text = "Nebuchadnezzar was full of fury, and the form of his visage was changed, and he commanded that they should heat the furnace one seven times more than it was wont to be heated." },
+  { id = "fu-3-20", layer = "retelling", ref = "Daniel 3:20-21", text = "He commanded the most mighty men of his army to bind Shadrach, Meshach and Abednego, and they were bound in their coats, their hosen, their hats and their other garments, and cast into the midst of the burning fiery furnace." },
+  { id = "fu-3-22", layer = "retelling", ref = "Daniel 3:22-23", text = "Because the furnace was exceeding hot, the flame slew the men that took them up. And the three men fell down bound into the midst of the burning fiery furnace." },
+  { id = "fu-3-24", layer = "scripture", ref = "Daniel 3:24", text = "Then Nebuchadnezzar the king was astonied, and rose up in haste, and spake, and said unto his counsellors, Did not we cast three men bound into the midst of the fire? They answered and said unto the king, True, O king." },
+  { id = "fu-3-25", layer = "scripture", ref = "Daniel 3:25", text = "He answered and said, Lo, I see four men loose, walking in the midst of the fire, and they have no hurt; and the form of the fourth is like the Son of God." },
+]
+marks = [
+  { id = "m-fu-3-19", label = "One seven times more", line = "fu-3-19" },
+  { id = "m-fu-3-25", label = "Four men loose, walking in the midst of the fire", line = "fu-3-25" },
+]
+
+[[scenes.beats]]
+id = "fu-hotter"
+when = "near furnace"
+hint = "Go to the bellows at the furnace."
+lines = ["fu-3-19"]
+
+[[scenes.beats]]
+id = "fu-cast"
+when = "rest"
+hint = "Keep pumping. Do not look up."
+lines = ["fu-3-20", "fu-3-22"]
+
+[[scenes.beats]]
+id = "fu-four"
+when = "ask"
+lines = ["fu-3-24", "fu-3-25"]
+ask = { prompt = "The king looks into the fire. How many men does he see walking?", options = [
+  { text = "Four, loose, walking in the midst of the fire", correct = true, line = "fu-3-25" },
+  { text = "Three, bound" },
+  { text = "None" },
+] }
+
+[[scenes]]
+id = "fu-out"
+title = "No smell of fire"
+intro = [
+  { id = "fu-door", layer = "daily_life", text = "The king goes near to the mouth of the furnace and calls in." },
+]
+event = [
+  { id = "fu-3-26", layer = "retelling", ref = "Daniel 3:26", text = "Nebuchadnezzar came near to the mouth of the burning fiery furnace and said, Shadrach, Meshach and Abednego, ye servants of the most high God, come forth, and come hither. And they came forth of the midst of the fire." },
+  { id = "fu-3-27", layer = "scripture", ref = "Daniel 3:27", text = "And the princes, governors, and captains, and the king’s counsellors, being gathered together, saw these men, upon whose bodies the fire had no power, nor was an hair of their head singed, neither were their coats changed, nor the smell of fire had passed on them." },
+  { id = "fu-3-28", layer = "retelling", ref = "Daniel 3:28", text = "Nebuchadnezzar said, blessed be the God of Shadrach, Meshach and Abednego, who hath sent his angel and delivered his servants that trusted in him, and yielded their bodies, that they might not serve nor worship any god except their own God." },
+  { id = "fu-3-29", layer = "retelling", ref = "Daniel 3:29-30", text = "He made a decree that no people should speak any thing amiss against their God, because there is no other God that can deliver after this sort. Then the king promoted Shadrach, Meshach and Abednego in the province of Babylon." },
+]
+marks = [
+  { id = "m-fu-3-27", label = "Nor the smell of fire had passed on them", line = "fu-3-27" },
+  { id = "m-fu-3-28", label = "Sent his angel, and delivered his servants", line = "fu-3-28" },
+]
+
+[[scenes.beats]]
+id = "fu-come"
+when = "watch"
+hint = "Watch the mouth of the furnace."
+lines = ["fu-3-26"]
+
+[[scenes.beats]]
+id = "fu-smell"
+when = "near three"
+hint = "Go closer with the princes."
+lines = ["fu-3-27"]
+
+[[scenes.beats]]
+id = "fu-blessed"
+when = "ask"
+lines = ["fu-3-28", "fu-3-29"]
+ask = { prompt = "What did the king say after?", options = [
+  { text = "Blessed be the God of Shadrach, Meshach, and Abednego", correct = true, line = "fu-3-28" },
+  { text = "Heat it again" },
+  { text = "Send them away from Babylon" },
+] }
+
+[retell]
+teller = "The old metalworker"
+listener = "A child"
+intro = [
+  { id = "rt-fu", layer = "daily_life", text = "The old metalworker shows the child his burn scars from the bellows, and tells it. The child tells it back." },
+]
+
+[[retell.cards]]
+id = "c-fu-where"
+kind = "pick"
+prompt = "Where did the king set up the image?"
+hint = "A plain."
+options = [
+  { text = "In the plain of Dura", correct = true, line = "fu-3-1" },
+  { text = "In the temple at Jerusalem" },
+  { text = "By the river Chebar" },
+]
+
+[[retell.cards]]
+id = "c-fu-ifnot"
+kind = "pick"
+prompt = "What did the three say before the fire?"
+hint = "Our God is able. But if not."
+options = [
+  { text = "Our God is able to deliver us; but if not, we will not serve thy gods", correct = true, line = "fu-3-18" },
+  { text = "Spare us and we will bow" },
+  { text = "We did not hear the music" },
+]
+
+[[retell.cards]]
+id = "c-fu-order"
+kind = "order"
+prompt = "Put these in order."
+hint = "From the image to the promotion."
+items = [
+  { text = "The golden image is set up", line = "fu-3-1" },
+  { text = "The three do not fall down", line = "fu-3-8" },
+  { text = "The furnace is heated seven times more", line = "fu-3-19" },
+  { text = "Four men walk in the fire", line = "fu-3-25" },
+  { text = "Not an hair singed, no smell of fire", line = "fu-3-27" },
+]
+
+[[retell.cards]]
+id = "c-fu-four"
+kind = "pick"
+prompt = "What did the king see in the furnace?"
+hint = "Loose, unhurt."
+options = [
+  { text = "Four men walking in the midst of the fire", correct = true, line = "fu-3-25" },
+  { text = "Three men burning" },
+  { text = "An empty furnace" },
+]
+
+[[retell.cards]]
+id = "c-fu-smell"
+kind = "pick"
+prompt = "What was found on the three when they came out?"
+hint = "Nothing at all."
+options = [
+  { text = "Not an hair singed, nor the smell of fire", correct = true, line = "fu-3-27" },
+  { text = "Burns on their hands" },
+  { text = "Ash on their coats" },
+]

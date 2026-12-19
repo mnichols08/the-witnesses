@@ -318,6 +318,11 @@ impl<'a> Game<'a> {
 
     fn start_retell(&mut self) -> Vec<Out> {
         let retell = &self.chapter.retell;
+        // A chapter may end without a retelling (the last one ends on a question).
+        if retell.cards.is_empty() {
+            self.phase = Phase::Done;
+            return self.finish();
+        }
         let mut out = vec![Out::Heading("The campfire".into())];
         out.extend(self.texts(&retell.intro));
         out.push(Out::System(format!("{} tells the story to {}.", retell.teller, lower_first(&retell.listener))));

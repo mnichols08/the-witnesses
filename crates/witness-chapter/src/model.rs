@@ -235,6 +235,8 @@ pub struct Retell {
     pub listener: String,
     #[serde(default)]
     pub intro: Vec<Line>,
+    /// May be empty: the chapter then ends after its last scene.
+    #[serde(default)]
     pub cards: Vec<Card>,
 }
 

@@ -312,7 +312,10 @@ function doTask(verb) {
 
 function goOn() {
   const outputs = send('next');
-  if (s.phase === 'retell') {
+  if (s.phase === 'done') {
+    sound.stopLoops();
+    showCodex(outputs);
+  } else if (s.phase === 'retell') {
     sound.stopLoops();
     s.scene = { mode: 'campfire', sky: [] };
     s.motes = [];
@@ -402,20 +405,26 @@ function showCodex(outputs) {
   const items = readable(outputs);
   const after = CHAPTERS[CHAPTERS.findIndex((c) => c.id === s.chapter.id) + 1];
   const marks = done.size;
+  const last = !after;
+  const told = s.chapter.title.toLowerCase().startsWith('the') ? s.chapter.title.toLowerCase() : `the story of ${s.chapter.title.toLowerCase()}`;
   fill(ui.codex, [
-    el('h2', { text: 'Codex unlocked' }),
-    el('p', { text: `You told ${s.chapter.title.toLowerCase().startsWith('the') ? s.chapter.title.toLowerCase() : `the story of ${s.chapter.title.toLowerCase()}`} back to the child.` }),
+    el('h2', { text: last ? 'What happens next?' : 'Codex unlocked' }),
+    el('p', { text: last ? 'The child holds the lamp, and the question stays open.' : `You told ${told} back to the child.` }),
     ...items.filter((i) => i.kind === 'note').map(itemNode),
     el('figure', { class: 'lamp' }, [
       el('img', { src: 'assets/heirloom_lamp.png', alt: `A small clay oil lamp with ${marks} scratched ${marks === 1 ? 'mark' : 'marks'}` }),
-      el('figcaption', { text: `A new mark is scratched on the lamp. It has ${marks} ${marks === 1 ? 'mark' : 'marks'} now, one for each story told. It will pass down with the stories, and every teller will add one.` }),
+      el('figcaption', {
+        text: last
+          ? `The lamp has ${marks} ${marks === 1 ? 'mark' : 'marks'} now. It has passed from teller to teller since the garden, and now it is yours.`
+          : `A new mark is scratched on the lamp. It has ${marks} ${marks === 1 ? 'mark' : 'marks'} now, one for each story told. It will pass down with the stories, and every teller will add one.`,
+      }),
     ]),
     el('h3', { text: 'Hebrew words' }),
     el('div', { class: 'words' }, items.filter((i) => i.kind === 'word').map(wordNode)),
     el('p', { class: 'note', text: 'These words still await review by a Hebrew scholar.' }),
     el('div', { class: 'row' }, [
       after ? button(`Next: ${after.title}`, () => openChapter(after.id), 'primary') : null,
-      button('All chapters', showPicker),
+      button('All chapters', showPicker, last ? 'primary' : ''),
     ]),
   ]);
   render();

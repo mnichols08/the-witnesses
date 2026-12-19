@@ -1,0 +1,251 @@
+# The Wall. Written with tools/chapter_writer.py; checked by `witness check`.
+id = "54-the-wall"
+number = 54
+title = "The Wall"
+witness = "A wall builder's child"
+passages = ["Nehemiah 1:3-4", "Nehemiah 2:12-15", "Nehemiah 2:17-18", "Nehemiah 3:1", "Nehemiah 4:6", "Nehemiah 4:17-18", "Nehemiah 6:15-16", "Nehemiah 8:1-3", "Nehemiah 8:5-6", "Nehemiah 8:8", "Nehemiah 8:10"]
+translation = "KJV"
+words = [
+  { hebrew = "חוֹמָה", translit = "chomah", meaning = "wall", ref = "Nehemiah 1:3" },
+  { hebrew = "שַׁעַר הַמַּיִם", translit = "sha'ar ha-mayim", meaning = "the water gate", ref = "Nehemiah 8:1" },
+  { hebrew = "חֶדְוָה", translit = "chedvah", meaning = "joy; gladness", ref = "Nehemiah 8:10" },
+]
+
+[[scenes]]
+id = "wl-night"
+title = "The night ride"
+intro = [
+  { id = "wl-you", layer = "daily_life", text = "You live in Jerusalem among the broken walls. The gates are still burned black from long ago. One night you see a man ride out quietly by the valley gate." },
+]
+tasks = [
+  { id = "t-wl-rubble", verb = "move rubble", lines = [{ id = "t-wl-rubble-l", layer = "daily_life", text = "You heave a stone off the path so the donkey can pass." }] },
+]
+event = [
+  { id = "wl-1-3", layer = "scripture", ref = "Nehemiah 1:3", text = "And they said unto me, The remnant that are left of the captivity there in the province are in great affliction and reproach: the wall of Jerusalem also is broken down, and the gates thereof are burned with fire." },
+  { id = "wl-1-4", layer = "scripture", ref = "Nehemiah 1:4", text = "And it came to pass, when I heard these words, that I sat down and wept, and mourned certain days, and fasted, and prayed before the God of heaven," },
+  { id = "wl-2-12", layer = "retelling", ref = "Nehemiah 2:12-13", text = "Nehemiah arose in the night with a few men, and told no man what God had put in his heart to do at Jerusalem, and there was no beast with him save the beast he rode upon. He went out by night by the gate of the valley and viewed the walls of Jerusalem, which were broken down, and the gates thereof consumed with fire." },
+  { id = "wl-2-14", layer = "retelling", ref = "Nehemiah 2:14-15", text = "He went on to the gate of the fountain and to the king's pool, but there was no place for the beast under him to pass. Then he went up in the night by the brook and viewed the wall, and turned back, and entered by the gate of the valley." },
+]
+marks = [
+  { id = "m-wl-1-3", label = "The wall of Jerusalem also is broken down", line = "wl-1-3" },
+  { id = "m-wl-1-4", label = "I sat down and wept", line = "wl-1-4" },
+  { id = "m-wl-2-12", label = "I told no man", line = "wl-2-12" },
+]
+
+[[scenes.beats]]
+id = "wl-report"
+when = "watch"
+hint = "Listen to the travellers' news of a man who wept in Shushan."
+lines = ["wl-1-3", "wl-1-4"]
+
+[[scenes.beats]]
+id = "wl-ride"
+when = "near rider"
+hint = "Follow the rider in the dark, quietly."
+lines = ["wl-2-12"]
+
+[[scenes.beats]]
+id = "wl-viewed"
+when = "watch"
+hint = "Watch him turn back."
+lines = ["wl-2-14"]
+
+[[scenes]]
+id = "wl-build"
+title = "Let us rise up and build"
+intro = [
+  { id = "wl-call", layer = "daily_life", text = "In the morning Nehemiah calls the priests, the nobles and everyone else together." },
+]
+tasks = [
+  { id = "t-wl-stones", verb = "carry stones", lines = [{ id = "t-wl-stones-l", layer = "daily_life", text = "You carry stones to your father's section of the wall." }] },
+  { id = "t-wl-mortar", verb = "mix mortar", lines = [{ id = "t-wl-mortar-l", layer = "daily_life", text = "You stir mortar in a trough with a stick." }] },
+]
+event = [
+  { id = "wl-2-17", layer = "scripture", ref = "Nehemiah 2:17", text = "Then said I unto them, Ye see the distress that we are in, how Jerusalem lieth waste, and the gates thereof are burned with fire: come, and let us build up the wall of Jerusalem, that we be no more a reproach." },
+  { id = "wl-2-18", layer = "retelling", ref = "Nehemiah 2:18", text = "He told them of the hand of his God which was good upon him, and the king's words. They said, let us rise up and build. So they strengthened their hands for this good work." },
+  { id = "wl-3-1", layer = "retelling", ref = "Nehemiah 3:1", text = "Then Eliashib the high priest rose up with his brethren the priests, and they builded the sheep gate, and set up the doors of it." },
+  { id = "wl-4-6", layer = "scripture", ref = "Nehemiah 4:6", text = "So built we the wall; and all the wall was joined together unto the half thereof: for the people had a mind to work." },
+]
+marks = [
+  { id = "m-wl-2-17", label = "That we be no more a reproach", line = "wl-2-17" },
+  { id = "m-wl-2-18", label = "Let us rise up and build", line = "wl-2-18" },
+  { id = "m-wl-4-6", label = "The people had a mind to work", line = "wl-4-6" },
+]
+
+[[scenes.beats]]
+id = "wl-reproach"
+when = "near nehemiah"
+hint = "Go where Nehemiah is speaking."
+lines = ["wl-2-17", "wl-2-18"]
+
+[[scenes.beats]]
+id = "wl-sections"
+when = "near wall"
+hint = "Carry stones to your family's section."
+lines = ["wl-3-1"]
+
+[[scenes.beats]]
+id = "wl-mind"
+when = "ask"
+lines = ["wl-4-6"]
+ask = { prompt = "The wall was joined together to half its height. Why?", options = [
+  { text = "The people had a mind to work", correct = true, line = "wl-4-6" },
+  { text = "The king sent slaves" },
+  { text = "It rained gold" },
+] }
+
+[[scenes]]
+id = "wl-guard"
+title = "One hand on the work"
+intro = [
+  { id = "wl-threat", layer = "daily_life", text = "There are threats from outside: Sanballat and Tobiah and their men. Now every builder has a weapon near." },
+]
+tasks = [
+  { id = "t-wl-watch", verb = "keep watch", lines = [{ id = "t-wl-watch-l", layer = "daily_life", text = "You stand on the half built wall and watch the road." }] },
+]
+event = [
+  { id = "wl-4-17", layer = "scripture", ref = "Nehemiah 4:17", text = "They which builded on the wall, and they that bare burdens, with those that laded, every one with one of his hands wrought in the work, and with the other hand held a weapon." },
+  { id = "wl-4-18", layer = "retelling", ref = "Nehemiah 4:18", text = "Every one of the builders had his sword girded by his side, and so builded, and he that sounded the trumpet was by Nehemiah." },
+  { id = "wl-6-15", layer = "scripture", ref = "Nehemiah 6:15", text = "So the wall was finished in the twenty and fifth day of the month Elul, in fifty and two days." },
+  { id = "wl-6-16", layer = "retelling", ref = "Nehemiah 6:16", text = "When all their enemies and the heathen round about heard of it, they were much cast down in their own eyes, for they perceived that this work was wrought of our God." },
+]
+marks = [
+  { id = "m-wl-4-17", label = "With one of his hands wrought in the work", line = "wl-4-17" },
+  { id = "m-wl-6-15", label = "In fifty and two days", line = "wl-6-15" },
+]
+
+[[scenes.beats]]
+id = "wl-hands"
+when = "near trumpeter"
+hint = "Bring water to the trumpeter beside Nehemiah."
+lines = ["wl-4-17", "wl-4-18"]
+
+[[scenes.beats]]
+id = "wl-days"
+when = "ask"
+lines = ["wl-6-15"]
+ask = { prompt = "In how many days was the wall finished?", options = [
+  { text = "Fifty and two days", correct = true, line = "wl-6-15" },
+  { text = "Seven years" },
+  { text = "Forty days" },
+] }
+
+[[scenes.beats]]
+id = "wl-cast"
+when = "watch"
+hint = "Look out from the finished wall."
+lines = ["wl-6-16"]
+
+[[scenes]]
+id = "wl-reading"
+title = "At the water gate"
+intro = [
+  { id = "wl-gather", layer = "daily_life", text = "The seventh month. All the people gather as one man in the street before the water gate. A wooden pulpit has been built." },
+]
+event = [
+  { id = "wl-8-1", layer = "retelling", ref = "Nehemiah 8:1-2", text = "They spake unto Ezra the scribe to bring the book of the law of Moses, and Ezra the priest brought the law before the congregation, both men and women, and all that could hear with understanding, upon the first day of the seventh month." },
+  { id = "wl-8-3", layer = "scripture", ref = "Nehemiah 8:3", text = "And he read therein before the street that was before the water gate from the morning until midday, before the men and the women, and those that could understand; and the ears of all the people were attentive unto the book of the law." },
+  { id = "wl-8-5", layer = "scripture", ref = "Nehemiah 8:5", text = "And Ezra opened the book in the sight of all the people; (for he was above all the people;) and when he opened it, all the people stood up:" },
+  { id = "wl-8-6", layer = "retelling", ref = "Nehemiah 8:6", text = "Ezra blessed the LORD, the great God, and all the people answered, Amen, Amen, with lifting up their hands, and they bowed their heads and worshipped the LORD with their faces to the ground." },
+  { id = "wl-8-8", layer = "scripture", ref = "Nehemiah 8:8", text = "So they read in the book in the law of God distinctly, and gave the sense, and caused them to understand the reading." },
+  { id = "wl-weep", layer = "daily_life", text = "All around you, people are weeping as they hear the words. Some of the words you know already: you heard them from your grandmother, who heard them from hers." },
+  { id = "wl-8-10", layer = "scripture", ref = "Nehemiah 8:10", text = "Then he said unto them, Go your way, eat the fat, and drink the sweet, and send portions unto them for whom nothing is prepared: for this day is holy unto our LORD: neither be ye sorry; for the joy of the LORD is your strength." },
+]
+marks = [
+  { id = "m-wl-8-3", label = "From the morning until midday", line = "wl-8-3" },
+  { id = "m-wl-8-5", label = "All the people stood up", line = "wl-8-5" },
+  { id = "m-wl-8-8", label = "Gave the sense", line = "wl-8-8" },
+  { id = "m-wl-8-10", label = "The joy of the LORD is your strength", line = "wl-8-10" },
+]
+
+[[scenes.beats]]
+id = "wl-book"
+when = "near pulpit"
+hint = "Find a place near the pulpit."
+lines = ["wl-8-1", "wl-8-3"]
+
+[[scenes.beats]]
+id = "wl-stood"
+when = "watch"
+hint = "Stand up with all the people."
+lines = ["wl-8-5", "wl-8-6"]
+
+[[scenes.beats]]
+id = "wl-sense"
+when = "ask"
+lines = ["wl-8-8"]
+ask = { prompt = "How did they read the law?", options = [
+  { text = "Distinctly, and gave the sense, and caused them to understand", correct = true, line = "wl-8-8" },
+  { text = "Quickly, in a whisper" },
+  { text = "Only to the priests" },
+] }
+
+[[scenes.beats]]
+id = "wl-joy"
+when = "watch"
+hint = "Listen to Nehemiah."
+lines = ["wl-weep", "wl-8-10"]
+
+[retell]
+teller = "The wall builder's child, grown"
+listener = "A child"
+intro = [
+  { id = "rt-wl", layer = "daily_life", text = "On the wall, the one who carried stones there as a child tells it, and the listener tells it back." },
+]
+
+[[retell.cards]]
+id = "c-wl-wept"
+kind = "pick"
+prompt = "What did Nehemiah do when he heard the wall was broken down?"
+hint = "In Shushan."
+options = [
+  { text = "Sat down and wept, and mourned, and fasted, and prayed", correct = true, line = "wl-1-4" },
+  { text = "Laughed" },
+  { text = "Went to war" },
+]
+
+[[retell.cards]]
+id = "c-wl-hands"
+kind = "pick"
+prompt = "How did the builders work with threats all around?"
+hint = "Two hands."
+options = [
+  { text = "With one hand in the work, and with the other a weapon", correct = true, line = "wl-4-17" },
+  { text = "Only at night" },
+  { text = "They stopped work" },
+]
+
+[[retell.cards]]
+id = "c-wl-days"
+kind = "pick"
+prompt = "How long did the wall take?"
+hint = "Days."
+options = [
+  { text = "Fifty and two days", correct = true, line = "wl-6-15" },
+  { text = "Seven years" },
+  { text = "Forty days" },
+]
+
+[[retell.cards]]
+id = "c-wl-order"
+kind = "order"
+prompt = "Put these in order."
+hint = "From the night ride to the reading."
+items = [
+  { text = "Nehemiah rides out by night", line = "wl-2-12" },
+  { text = "Let us rise up and build", line = "wl-2-18" },
+  { text = "The people had a mind to work", line = "wl-4-6" },
+  { text = "The wall is finished", line = "wl-6-15" },
+  { text = "Ezra reads the law at the water gate", line = "wl-8-3" },
+]
+
+[[retell.cards]]
+id = "c-wl-joy"
+kind = "pick"
+prompt = "What did Nehemiah tell the weeping people?"
+hint = "Do not be sorry."
+options = [
+  { text = "The joy of the LORD is your strength", correct = true, line = "wl-8-10" },
+  { text = "Weep longer" },
+  { text = "Go home and fast" },
+]

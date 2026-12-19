@@ -66,7 +66,7 @@ The checker cannot judge whether a retelling's meaning is faithful. That is what
 
 ## Adding a chapter
 
-Write the chapter as a script in `tools/authoring/` using `tools/chapter_writer.py`, which copies scripture straight from the source so quotes can't drift. Run it to make the TOML, then `cargo run -p witness-cli -- check chapters/<id>.toml`. Add a scene set in `web/src/sets/<id>.js` (what each scene looks like and what changes on each line) and list it in `web/src/sets/index.js`. `npm test` in `web/` checks that the set only points at scenes, lines and targets the chapter really has.
+Each chapter is one script in `tools/authoring/`, built on `tools/chapter_writer.py`. The script holds the words (scripture is copied straight from the source by reference, so quotes cannot drift, and a disputed verse refuses to be quoted) and the look of each scene. Running it writes `chapters/<id>.toml`, `web/src/sets/<id>.js` and the picker's catalog (from `tools/plan.py`). Then run `cargo run -p witness-cli -- check chapters/<id>.toml`. `npm test` in `web/` checks that the set only points at scenes, lines and targets the chapter really has, and that every `near` target is on screen when its beat comes.
 
 ## Layout
 
@@ -96,11 +96,85 @@ The art follows the text where the text is specific: the tree of knowledge has n
 
 ## Status
 
-- Act 1, Beginnings, is playable in the browser and the terminal:
-  - Chapter 1, The Garden (Genesis 1–3): you are a lion. 80 of 80 verses.
-  - Chapter 2, The Two Brothers (Genesis 4): you are a lamb in Abel's flock. 26 of 26 verses.
-  - Chapter 3, The Flood (Genesis 6:5–9:17): you are the dove. 81 of 81 verses. Genesis 6:1–4 and 9:18–29 are not yet covered.
-  - Chapter 4, Babel (Genesis 11:1–9): you are a brickmaker's child. 9 of 9 verses.
+All 55 chapters in 7 acts are playable in the browser and the terminal. Every chapter passes `witness check` with every verse it lists covered.
+
+**Act 1: Beginnings**
+
+- 1. The Garden (Genesis 1–3): a lion
+- 2. Two Brothers (Genesis 4): a lamb
+- 3. The Flood (Genesis 6–9): a dove
+- 4. The Tower (Genesis 11): a brickmaker's child
+
+**Act 2: Patriarchs**
+
+- 5. The Call (Genesis 12–15): a servant child in Abram's camp
+- 6. The Visitors (Genesis 17–19): the servant child, older
+- 7. The Well (Genesis 21): a water carrier
+- 8. The Mountain (Genesis 22): a young servant left at the foot of the mountain
+- 9. The Camels (Genesis 24): a camel handler in a caravan
+- 10. The Twins (Genesis 25–27): a servant in Rebekah's tent
+- 11. Laban's Wells (Genesis 28–31): a young shepherd at Laban's wells
+- 12. The River (Genesis 32–33): a servant in Jacob's camp
+- 13. The Coat (Genesis 37): a herd boy at Dothan
+- 14. The Dreams (Genesis 39–41): a prison keeper's child in Egypt
+- 15. The Grain (Genesis 42–50): a grain-house worker
+
+**Act 3: Exodus and the wilderness**
+
+- 16. The Brickyards (Exodus 1–4): a child in the brickyards of Goshen
+- 17. The Plagues (Exodus 5–12): a Hebrew child in Goshen
+- 18. The Sea (Exodus 13–15): a child in the crowd
+- 19. Manna (Exodus 15–17): a child in the camp
+- 20. Sinai (Exodus 19–24): a child at the foot of Sinai
+- 21. The Tabernacle (Exodus 25–40): a helper to the craftsmen
+- 22. The Spies (Numbers 13–14): a child who grows up in the desert
+- 23. The Donkey (Numbers 22–24): Balaam's donkey
+- 24. Nebo (Deuteronomy 31–34): a young guide at the edge of the land
+
+**Act 4: The land**
+
+- 25. Jericho (Joshua 1–6): a child of Rahab's household
+- 26. Gibeon (Joshua 9–10, 24): a Gibeonite water carrier
+- 27. Deborah (Judges 4–5): a water carrier at Deborah's palm
+- 28. The Jars (Judges 6–8): a jar maker's child
+- 29. Samson (Judges 13–16): a child in Zorah
+- 30. Ruth (Ruth 1–4): a gleaner beside Ruth
+
+**Act 5: The kingdom**
+
+- 31. Shiloh (1 Samuel 1–3): a temple child at Shiloh
+- 32. The Cart (1 Samuel 4–6): a cow harnessed to a cart
+- 33. A King (1 Samuel 8–11): a donkey herder at Gibeah
+- 34. The Sling (1 Samuel 16–17): a water boy in Saul's camp
+- 35. The Cave (1 Samuel 18–24): a harpist's attendant
+- 36. The Procession (2 Samuel 5–7): a Levite's child in a procession
+- 37. The Parable (2 Samuel 11–18): a scribe's apprentice
+- 38. The Temple (1 Kings 3–10): a stonemason's helper
+- 39. The Split (1 Kings 11–12): a conscripted laborer
+
+**Act 6: The prophets**
+
+- 40. Zarephath (1 Kings 17): a widow's child at Zarephath
+- 41. Carmel (1 Kings 18–19): a crowd member at Mount Carmel
+- 42. The Jordan (2 Kings 5): a chariot driver for Naaman
+- 43. Jonah (Jonah 1–4): a sailor on Jonah's ship
+- 44. The Market (Amos, Hosea): a market child in northern Israel
+- 45. The Tunnel (2 Kings 18–20): a child in the tunnel crew
+- 46. The Scroll (2 Kings 22–23): a temple repair worker's child
+- 47. The Potter (Jeremiah 18–38): a scribe's helper to Baruch
+- 48. The Siege (2 Kings 25, Lamentations): a child in the besieged city
+
+**Act 7: Exile and return**
+
+- 49. By the River (Psalm 137, Ezekiel): a captive child by the river
+- 50. The Furnace (Daniel 3): a metalworker's child at Dura
+- 51. The Den (Daniel 6): a lion in the den
+- 52. Esther (Esther 1–10): a palace maid in Susa
+- 53. The Foundation (Ezra 1–6): a returning child
+- 54. The Wall (Nehemiah 1–8): a wall builder's child
+- 55. What Next? (Malachi): a child at the rebuilt temple
+
+- Each chapter covers chosen passages, listed in its file and its script's notes; some passages are left for the codex on purpose (for example Genesis 6:1–4, 19:4–14, Judges 19–21, and violent endings that are told in one line rather than shown). The poetry and wisdom books (Job, Psalms, Proverbs, Ecclesiastes, Song of Songs) do not yet have their campfire interludes.
 - All quotes are checked word for word against the KJV. The source text for all 39 Old Testament books is in `sources/kjv/`; about 146 verses where two copies disagree are listed in `sources/kjv/disputed.json`, and quoting one of them is an error (retell it instead).
-- Chapters 2–4 use scenes drawn in code (`web/src/land.js`); only Eden uses painted art so far.
-- The Hebrew words and every chapter still need review by a Hebrew scholar and by readers from the Jewish, Christian, and Muslim traditions.
+- Chapters 2–55 use scenes drawn in code (`web/src/land.js` and `web/src/kit/`); only Eden uses painted art so far.
+- The Hebrew and Aramaic words, every retelling, and the codex notes on other traditions still need review by a Hebrew scholar and by readers from the Jewish, Christian, and Muslim traditions.

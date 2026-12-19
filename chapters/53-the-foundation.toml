@@ -1,0 +1,220 @@
+# The Foundation. Written with tools/chapter_writer.py; checked by `witness check`.
+id = "53-the-foundation"
+number = 53
+title = "The Foundation"
+witness = "A returning child"
+passages = ["Ezra 1:1-5", "Ezra 3:10-13", "Ezra 4:4-5", "Ezra 6:14-16"]
+translation = "KJV"
+words = [
+  { hebrew = "כּוֹרֶשׁ", translit = "Koresh", meaning = "Cyrus", ref = "Ezra 1:1" },
+  { hebrew = "יִסְּדוּ", translit = "yissedu", meaning = "they laid the foundation", ref = "Ezra 3:10" },
+  { hebrew = "בְּכִי", translit = "bekhi", meaning = "weeping", ref = "Ezra 3:13" },
+]
+
+[[scenes]]
+id = "fd-decree"
+title = "Who is there among you?"
+intro = [
+  { id = "fd-you", layer = "daily_life", text = "You were born in Babylon. Your grandmother talks about Jerusalem as if she could see it. Today a herald reads a decree in the street." },
+]
+tasks = [
+  { id = "t-fd-pack", verb = "pack", lines = [{ id = "t-fd-pack-l", layer = "daily_life", text = "You pack the family's bowls into a basket, wrapped in straw." }] },
+]
+event = [
+  { id = "fd-1-1", layer = "scripture", ref = "Ezra 1:1", text = "Now in the first year of Cyrus king of Persia, that the word of the LORD by the mouth of Jeremiah might be fulfilled, the LORD stirred up the spirit of Cyrus king of Persia, that he made a proclamation throughout all his kingdom, and put it also in writing, saying," },
+  { id = "fd-1-2", layer = "scripture", ref = "Ezra 1:2", text = "Thus saith Cyrus king of Persia, The LORD God of heaven hath given me all the kingdoms of the earth; and he hath charged me to build him an house at Jerusalem, which is in Judah." },
+  { id = "fd-1-3", layer = "retelling", ref = "Ezra 1:3-4", text = "Who is there among you of all his people? His God be with him, and let him go up to Jerusalem, which is in Judah, and build the house of the LORD God of Israel. And whosoever remaineth, let the men of his place help him with silver, gold, goods and beasts, beside the freewill offering for the house of God." },
+  { id = "fd-1-5", layer = "retelling", ref = "Ezra 1:5", text = "Then rose up the chief of the fathers of Judah and Benjamin, the priests and the Levites, with all them whose spirit God had raised, to go up to build the house of the LORD which is in Jerusalem." },
+]
+marks = [
+  { id = "m-fd-1-1", label = "The LORD stirred up the spirit of Cyrus", line = "fd-1-1" },
+  { id = "m-fd-1-2", label = "He hath charged me to build him an house", line = "fd-1-2" },
+  { id = "m-fd-1-5", label = "Whose spirit God had raised", line = "fd-1-5" },
+]
+
+[[scenes.beats]]
+id = "fd-herald"
+when = "near herald"
+hint = "Go and listen to the herald."
+lines = ["fd-1-1", "fd-1-2"]
+
+[[scenes.beats]]
+id = "fd-who"
+when = "watch"
+hint = "Listen."
+lines = ["fd-1-3"]
+
+[[scenes.beats]]
+id = "fd-rose"
+when = "ask"
+lines = ["fd-1-5"]
+ask = { prompt = "Who rose up to go?", options = [
+  { text = "All them whose spirit God had raised", correct = true, line = "fd-1-5" },
+  { text = "Only the king's soldiers" },
+  { text = "No one" },
+] }
+
+[[scenes]]
+id = "fd-stones"
+title = "Weeping and shouting"
+intro = [
+  { id = "fd-ruins", layer = "daily_life", text = "After the long road, Jerusalem. Your grandmother stops and does not move for a long time. It is mostly stones." },
+]
+tasks = [
+  { id = "t-fd-carry", verb = "carry stones", lines = [{ id = "t-fd-carry-l", layer = "daily_life", text = "You carry stones from the rubble to the builders, one at a time." }] },
+]
+event = [
+  { id = "fd-3-10", layer = "retelling", ref = "Ezra 3:10", text = "When the builders laid the foundation of the temple of the LORD, they set the priests in their apparel with trumpets, and the Levites the sons of Asaph with cymbals, to praise the LORD after the ordinance of David king of Israel." },
+  { id = "fd-3-11", layer = "scripture", ref = "Ezra 3:11", text = "And they sang together by course in praising and giving thanks unto the LORD; because he is good, for his mercy endureth for ever toward Israel. And all the people shouted with a great shout, when they praised the LORD, because the foundation of the house of the LORD was laid." },
+  { id = "fd-3-12", layer = "scripture", ref = "Ezra 3:12", text = "But many of the priests and Levites and chief of the fathers, who were ancient men, that had seen the first house, when the foundation of this house was laid before their eyes, wept with a loud voice; and many shouted aloud for joy:" },
+  { id = "fd-3-13", layer = "scripture", ref = "Ezra 3:13", text = "So that the people could not discern the noise of the shout of joy from the noise of the weeping of the people: for the people shouted with a loud shout, and the noise was heard afar off." },
+]
+marks = [
+  { id = "m-fd-3-11", label = "His mercy endureth for ever", line = "fd-3-11" },
+  { id = "m-fd-3-12", label = "Many wept with a loud voice", line = "fd-3-12" },
+  { id = "m-fd-3-13", label = "Could not discern the noise of the shout of joy", line = "fd-3-13" },
+]
+
+[[scenes.beats]]
+id = "fd-lay"
+when = "near builders"
+hint = "Carry a stone to the builders."
+lines = ["fd-3-10"]
+
+[[scenes.beats]]
+id = "fd-sang"
+when = "watch"
+hint = "Stand with the people."
+lines = ["fd-3-11"]
+
+[[scenes.beats]]
+id = "fd-two"
+when = "ask"
+lines = ["fd-3-12", "fd-3-13"]
+ask = { prompt = "The old men who had seen the first house: what did they do?", options = [
+  { text = "Wept with a loud voice", correct = true, line = "fd-3-12" },
+  { text = "Shouted for joy" },
+  { text = "Went back to Babylon" },
+] }
+
+[[scenes]]
+id = "fd-wait"
+title = "Weakened hands"
+intro = [
+  { id = "fd-years", layer = "daily_life", text = "The work stops. The people of the land write letters and hire counsellors against it. Years go by with the foundation bare." },
+]
+tasks = [
+  { id = "t-fd-farm", verb = "work fields", lines = [{ id = "t-fd-farm-l", layer = "daily_life", text = "You work the fields outside the city instead, year after year." }] },
+]
+event = [
+  { id = "fd-4-4", layer = "retelling", ref = "Ezra 4:4-5", text = "The people of the land weakened the hands of the people of Judah and troubled them in building, and hired counsellors against them to frustrate their purpose, all the days of Cyrus king of Persia, even until the reign of Darius." },
+]
+marks = [
+  { id = "m-fd-4-4", label = "Weakened the hands of the people", line = "fd-4-4" },
+]
+
+[[scenes.beats]]
+id = "fd-stopped"
+when = "rest"
+hint = "Let the years pass."
+lines = ["fd-4-4"]
+
+[[scenes]]
+id = "fd-finished"
+title = "The house was finished"
+intro = [
+  { id = "fd-again", layer = "daily_life", text = "Two prophets, Haggai and Zechariah, tell everyone to build again. You are grown, and you carry stones again." },
+]
+tasks = [
+  { id = "t-fd-carry2", verb = "carry stones", lines = [{ id = "t-fd-carry2-l", layer = "daily_life", text = "You carry a stone on your shoulder up the steps of the house." }] },
+]
+event = [
+  { id = "fd-6-14", layer = "retelling", ref = "Ezra 6:14", text = "The elders of the Jews builded, and they prospered through the prophesying of Haggai the prophet and Zechariah, and they finished it according to the commandment of the God of Israel, and of Cyrus, Darius and Artaxerxes." },
+  { id = "fd-6-15", layer = "scripture", ref = "Ezra 6:15", text = "And this house was finished on the third day of the month Adar, which was in the sixth year of the reign of Darius the king." },
+  { id = "fd-6-16", layer = "retelling", ref = "Ezra 6:16", text = "The children of Israel, the priests, the Levites and the rest of the children of the captivity kept the dedication of this house of God with joy." },
+]
+marks = [
+  { id = "m-fd-6-14", label = "Through the prophesying of Haggai and Zechariah", line = "fd-6-14" },
+  { id = "m-fd-6-15", label = "The month Adar, the sixth year of Darius", line = "fd-6-15" },
+  { id = "m-fd-6-16", label = "Kept the dedication with joy", line = "fd-6-16" },
+]
+
+[[scenes.beats]]
+id = "fd-build"
+when = "near temple"
+hint = "Carry your stone to the house."
+lines = ["fd-6-14"]
+
+[[scenes.beats]]
+id = "fd-done"
+when = "ask"
+lines = ["fd-6-15", "fd-6-16"]
+ask = { prompt = "How was the dedication of the house kept?", options = [
+  { text = "With joy", correct = true, line = "fd-6-16" },
+  { text = "With weeping" },
+  { text = "In silence" },
+] }
+
+[retell]
+teller = "The one who came home"
+listener = "A child"
+intro = [
+  { id = "rt-fd", layer = "daily_life", text = "On the temple steps, the one who came home from Babylon as a child tells it, and the listener tells it back." },
+]
+
+[[retell.cards]]
+id = "c-fd-cyrus"
+kind = "pick"
+prompt = "Who made the decree that the people could go home?"
+hint = "King of Persia."
+options = [
+  { text = "Cyrus", correct = true, line = "fd-1-1" },
+  { text = "Nebuchadnezzar" },
+  { text = "Pharaoh" },
+]
+
+[[retell.cards]]
+id = "c-fd-sound"
+kind = "pick"
+prompt = "What sound was heard when the foundation was laid?"
+hint = "Two at once."
+options = [
+  { text = "Weeping and shouting, so the noise could not be told apart", correct = true, line = "fd-3-13" },
+  { text = "Only silence" },
+  { text = "Only trumpets" },
+]
+
+[[retell.cards]]
+id = "c-fd-old"
+kind = "pick"
+prompt = "Why did the old men weep?"
+hint = "They had seen something before."
+options = [
+  { text = "They had seen the first house", correct = true, line = "fd-3-12" },
+  { text = "They were tired" },
+  { text = "They missed Babylon" },
+]
+
+[[retell.cards]]
+id = "c-fd-order"
+kind = "order"
+prompt = "Put these in order."
+hint = "From the decree to the dedication."
+items = [
+  { text = "Cyrus makes a proclamation", line = "fd-1-1" },
+  { text = "The chief of the fathers rise up to go", line = "fd-1-5" },
+  { text = "The foundation is laid", line = "fd-3-10" },
+  { text = "The work is frustrated for years", line = "fd-4-4" },
+  { text = "The house is finished in Adar", line = "fd-6-15" },
+]
+
+[[retell.cards]]
+id = "c-fd-mercy"
+kind = "pick"
+prompt = "What did they sing at the foundation?"
+hint = "For ever."
+options = [
+  { text = "For he is good, for his mercy endureth for ever", correct = true, line = "fd-3-11" },
+  { text = "Babylon has fallen" },
+  { text = "Cyrus is king" },
+]

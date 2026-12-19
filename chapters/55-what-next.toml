@@ -1,0 +1,89 @@
+# What Next?. Written with tools/chapter_writer.py; checked by `witness check`.
+id = "55-what-next"
+number = 55
+title = "What Next?"
+witness = "A child at the rebuilt temple"
+passages = ["Malachi 3:1", "Malachi 3:6", "Malachi 3:16-17", "Malachi 4:2", "Malachi 4:4-6"]
+translation = "KJV"
+notes = [
+  "In Christian Bibles, Malachi is the last book of the Old Testament, and many Christians read its promised messenger and its Elijah as pointing forward to what comes next.",
+  "In the Hebrew Bible, the order ends with Chronicles, whose last words are Cyrus's call to go up and build. At the Passover table many Jewish families pour a cup for Elijah and open the door for him.",
+  "Islam honours many of these same prophets, from Adam and Noah to Abraham, Moses, David and Solomon, and holds that God kept sending messengers to every people.",
+  "This game ends here, with the question.",
+]
+words = [
+  { hebrew = "מַלְאָכִי", translit = "mal'akhi", meaning = "Malachi; the name means my messenger", ref = "Malachi 3:1" },
+  { hebrew = "לֹא שָׁנִיתִי", translit = "lo shaniti", meaning = "I change not", ref = "Malachi 3:6" },
+  { hebrew = "שֶׁמֶשׁ צְדָקָה", translit = "shemesh tzedakah", meaning = "the Sun of righteousness", ref = "Malachi 4:2" },
+]
+
+[[scenes]]
+id = "wn-court"
+title = "The courtyard"
+intro = [
+  { id = "wn-you", layer = "daily_life", text = "You are a child in Jerusalem, a long time after the wall was finished. The temple stands. Its court is quiet in the evening." },
+  { id = "wn-lamp", layer = "daily_life", text = "An old priest is lighting the lamps. He has a small clay lamp of his own, with many marks scratched on it, one for every story he knows." },
+]
+tasks = [
+  { id = "t-wn-walk", verb = "walk", lines = [{ id = "t-wn-walk-l", layer = "daily_life", text = "You walk slowly round the court, counting the stones." }] },
+  { id = "t-wn-sit", verb = "sit", lines = [{ id = "t-wn-sit-l", layer = "daily_life", text = "You sit on the warm steps and look at the sky." }] },
+]
+event = [
+  { id = "wn-3-1", layer = "scripture", ref = "Malachi 3:1", text = "Behold, I will send my messenger, and he shall prepare the way before me: and the LORD, whom ye seek, shall suddenly come to his temple, even the messenger of the covenant, whom ye delight in: behold, he shall come, saith the LORD of hosts." },
+  { id = "wn-3-6", layer = "scripture", ref = "Malachi 3:6", text = "For I am the LORD, I change not; therefore ye sons of Jacob are not consumed." },
+  { id = "wn-3-16", layer = "scripture", ref = "Malachi 3:16", text = "Then they that feared the LORD spake often one to another: and the LORD hearkened, and heard it, and a book of remembrance was written before him for them that feared the LORD, and that thought upon his name." },
+  { id = "wn-3-17", layer = "retelling", ref = "Malachi 3:17", text = "They shall be mine, saith the LORD of hosts, in that day when I make up my jewels, and I will spare them, as a man spareth his own son that serveth him." },
+  { id = "wn-4-2", layer = "scripture", ref = "Malachi 4:2", text = "But unto you that fear my name shall the Sun of righteousness arise with healing in his wings; and ye shall go forth, and grow up as calves of the stall." },
+  { id = "wn-4-4", layer = "scripture", ref = "Malachi 4:4", text = "Remember ye the law of Moses my servant, which I commanded unto him in Horeb for all Israel, with the statutes and judgments." },
+  { id = "wn-4-5", layer = "scripture", ref = "Malachi 4:5", text = "Behold, I will send you Elijah the prophet before the coming of the great and dreadful day of the LORD:" },
+  { id = "wn-4-6", layer = "scripture", ref = "Malachi 4:6", text = "And he shall turn the heart of the fathers to the children, and the heart of the children to their fathers, lest I come and smite the earth with a curse." },
+  { id = "wn-ask", layer = "daily_life", text = "You ask the old priest what happens next. He looks at you a long time. Then he gives you the little lamp, and goes on lighting the others." },
+]
+marks = [
+  { id = "m-wn-3-1", label = "I will send my messenger", line = "wn-3-1" },
+  { id = "m-wn-3-6", label = "I am the LORD, I change not", line = "wn-3-6" },
+  { id = "m-wn-3-16", label = "A book of remembrance", line = "wn-3-16" },
+  { id = "m-wn-4-2", label = "The Sun of righteousness arise with healing in his wings", line = "wn-4-2" },
+  { id = "m-wn-4-4", label = "Remember ye the law of Moses", line = "wn-4-4" },
+  { id = "m-wn-4-6", label = "Turn the heart of the fathers to the children", line = "wn-4-6" },
+]
+
+[[scenes.beats]]
+id = "wn-messenger"
+when = "near priest"
+hint = "Walk over to the old priest with the lamp."
+lines = ["wn-3-1"]
+
+[[scenes.beats]]
+id = "wn-change"
+when = "watch"
+hint = "Listen to him read from the scroll."
+lines = ["wn-3-6"]
+
+[[scenes.beats]]
+id = "wn-book"
+when = "watch"
+hint = "Listen."
+lines = ["wn-3-16", "wn-3-17"]
+
+[[scenes.beats]]
+id = "wn-sun"
+when = "rest"
+hint = "Sit on the steps as the sun goes down."
+lines = ["wn-4-2"]
+
+[[scenes.beats]]
+id = "wn-remember"
+when = "watch"
+hint = "Listen to the last words he reads."
+lines = ["wn-4-4", "wn-4-5", "wn-4-6"]
+
+[[scenes.beats]]
+id = "wn-question"
+when = "near priest"
+hint = "Go and ask him."
+lines = ["wn-ask"]
+
+[retell]
+teller = "The old priest"
+listener = "A child"

@@ -217,3 +217,21 @@ fn beats_wait_for_their_triggers() {
     assert!(scene.watched && scene.next.is_none());
     assert!(system_text(&game.input("next")).contains("Q?"));
 }
+
+#[test]
+fn a_chapter_without_cards_ends_after_its_scenes_with_its_notes() {
+    let text = CHAPTER.split("\n[[retell.cards]]").next().unwrap().replace(
+        "translation = \"TEST\"",
+        "translation = \"TEST\"\nnotes = [\"A note for the end.\"]",
+    );
+    let chapter = Chapter::from_toml(&text).unwrap();
+    let mut game = Game::new(&chapter);
+    game.start();
+    game.input("watch");
+    game.input("next");
+    game.input("watch");
+    let out = game.input("next");
+    assert!(system_text(&out).contains("Codex unlocked"));
+    assert!(system_text(&out).contains("A note for the end."));
+    assert!(game.is_done());
+}

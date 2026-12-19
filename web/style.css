@@ -203,6 +203,12 @@ canvas {
     linear-gradient(90deg, rgba(15, 11, 8, 0.94) 0%, rgba(15, 11, 8, 0.75) 55%, rgba(15, 11, 8, 0.3) 100%),
     url("assets/title_art.jpg") center / cover;
 }
+/* Chapters without painted title art get firelight instead. */
+.intro.plain {
+  background:
+    radial-gradient(ellipse at 75% 80%, rgba(214, 140, 60, 0.28), transparent 55%),
+    linear-gradient(180deg, #1a130d, #0c0907);
+}
 .intro-body { max-width: 520px; }
 .intro h1 { font-family: var(--serif); font-weight: normal; font-size: 38px; margin: 0 0 12px; }
 .intro p { line-height: 1.5; }

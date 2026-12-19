@@ -89,6 +89,7 @@ const CUES = {
 export default {
   id: '01-eden',
   player: 'lion',
+  titleArt: true,
   regions: EDEN_REGIONS,
   spots: { east: { x: 880, y: 300 } },
   scenes: SCENES,

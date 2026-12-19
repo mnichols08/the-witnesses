@@ -507,6 +507,8 @@ async function openChapter(id) {
       button('All chapters', showPicker),
     ]),
   ]);
+  ui.intro.classList.toggle('plain', !set.titleArt);
+  ui.canvas.setAttribute('aria-label', `The scene. Tap or use the arrow keys to move the ${chapter.witness.replace(/^an? /i, '').toLowerCase()}.`);
   ui.intro.hidden = false;
 }
 

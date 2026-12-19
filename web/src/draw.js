@@ -5,6 +5,23 @@ import { WORLD } from './world.js';
 
 const TAU = Math.PI * 2;
 
+// Images from web/assets, set once they load. Drawing falls back to shapes
+// for any image that is missing, so the game never depends on art to run.
+let art = {};
+const patterns = new WeakMap();
+
+export function setArt(images) {
+  art = images;
+}
+
+function pattern(ctx, name) {
+  const img = art[name];
+  if (!img) return null;
+  let cache = patterns.get(ctx);
+  if (!cache) patterns.set(ctx, (cache = {}));
+  return (cache[name] ??= ctx.createPattern(img, 'repeat'));
+}
+
 const GROUND = {
   day: ['#8fb866', '#6f9a4c'],
   morning: ['#a9c68a', '#7fa35e'],
@@ -20,17 +37,68 @@ export function drawGarden(ctx, t, state) {
   const g = ctx.createLinearGradient(0, 0, 0, WORLD.height);
   g.addColorStop(0, top);
   g.addColorStop(1, bottom);
-  ctx.fillStyle = g;
+  ctx.fillStyle = pattern(ctx, 'grass') ?? g;
   ctx.fillRect(0, 0, WORLD.width, WORLD.height);
 
   drawMeadow(ctx);
   drawRiver(ctx, t);
   drawClearing(ctx);
-  drawOrchard(ctx, t);
-  if (state.eastTrees) drawEastTrees(ctx);
+}
+
+/** Trees and reeds, as sprites to sort with the creatures by depth. */
+export function scenery(state) {
+  const items = [];
+  for (let row = 0; row < 4; row++) {
+    for (let col = 0; col < 3; col++) {
+      items.push({ kind: 'orchard_tree', x: 60 + col * 95 + (row % 2) * 40, y: 235 + row * 100, w: 84, flip: (row + col) % 2 === 1 });
+    }
+  }
+  // The two trees in the midst of the garden (Genesis 2:9), apart from the rest.
+  items.push({ kind: 'tree_of_life', x: 478, y: 350, w: 98 });
+  items.push({ kind: 'tree_of_knowledge', x: 566, y: 362, w: 92 });
+  for (const x of [120, 300, 470, 610]) items.push({ kind: 'reeds', x, y: 104, w: 26 });
+  if (state.eastTrees) {
+    for (const [x, y] of [[700, 205], [760, 225], [830, 215], [720, 295], [860, 285], [800, 345]]) {
+      items.push({ kind: 'shade_tree', x, y, w: 76 });
+    }
+  }
+  return items;
+}
+
+/** Draws one scenery item standing on (x, y). */
+export function drawScenery(ctx, item, t) {
+  const img = art[item.kind];
+  if (!img) {
+    if (item.kind === 'reeds') return;
+    const colors = {
+      orchard_tree: ['#4f8a3c', '#d9534f'],
+      tree_of_life: ['#5f9e45', '#e8c45a'],
+      tree_of_knowledge: ['#3f6b47', '#c9654a'],
+      shade_tree: ['#4a7f3a', null],
+    }[item.kind];
+    drawTree(ctx, item.x, item.y - 26, item.w / 3, colors[0], colors[1], t);
+    return;
+  }
+  const h = (img.height / img.width) * item.w;
+  ctx.save();
+  ctx.translate(item.x, item.y);
+  if (item.flip) ctx.scale(-1, 1);
+  ctx.drawImage(img, -item.w / 2, -h * 0.94, item.w, h);
+  ctx.restore();
 }
 
 function drawMeadow(ctx) {
+  const meadow = pattern(ctx, 'meadow');
+  if (meadow) {
+    ctx.save();
+    ctx.filter = 'blur(6px)';
+    ctx.fillStyle = meadow;
+    ctx.beginPath();
+    ctx.ellipse(800, 490, 200, 120, 0, 0, TAU);
+    ctx.fill();
+    ctx.restore();
+    return;
+  }
   ctx.fillStyle = 'rgba(214, 230, 150, 0.25)';
   ctx.beginPath();
   ctx.ellipse(800, 490, 190, 110, 0, 0, TAU);
@@ -67,7 +135,10 @@ function drawRiver(ctx, t) {
     [[690, 62], [820, 95], [970, 120]],
     [[690, 62], [760, 120], [860, 140], [970, 175]],
   ];
-  for (const [width, color] of [[46, '#4a86b8'], [30, '#6aa8d8']]) {
+  const water = pattern(ctx, 'water');
+  if (water) water.setTransform(new DOMMatrix().translateSelf(t * 14, 0).scaleSelf(0.5, 0.5));
+  const layers = water ? [[50, '#6b7f45'], [38, water]] : [[46, '#4a86b8'], [30, '#6aa8d8']];
+  for (const [width, color] of layers) {
     ctx.strokeStyle = color;
     ctx.lineWidth = width;
     riverPath(ctx, t, 0);
@@ -92,29 +163,14 @@ function drawRiver(ctx, t) {
 }
 
 function drawClearing(ctx) {
+  if (art.clearing) {
+    ctx.drawImage(art.clearing, 520 - 130, 340 - 130, 260, 260);
+    return;
+  }
   ctx.fillStyle = 'rgba(240, 230, 170, 0.28)';
   ctx.beginPath();
   ctx.arc(520, 330, 95, 0, TAU);
   ctx.fill();
-  // The two trees in the midst of the garden (Genesis 2:9), apart from the rest.
-  drawTree(ctx, 485, 320, 34, '#5f9e45', '#e8c45a');
-  drawTree(ctx, 560, 335, 34, '#3f6b47', '#c9654a');
-}
-
-function drawOrchard(ctx, t) {
-  for (let row = 0; row < 4; row++) {
-    for (let col = 0; col < 3; col++) {
-      const x = 60 + col * 95 + (row % 2) * 40;
-      const y = 210 + row * 100;
-      drawTree(ctx, x, y, 28 + ((row + col) % 2) * 4, '#4f8a3c', '#d9534f', t + row);
-    }
-  }
-}
-
-function drawEastTrees(ctx) {
-  for (const [x, y] of [[700, 180], [760, 200], [830, 190], [720, 270], [860, 260], [800, 320]]) {
-    drawTree(ctx, x, y, 26, '#4a7f3a', null);
-  }
 }
 
 export function drawTree(ctx, x, y, r, leaf, fruit, sway = 0) {

@@ -68,6 +68,10 @@ Every crate except `witness-cli` does no file or OS access, so they compile to w
 
 The browser client draws everything in code. It follows the design rules: God is never shown (the voice in the cool of the day is wind and light), cherubims are light, and people are faceless silhouettes seen from a distance. Visual cues live in `web/src/cues.js`, keyed by chapter line ids, so the words always come from the checked chapter file.
 
+Painted art (terrain tiles and trees) lives in `web/assets/`; any image that is missing falls back to shapes drawn in code. `tools/prepare_art.py` keys out the magenta background of generated sprites and resizes them. Prompts for the remaining art are in `art/PROMPTS.md`.
+
+Known issue: the current tree of knowledge sprite has apple-like fruit, but Genesis never names the fruit. It should be regenerated with the prompt in `art/PROMPTS.md`.
+
 ## Status
 
 - Chapter 1 (The Garden, Genesis 1–3): playable in the terminal and the browser. All 80 verses covered, all quotes verified. The Hebrew words and the chapter as a whole still need review by a Hebrew scholar and by readers from the Jewish, Christian, and Muslim traditions.

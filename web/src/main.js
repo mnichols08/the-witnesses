@@ -6,7 +6,8 @@ import init, { WitnessGame } from '../pkg/witness_wasm.js';
 import { WORLD, REGIONS, regionAt, clamp, stepToward, keyDirection, toWorld, rng } from './world.js';
 import { readable, pages } from './story.js';
 import { sceneState, isCampfire } from './cues.js';
-import { drawGarden, drawLightOverlay, drawLion, drawAnimal, drawPerson, drawEffects, drawCampfire } from './draw.js';
+import { drawGarden, drawLightOverlay, drawLion, drawAnimal, drawPerson, drawEffects, drawCampfire, scenery, drawScenery, setArt } from './draw.js';
+import { loadArt } from './assets.js';
 import { el, itemNode, wordNode, button, fill, capitalize } from './ui.js';
 
 const LION_SPEED = 150;
@@ -353,6 +354,7 @@ function draw(t) {
   drawGarden(ctx, t, scene);
   const ground = s.animals.filter((a) => a.kind !== 'bird');
   const sprites = [
+    ...scenery(scene).map((item) => ({ y: item.y, draw: () => drawScenery(ctx, item, t) })),
     ...ground.map((a) => ({ y: a.y, draw: () => drawAnimal(ctx, a, t) })),
     ...s.actors.map((p) => ({ y: p.y + 20, draw: () => drawPerson(ctx, p, t) })),
     { y: s.lion.y + 10, draw: () => drawLion(ctx, s.lion, t) },
@@ -409,6 +411,7 @@ function bindInput() {
 // -------------------------------------------------------------------- boot
 
 async function boot() {
+  loadArt('assets/').then(setArt);
   await init();
   s.game = WitnessGame.eden();
   const opening = JSON.parse(s.game.start());

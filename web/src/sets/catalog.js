@@ -12,6 +12,10 @@ export const ACTS = [
   {
     "number": 3,
     "title": "Exodus and the wilderness"
+  },
+  {
+    "number": 4,
+    "title": "The land"
   }
 ];
 
@@ -207,5 +211,53 @@ export const CHAPTERS = [
     "title": "Nebo",
     "witness": "A young guide at the edge of the land",
     "passages": "Deuteronomy 31–34"
+  },
+  {
+    "id": "25-jericho",
+    "act": 4,
+    "number": 25,
+    "title": "Jericho",
+    "witness": "A child of Rahab's household",
+    "passages": "Joshua 1–6"
+  },
+  {
+    "id": "26-gibeon",
+    "act": 4,
+    "number": 26,
+    "title": "Gibeon",
+    "witness": "A Gibeonite water carrier",
+    "passages": "Joshua 9–10, 24"
+  },
+  {
+    "id": "27-deborah",
+    "act": 4,
+    "number": 27,
+    "title": "Deborah",
+    "witness": "A water carrier at Deborah's palm",
+    "passages": "Judges 4–5"
+  },
+  {
+    "id": "28-the-jars",
+    "act": 4,
+    "number": 28,
+    "title": "The Jars",
+    "witness": "A jar maker's child",
+    "passages": "Judges 6–8"
+  },
+  {
+    "id": "29-samson",
+    "act": 4,
+    "number": 29,
+    "title": "Samson",
+    "witness": "A child in Zorah",
+    "passages": "Judges 13–16"
+  },
+  {
+    "id": "30-ruth",
+    "act": 4,
+    "number": 30,
+    "title": "Ruth",
+    "witness": "A gleaner beside Ruth",
+    "passages": "Ruth 1–4"
   }
 ];

@@ -1,0 +1,251 @@
+# Samson. Written with tools/chapter_writer.py; checked by `witness check`.
+id = "29-samson"
+number = 29
+title = "Samson"
+witness = "A child in Zorah"
+passages = ["Judges 13:2-5", "Judges 13:24-25", "Judges 14:5-6", "Judges 14:12-14", "Judges 14:18", "Judges 15:4-5", "Judges 16:15-17", "Judges 16:19-22", "Judges 16:28-31"]
+translation = "KJV"
+words = [
+  { hebrew = "נָזִיר", translit = "nazir", meaning = "a Nazarite; one set apart", ref = "Judges 13:5" },
+  { hebrew = "שִׁמְשׁוֹן", translit = "Shimshon", meaning = "Samson; it sounds like the word for sun", ref = "Judges 13:24" },
+  { hebrew = "חִידָה", translit = "chidah", meaning = "a riddle", ref = "Judges 14:12" },
+]
+
+[[scenes]]
+id = "sm-born"
+title = "No razor"
+intro = [
+  { id = "sm-you", layer = "daily_life", text = "You are a child in Zorah of the tribe of Dan. You tend goats on the hill above Manoah's house." },
+]
+tasks = [
+  { id = "t-sm-goats", verb = "tend goats", lines = [{ id = "t-sm-goats-l", layer = "daily_life", text = "You drive the goats up the hill to the good grass." }] },
+]
+event = [
+  { id = "sm-13-2", layer = "scripture", ref = "Judges 13:2", text = "And there was a certain man of Zorah, of the family of the Danites, whose name was Manoah; and his wife was barren, and bare not." },
+  { id = "sm-13-3", layer = "scripture", ref = "Judges 13:3", text = "And the angel of the LORD appeared unto the woman, and said unto her, Behold now, thou art barren, and bearest not: but thou shalt conceive, and bear a son." },
+  { id = "sm-13-4", layer = "retelling", ref = "Judges 13:4-5", text = "She was to drink no wine nor strong drink and eat no unclean thing, for she would bear a son, and no razor would come on his head, for the child would be a Nazarite unto God from the womb, and he would begin to deliver Israel out of the hand of the Philistines." },
+  { id = "sm-13-24", layer = "scripture", ref = "Judges 13:24", text = "And the woman bare a son, and called his name Samson: and the child grew, and the LORD blessed him." },
+  { id = "sm-13-25", layer = "retelling", ref = "Judges 13:25", text = "The Spirit of the LORD began to move him at times in the camp of Dan between Zorah and Eshtaol." },
+]
+marks = [
+  { id = "m-sm-13-3", label = "Thou shalt conceive, and bear a son", line = "sm-13-3" },
+  { id = "m-sm-13-4", label = "A Nazarite unto God from the womb", line = "sm-13-4" },
+  { id = "m-sm-13-24", label = "The child grew, and the LORD blessed him", line = "sm-13-24" },
+]
+
+[[scenes.beats]]
+id = "sm-angel"
+when = "watch"
+hint = "Look down at the field by Manoah's house."
+lines = ["sm-13-2", "sm-13-3"]
+
+[[scenes.beats]]
+id = "sm-razor"
+when = "ask"
+lines = ["sm-13-4"]
+ask = { prompt = "What must never come upon the child's head?", options = [
+  { text = "A razor", correct = true, line = "sm-13-4" },
+  { text = "A crown" },
+  { text = "Oil" },
+] }
+
+[[scenes.beats]]
+id = "sm-grew"
+when = "near house"
+hint = "Go down to Manoah's house."
+lines = ["sm-13-24", "sm-13-25"]
+
+[[scenes]]
+id = "sm-riddle"
+title = "Out of the strong"
+intro = [
+  { id = "sm-grown", layer = "daily_life", text = "Samson is a man now. You walk behind his family on the road to Timnath, carrying grain." },
+]
+tasks = [
+  { id = "t-sm-grain", verb = "carry grain", lines = [{ id = "t-sm-grain-l", layer = "daily_life", text = "You shift the sack of grain to your other shoulder." }] },
+]
+event = [
+  { id = "sm-14-5", layer = "retelling", ref = "Judges 14:5-6", text = "At the vineyards of Timnath a young lion roared against him, and the Spirit of the LORD came mightily upon him, and he rent the lion as he would have rent a kid, with nothing in his hand. He told not his father or his mother what he had done." },
+  { id = "sm-honey", layer = "daily_life", text = "Later, on the same road, you see bees going in and out of the lion's bones." },
+  { id = "sm-14-12", layer = "retelling", ref = "Judges 14:12-13", text = "At the wedding feast Samson put forth a riddle to the thirty companions: if they could declare it within the seven days of the feast he would give them thirty sheets and thirty changes of garments, and if not, they would give him the same." },
+  { id = "sm-14-14", layer = "scripture", ref = "Judges 14:14", text = "And he said unto them, Out of the eater came forth meat, and out of the strong came forth sweetness. And they could not in three days expound the riddle." },
+  { id = "sm-14-18", layer = "scripture", ref = "Judges 14:18", text = "And the men of the city said unto him on the seventh day before the sun went down, What is sweeter than honey? And what is stronger than a lion? And he said unto them, If ye had not plowed with my heifer, ye had not found out my riddle." },
+]
+marks = [
+  { id = "m-sm-14-5", label = "A young lion roared against him", line = "sm-14-5" },
+  { id = "m-sm-14-14", label = "Out of the strong came forth sweetness", line = "sm-14-14" },
+  { id = "m-sm-14-18", label = "If ye had not plowed with my heifer", line = "sm-14-18" },
+]
+
+[[scenes.beats]]
+id = "sm-lion"
+when = "watch"
+hint = "Walk on toward the vineyards of Timnath."
+lines = ["sm-14-5"]
+
+[[scenes.beats]]
+id = "sm-bees"
+when = "near carcase"
+hint = "Look at the place by the vineyard."
+lines = ["sm-honey"]
+
+[[scenes.beats]]
+id = "sm-feast"
+when = "watch"
+hint = "Listen at the wedding feast."
+lines = ["sm-14-12", "sm-14-14"]
+
+[[scenes.beats]]
+id = "sm-answer"
+when = "ask"
+lines = ["sm-14-18"]
+ask = { prompt = "The men answer the riddle. What do they say?", options = [
+  { text = "What is sweeter than honey? and what is stronger than a lion?", correct = true, line = "sm-14-18" },
+  { text = "A bear and its cub" },
+  { text = "Bread from the oven" },
+] }
+
+[[scenes]]
+id = "sm-foxes"
+title = "Firebrands"
+intro = [
+  { id = "sm-harvest", layer = "daily_life", text = "Wheat harvest. The fields of the Philistines below the hills are gold." },
+]
+event = [
+  { id = "sm-15-4", layer = "retelling", ref = "Judges 15:4-5", text = "Samson caught three hundred foxes, took firebrands and turned them tail to tail, and put a firebrand between two tails. He set the brands on fire and let them go into the standing corn of the Philistines, and burnt up the shocks and the standing corn, with the vineyards and olives." },
+]
+marks = [
+  { id = "m-sm-15-4", label = "Three hundred foxes, and firebrands", line = "sm-15-4" },
+]
+
+[[scenes.beats]]
+id = "sm-fire"
+when = "near ridge"
+hint = "Go up to the ridge and look down at the fields."
+lines = ["sm-15-4"]
+
+[[scenes]]
+id = "sm-end"
+title = "The house of Dagon"
+intro = [
+  { id = "sm-years", layer = "daily_life", text = "Years go by. Samson judges Israel. Then he goes down to the valley of Sorek, and stays." },
+]
+tasks = [
+  { id = "t-sm-wait", verb = "wait", lines = [{ id = "t-sm-wait-l", layer = "daily_life", text = "You sit on the hill above Zorah and watch the road from the coast." }] },
+]
+event = [
+  { id = "sm-16-15", layer = "retelling", ref = "Judges 16:15-16", text = "Delilah said, how canst thou say, I love thee, when thine heart is not with me? She pressed him daily with her words, so that his soul was vexed unto death." },
+  { id = "sm-16-17", layer = "scripture", ref = "Judges 16:17", text = "That he told her all his heart, and said unto her, There hath not come a razor upon mine head; for I have been a Nazarite unto God from my mother’s womb: if I be shaven, then my strength will go from me, and I shall become weak, and be like any other man." },
+  { id = "sm-16-19", layer = "retelling", ref = "Judges 16:19", text = "She made him sleep upon her knees, called for a man, and caused him to shave off the seven locks of his head, and his strength went from him." },
+  { id = "sm-16-20", layer = "scripture", ref = "Judges 16:20", text = "And she said, The Philistines be upon thee, Samson. And he awoke out of his sleep, and said, I will go out as at other times before, and shake myself. And he wist not that the LORD was departed from him." },
+  { id = "sm-16-21", layer = "retelling", ref = "Judges 16:21", text = "The Philistines took him and put out his eyes, and brought him down to Gaza, and bound him with fetters of brass, and he did grind in the prison house." },
+  { id = "sm-16-22", layer = "scripture", ref = "Judges 16:22", text = "Howbeit the hair of his head began to grow again after he was shaven." },
+  { id = "sm-16-28", layer = "retelling", ref = "Judges 16:28", text = "At the feast of Dagon in Gaza, Samson called unto the LORD: O Lord GOD, remember me, I pray thee, and strengthen me only this once." },
+  { id = "sm-16-29", layer = "retelling", ref = "Judges 16:29-30", text = "He took hold of the two middle pillars upon which the house stood, and said, let me die with the Philistines, and bowed himself with all his might, and the house fell upon the lords and upon all the people therein." },
+  { id = "sm-home", layer = "daily_life", text = "You are on the road when his brothers come home from Gaza, slowly, carrying him." },
+  { id = "sm-16-31", layer = "retelling", ref = "Judges 16:31", text = "His brethren and all the house of his father came down and took him, and buried him between Zorah and Eshtaol in the buryingplace of Manoah his father. He judged Israel twenty years." },
+]
+marks = [
+  { id = "m-sm-16-17", label = "There hath not come a razor upon mine head", line = "sm-16-17" },
+  { id = "m-sm-16-20", label = "He wist not that the LORD was departed from him", line = "sm-16-20" },
+  { id = "m-sm-16-22", label = "The hair of his head began to grow again", line = "sm-16-22" },
+  { id = "m-sm-16-31", label = "Between Zorah and Eshtaol", line = "sm-16-31" },
+]
+
+[[scenes.beats]]
+id = "sm-news"
+when = "rest"
+hint = "Wait for news from Sorek."
+lines = ["sm-16-15", "sm-16-17"]
+
+[[scenes.beats]]
+id = "sm-shorn"
+when = "watch"
+hint = "Listen to the travellers on the road."
+lines = ["sm-16-19", "sm-16-20", "sm-16-21"]
+
+[[scenes.beats]]
+id = "sm-hair"
+when = "ask"
+lines = ["sm-16-22"]
+ask = { prompt = "In the prison at Gaza, what began to happen?", options = [
+  { text = "The hair of his head began to grow again", correct = true, line = "sm-16-22" },
+  { text = "His eyes began to see" },
+  { text = "The walls began to crack" },
+] }
+
+[[scenes.beats]]
+id = "sm-pillars"
+when = "watch"
+hint = "Look toward the coast, far off."
+lines = ["sm-16-28", "sm-16-29"]
+
+[[scenes.beats]]
+id = "sm-buried"
+when = "near road"
+hint = "Go down to the road to meet his brothers."
+lines = ["sm-home", "sm-16-31"]
+
+[retell]
+teller = "The old goatherd of Zorah"
+listener = "A child"
+intro = [
+  { id = "rt-sm", layer = "daily_life", text = "On the hill above Zorah, the old goatherd tells it, and the child tells it back." },
+]
+
+[[retell.cards]]
+id = "c-sm-vow"
+kind = "pick"
+prompt = "What was Samson, from his birth?"
+hint = "No razor."
+options = [
+  { text = "A Nazarite unto God", correct = true, line = "sm-13-4" },
+  { text = "A priest" },
+  { text = "A king's son" },
+]
+
+[[retell.cards]]
+id = "c-sm-riddle"
+kind = "pick"
+prompt = "What was Samson's riddle about?"
+hint = "The lion and the bees."
+options = [
+  { text = "Out of the eater came forth meat, out of the strong came forth sweetness", correct = true, line = "sm-14-14" },
+  { text = "What has four legs at dawn" },
+  { text = "Who is the strongest man" },
+]
+
+[[retell.cards]]
+id = "c-sm-order"
+kind = "order"
+prompt = "Put these in order."
+hint = "From Zorah to Zorah."
+items = [
+  { text = "The angel appears to Manoah's wife", line = "sm-13-3" },
+  { text = "A young lion at Timnath", line = "sm-14-5" },
+  { text = "Three hundred foxes and firebrands", line = "sm-15-4" },
+  { text = "The seven locks are shaved", line = "sm-16-19" },
+  { text = "He is buried between Zorah and Eshtaol", line = "sm-16-31" },
+]
+
+[[retell.cards]]
+id = "c-sm-secret"
+kind = "pick"
+prompt = "What did Samson tell Delilah?"
+hint = "All his heart."
+options = [
+  { text = "No razor had come upon his head", correct = true, line = "sm-16-17" },
+  { text = "Where the treasure was" },
+  { text = "The answer to the riddle" },
+]
+
+[[retell.cards]]
+id = "c-sm-prayer"
+kind = "pick"
+prompt = "What did Samson pray in the house of Dagon?"
+hint = "Only this once."
+options = [
+  { text = "Remember me, and strengthen me only this once", correct = true, line = "sm-16-28" },
+  { text = "Give me back my eyes" },
+  { text = "Let me go home" },
+]

@@ -1,0 +1,278 @@
+# The Jars. Written with tools/chapter_writer.py; checked by `witness check`.
+id = "28-the-jars"
+number = 28
+title = "The Jars"
+witness = "A jar maker's child"
+passages = ["Judges 6:11-16", "Judges 6:36-40", "Judges 7:2-8", "Judges 7:16-22", "Judges 8:22-23"]
+translation = "KJV"
+words = [
+  { hebrew = "גִּבּוֹר הֶחָיִל", translit = "gibbor hechayil", meaning = "mighty man of valour", ref = "Judges 6:12" },
+  { hebrew = "גִּזָּה", translit = "gizzah", meaning = "a fleece", ref = "Judges 6:37" },
+  { hebrew = "כַּדִּים", translit = "kaddim", meaning = "pitchers; clay jars", ref = "Judges 7:16" },
+]
+
+[[scenes]]
+id = "jg-press"
+title = "Wheat in the winepress"
+intro = [
+  { id = "jg-you", layer = "daily_life", text = "You are a potter's child in Ophrah. The Midianites take the harvest every year, so people hide whatever they have." },
+]
+tasks = [
+  { id = "t-jg-shape", verb = "shape jars", lines = [{ id = "t-jg-shape-l", layer = "daily_life", text = "You coil clay into a jar and smooth the side with a wet hand." }] },
+  { id = "t-jg-kiln", verb = "fire kiln", lines = [{ id = "t-jg-kiln-l", layer = "daily_life", text = "You feed the kiln and watch the jars go from gray to red." }] },
+]
+event = [
+  { id = "jg-6-11", layer = "scripture", ref = "Judges 6:11", text = "And there came an angel of the LORD, and sat under an oak which was in Ophrah, that pertained unto Joash the Abiezrite: and his son Gideon threshed wheat by the winepress, to hide it from the Midianites." },
+  { id = "jg-6-12", layer = "scripture", ref = "Judges 6:12", text = "And the angel of the LORD appeared unto him, and said unto him, The LORD is with thee, thou mighty man of valour." },
+  { id = "jg-6-13", layer = "retelling", ref = "Judges 6:13", text = "Gideon said, if the LORD be with us, why then is all this befallen us, and where be all his miracles which our fathers told us of? But now the LORD hath forsaken us, and delivered us into the hands of the Midianites." },
+  { id = "jg-6-14", layer = "scripture", ref = "Judges 6:14", text = "And the LORD looked upon him, and said, Go in this thy might, and thou shalt save Israel from the hand of the Midianites: have not I sent thee?" },
+  { id = "jg-6-15", layer = "scripture", ref = "Judges 6:15", text = "And he said unto him, Oh my Lord, wherewith shall I save Israel? behold, my family is poor in Manasseh, and I am the least in my father’s house." },
+  { id = "jg-6-16", layer = "retelling", ref = "Judges 6:16", text = "The LORD said unto him, surely I will be with thee, and thou shalt smite the Midianites as one man." },
+]
+marks = [
+  { id = "m-jg-6-11", label = "Threshed wheat by the winepress", line = "jg-6-11" },
+  { id = "m-jg-6-12", label = "Thou mighty man of valour", line = "jg-6-12" },
+  { id = "m-jg-6-15", label = "The least in my father's house", line = "jg-6-15" },
+]
+
+[[scenes.beats]]
+id = "jg-oak"
+when = "near press"
+hint = "Carry a jar to the winepress by the oak."
+lines = ["jg-6-11"]
+
+[[scenes.beats]]
+id = "jg-valour"
+when = "watch"
+hint = "Watch the light under the oak."
+lines = ["jg-6-12", "jg-6-13", "jg-6-14"]
+
+[[scenes.beats]]
+id = "jg-least"
+when = "ask"
+lines = ["jg-6-15", "jg-6-16"]
+ask = { prompt = "What does Gideon say about himself?", options = [
+  { text = "My family is poor, and I am the least in my father's house", correct = true, line = "jg-6-15" },
+  { text = "I am the strongest in Manasseh" },
+  { text = "I am a king's son" },
+] }
+
+[[scenes]]
+id = "jg-fleece"
+title = "The fleece"
+intro = [
+  { id = "jg-floor", layer = "daily_life", text = "At evening Gideon lays a fleece of wool on the threshing floor. You watch from the potter's yard." },
+]
+tasks = [
+  { id = "t-jg-bowl", verb = "fetch bowl", lines = [{ id = "t-jg-bowl-l", layer = "daily_life", text = "You bring a bowl from the kiln. It is still warm." }] },
+]
+event = [
+  { id = "jg-6-36", layer = "retelling", ref = "Judges 6:36-37", text = "Gideon said to God, if thou wilt save Israel by mine hand, behold, I will put a fleece of wool in the floor, and if the dew be on the fleece only and it be dry upon all the earth beside, then shall I know." },
+  { id = "jg-6-38", layer = "scripture", ref = "Judges 6:38", text = "And it was so: for he rose up early on the morrow, and thrust the fleece together, and wringed the dew out of the fleece, a bowl full of water." },
+  { id = "jg-6-39", layer = "retelling", ref = "Judges 6:39", text = "Gideon said, let not thine anger be hot against me, let me prove but this once with the fleece: let it now be dry only upon the fleece, and upon all the ground let there be dew." },
+  { id = "jg-6-40", layer = "scripture", ref = "Judges 6:40", text = "And God did so that night: for it was dry upon the fleece only, and there was dew on all the ground." },
+]
+marks = [
+  { id = "m-jg-6-38", label = "A bowl full of water", line = "jg-6-38" },
+  { id = "m-jg-6-40", label = "Dry upon the fleece only", line = "jg-6-40" },
+]
+
+[[scenes.beats]]
+id = "jg-lay"
+when = "watch"
+hint = "Watch the threshing floor."
+lines = ["jg-6-36"]
+
+[[scenes.beats]]
+id = "jg-wet"
+when = "near floor"
+hint = "Bring your bowl to the floor in the morning."
+lines = ["jg-6-38"]
+
+[[scenes.beats]]
+id = "jg-dry"
+when = "rest"
+hint = "Sleep another night."
+lines = ["jg-6-39"]
+
+[[scenes.beats]]
+id = "jg-second"
+when = "ask"
+lines = ["jg-6-40"]
+ask = { prompt = "On the second morning, what was dry?", options = [
+  { text = "Only the fleece; there was dew on all the ground", correct = true, line = "jg-6-40" },
+  { text = "All the ground and the fleece" },
+  { text = "Nothing was dry" },
+] }
+
+[[scenes]]
+id = "jg-three"
+title = "Three hundred"
+intro = [
+  { id = "jg-army", layer = "daily_life", text = "Men gather to Gideon by the well of Harod. Many more than you can count. Then many of them go home." },
+]
+tasks = [
+  { id = "t-jg-water", verb = "carry jars", lines = [{ id = "t-jg-water-l", layer = "daily_life", text = "You carry a stack of new jars down to the water on your back." }] },
+]
+event = [
+  { id = "jg-7-2", layer = "retelling", ref = "Judges 7:2-3", text = "The LORD said the people were too many, lest Israel vaunt themselves, saying, mine own hand hath saved me. Whosoever was fearful and afraid could return. Twenty and two thousand returned, and there remained ten thousand." },
+  { id = "jg-7-4", layer = "retelling", ref = "Judges 7:4-6", text = "The people were still too many, and Gideon brought them down to the water. Every one that lapped of the water with his tongue, as a dog lappeth, was set by himself. The number that lapped, putting their hand to their mouth, were three hundred men, and all the rest bowed down upon their knees to drink." },
+  { id = "jg-7-7", layer = "scripture", ref = "Judges 7:7", text = "And the LORD said unto Gideon, By the three hundred men that lapped will I save you, and deliver the Midianites into thine hand: and let all the other people go every man unto his place." },
+  { id = "jg-7-8", layer = "retelling", ref = "Judges 7:8", text = "The people took victuals in their hand and their trumpets, and he sent the rest every man unto his tent, and kept the three hundred. The host of Midian was beneath him in the valley." },
+]
+marks = [
+  { id = "m-jg-7-2", label = "Lest Israel vaunt themselves", line = "jg-7-2" },
+  { id = "m-jg-7-4", label = "As a dog lappeth", line = "jg-7-4" },
+  { id = "m-jg-7-7", label = "By the three hundred men will I save you", line = "jg-7-7" },
+]
+
+[[scenes.beats]]
+id = "jg-fearful"
+when = "watch"
+hint = "Watch the men by the well."
+lines = ["jg-7-2"]
+
+[[scenes.beats]]
+id = "jg-lap"
+when = "near water"
+hint = "Go down to the water where they drink."
+lines = ["jg-7-4"]
+
+[[scenes.beats]]
+id = "jg-300"
+when = "ask"
+lines = ["jg-7-7", "jg-7-8"]
+ask = { prompt = "How many men did Gideon keep?", options = [
+  { text = "Three hundred", correct = true, line = "jg-7-7" },
+  { text = "Ten thousand" },
+  { text = "Twenty and two thousand" },
+] }
+
+[[scenes]]
+id = "jg-night"
+title = "The sword of the LORD, and of Gideon"
+intro = [
+  { id = "jg-order", layer = "daily_life", text = "Gideon's men come to your father's yard and take every empty pitcher you have made. And torches." },
+]
+tasks = [
+  { id = "t-jg-hand", verb = "hand out", lines = [{ id = "t-jg-hand-l", layer = "daily_life", text = "You hand an empty jar and a torch to each man as he passes." }] },
+]
+event = [
+  { id = "jg-7-16", layer = "scripture", ref = "Judges 7:16", text = "And he divided the three hundred men into three companies, and he put a trumpet in every man’s hand, with empty pitchers, and lamps within the pitchers." },
+  { id = "jg-7-17", layer = "retelling", ref = "Judges 7:17-18", text = "He told them, look on me, and do likewise, and when I blow with a trumpet, blow ye the trumpets also on every side of all the camp, and say, the sword of the LORD, and of Gideon." },
+  { id = "jg-7-19", layer = "retelling", ref = "Judges 7:19", text = "Gideon and the hundred men with him came to the outside of the camp in the beginning of the middle watch, and they blew the trumpets and brake the pitchers that were in their hands." },
+  { id = "jg-7-20", layer = "scripture", ref = "Judges 7:20", text = "And the three companies blew the trumpets, and brake the pitchers, and held the lamps in their left hands, and the trumpets in their right hands to blow withal: and they cried, The sword of the LORD, and of Gideon." },
+  { id = "jg-7-21", layer = "scripture", ref = "Judges 7:21", text = "And they stood every man in his place round about the camp; and all the host ran, and cried, and fled." },
+  { id = "jg-7-22", layer = "retelling", ref = "Judges 7:22", text = "The three hundred blew the trumpets, and the LORD set every man's sword against his fellow throughout all the host, and the host fled." },
+  { id = "jg-shards", layer = "daily_life", text = "In the morning you go out to the hillside. It is covered in pieces of your jars." },
+  { id = "jg-8-22", layer = "retelling", ref = "Judges 8:22", text = "The men of Israel said unto Gideon, rule thou over us, both thou, and thy son, and thy son's son also, for thou hast delivered us from the hand of Midian." },
+  { id = "jg-8-23", layer = "scripture", ref = "Judges 8:23", text = "And Gideon said unto them, I will not rule over you, neither shall my son rule over you: the LORD shall rule over you." },
+]
+marks = [
+  { id = "m-jg-7-16", label = "Empty pitchers, and lamps within the pitchers", line = "jg-7-16" },
+  { id = "m-jg-7-20", label = "The sword of the LORD, and of Gideon", line = "jg-7-20" },
+  { id = "m-jg-7-21", label = "Every man in his place round about the camp", line = "jg-7-21" },
+  { id = "m-jg-8-23", label = "The LORD shall rule over you", line = "jg-8-23" },
+]
+
+[[scenes.beats]]
+id = "jg-pitchers"
+when = "near men"
+hint = "Bring the jars and torches to the men."
+lines = ["jg-7-16", "jg-7-17"]
+
+[[scenes.beats]]
+id = "jg-watch"
+when = "rest"
+hint = "Wait for the middle watch."
+lines = ["jg-7-19"]
+
+[[scenes.beats]]
+id = "jg-break"
+when = "ask"
+lines = ["jg-7-20", "jg-7-21", "jg-7-22"]
+ask = { prompt = "What did the three hundred cry when the pitchers broke?", options = [
+  { text = "The sword of the LORD, and of Gideon", correct = true, line = "jg-7-20" },
+  { text = "Midian has fallen" },
+  { text = "Run, run" },
+] }
+
+[[scenes.beats]]
+id = "jg-hill"
+when = "near hill"
+hint = "Go out to the hillside in the morning."
+lines = ["jg-shards"]
+
+[[scenes.beats]]
+id = "jg-rule"
+when = "ask"
+lines = ["jg-8-22", "jg-8-23"]
+ask = { prompt = "The people ask Gideon to rule over them. What does he say?", options = [
+  { text = "The LORD shall rule over you", correct = true, line = "jg-8-23" },
+  { text = "My son shall be your king" },
+  { text = "Give me a crown" },
+] }
+
+[retell]
+teller = "The old potter"
+listener = "A child"
+intro = [
+  { id = "rt-jg", layer = "daily_life", text = "The old potter holds up a broken shard she kept, and tells it. The child tells it back." },
+]
+
+[[retell.cards]]
+id = "c-jg-where"
+kind = "pick"
+prompt = "Where was Gideon threshing wheat?"
+hint = "Hiding it from Midian."
+options = [
+  { text = "By the winepress", correct = true, line = "jg-6-11" },
+  { text = "On the town square" },
+  { text = "In the temple" },
+]
+
+[[retell.cards]]
+id = "c-jg-fleece"
+kind = "pick"
+prompt = "On the first morning, how much water came from the fleece?"
+hint = "He wrung it out."
+options = [
+  { text = "A bowl full", correct = true, line = "jg-6-38" },
+  { text = "A single drop" },
+  { text = "None" },
+]
+
+[[retell.cards]]
+id = "c-jg-order"
+kind = "order"
+prompt = "Put these in order."
+hint = "From the winepress to the hillside."
+items = [
+  { text = "The angel at the oak", line = "jg-6-12" },
+  { text = "Dew only on the fleece", line = "jg-6-38" },
+  { text = "Three hundred men who lapped", line = "jg-7-7" },
+  { text = "Pitchers broken, lamps held high", line = "jg-7-20" },
+  { text = "The LORD shall rule over you", line = "jg-8-23" },
+]
+
+[[retell.cards]]
+id = "c-jg-few"
+kind = "pick"
+prompt = "Why were so many men sent home?"
+hint = "So no one could boast."
+options = [
+  { text = "Lest Israel vaunt themselves, saying, mine own hand hath saved me", correct = true, line = "jg-7-2" },
+  { text = "There was not enough food" },
+  { text = "They were too young" },
+]
+
+[[retell.cards]]
+id = "c-jg-hands"
+kind = "pick"
+prompt = "What did each man hold in his hands that night?"
+hint = "Left and right."
+options = [
+  { text = "A lamp in the left, a trumpet in the right", correct = true, line = "jg-7-20" },
+  { text = "A sword and a shield" },
+  { text = "A bow and arrows" },
+]

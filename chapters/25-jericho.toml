@@ -1,0 +1,242 @@
+# Jericho. Written with tools/chapter_writer.py; checked by `witness check`.
+id = "25-jericho"
+number = 25
+title = "Jericho"
+witness = "A child of Rahab's household"
+passages = ["Joshua 2:1-6", "Joshua 2:12-21", "Joshua 6:1-5", "Joshua 6:12-16", "Joshua 6:20-25"]
+translation = "KJV"
+words = [
+  { hebrew = "יְרִיחוֹ", translit = "Yericho", meaning = "Jericho", ref = "Joshua 2:1" },
+  { hebrew = "תִּקְוָה", translit = "tikvah", meaning = "a line or cord; the same word means hope", ref = "Joshua 2:18" },
+  { hebrew = "שׁוֹפָרוֹת", translit = "shofarot", meaning = "trumpets of rams' horns", ref = "Joshua 6:4" },
+]
+
+[[scenes]]
+id = "jr-spies"
+title = "Two strangers"
+intro = [
+  { id = "jr-you", layer = "daily_life", text = "You live in a house built into the town wall of Jericho, with your kin. From the roof you can see the river and the hills beyond." },
+]
+tasks = [
+  { id = "t-jr-flax", verb = "carry flax", lines = [{ id = "t-jr-flax-l", layer = "daily_life", text = "You carry bundles of flax stalks up the stairs to dry on the roof." }] },
+]
+event = [
+  { id = "jr-2-1", layer = "scripture", ref = "Joshua 2:1", text = "And Joshua the son of Nun sent out of Shittim two men to spy secretly, saying, Go view the land, even Jericho. And they went, and came into an harlot’s house, named Rahab, and lodged there." },
+  { id = "jr-2-2", layer = "retelling", ref = "Joshua 2:2-3", text = "It was told the king of Jericho that men of Israel had come in that night to search out the country, and he sent to Rahab to bring them forth." },
+  { id = "jr-2-4", layer = "retelling", ref = "Joshua 2:4-5", text = "The woman took the two men and hid them, and said there came men unto her, but she knew not whence they were, and about the time of shutting of the gate, when it was dark, they went out, and to pursue after them quickly." },
+  { id = "jr-2-6", layer = "scripture", ref = "Joshua 2:6", text = "But she had brought them up to the roof of the house, and hid them with the stalks of flax, which she had laid in order upon the roof." },
+]
+marks = [
+  { id = "m-jr-2-1", label = "Two men to spy secretly", line = "jr-2-1" },
+  { id = "m-jr-2-6", label = "Hid them with the stalks of flax", line = "jr-2-6" },
+]
+
+[[scenes.beats]]
+id = "jr-come"
+when = "watch"
+hint = "Watch the street below."
+lines = ["jr-2-1", "jr-2-2"]
+
+[[scenes.beats]]
+id = "jr-hide"
+when = "near roof"
+hint = "Go up to the roof with the flax."
+lines = ["jr-2-4", "jr-2-6"]
+
+[[scenes]]
+id = "jr-cord"
+title = "The scarlet line"
+intro = [
+  { id = "jr-night", layer = "daily_life", text = "Night. Rahab goes up to the roof and speaks with the two men a long time." },
+]
+event = [
+  { id = "jr-2-12", layer = "retelling", ref = "Joshua 2:12-13", text = "She asked them to swear by the LORD, since she had shewed them kindness, that they would also shew kindness unto her father's house, and save alive her father and mother, her brethren and sisters, and all that they had." },
+  { id = "jr-2-14", layer = "retelling", ref = "Joshua 2:14", text = "The men answered, our life for yours, if ye utter not this our business, and when the LORD hath given us the land we will deal kindly and truly with thee." },
+  { id = "jr-2-15", layer = "scripture", ref = "Joshua 2:15", text = "Then she let them down by a cord through the window: for her house was upon the town wall, and she dwelt upon the wall." },
+  { id = "jr-2-16", layer = "retelling", ref = "Joshua 2:16", text = "She told them to get to the mountain, lest the pursuers meet them, and hide there three days, until the pursuers were returned." },
+  { id = "jr-2-17", layer = "retelling", ref = "Joshua 2:17-20", text = "The men said she must bind this line of scarlet thread in the window by which she let them down, and bring her father, mother, brethren and all her father's household home to her. Whoever went out of the doors into the street, his blood would be upon his own head." },
+  { id = "jr-2-21", layer = "scripture", ref = "Joshua 2:21", text = "And she said, According unto your words, so be it. And she sent them away, and they departed: and she bound the scarlet line in the window." },
+]
+marks = [
+  { id = "m-jr-2-12", label = "Shew kindness unto my father's house", line = "jr-2-12" },
+  { id = "m-jr-2-15", label = "Her house was upon the town wall", line = "jr-2-15" },
+  { id = "m-jr-2-21", label = "She bound the scarlet line in the window", line = "jr-2-21" },
+]
+
+[[scenes.beats]]
+id = "jr-swear"
+when = "watch"
+hint = "Listen from the stairs."
+lines = ["jr-2-12", "jr-2-14"]
+
+[[scenes.beats]]
+id = "jr-window"
+when = "near window"
+hint = "Go to the window in the wall."
+lines = ["jr-2-15", "jr-2-16"]
+
+[[scenes.beats]]
+id = "jr-line"
+when = "ask"
+lines = ["jr-2-17", "jr-2-21"]
+ask = { prompt = "What are they to bind in the window?", options = [
+  { text = "A line of scarlet thread", correct = true, line = "jr-2-17" },
+  { text = "A white cloth" },
+  { text = "A lamp" },
+] }
+
+[[scenes]]
+id = "jr-march"
+title = "Seven days"
+intro = [
+  { id = "jr-shut", layer = "daily_life", text = "The gates of Jericho are shut. No one goes out and no one comes in. Everyone in the house stays inside, as the men said." },
+]
+tasks = [
+  { id = "t-jr-watch", verb = "keep watch", lines = [{ id = "t-jr-watch-l", layer = "daily_life", text = "You kneel at the window and watch the plain." }] },
+]
+event = [
+  { id = "jr-6-1", layer = "scripture", ref = "Joshua 6:1", text = "Now Jericho was straitly shut up because of the children of Israel: none went out, and none came in." },
+  { id = "jr-6-2", layer = "retelling", ref = "Joshua 6:2-5", text = "The LORD told Joshua that the men of war were to go round about the city once a day for six days, with seven priests bearing seven trumpets of rams' horns before the ark. On the seventh day they would compass the city seven times, and when they made a long blast with the ram's horn, all the people would shout with a great shout, and the wall of the city would fall down flat." },
+  { id = "jr-6-12", layer = "retelling", ref = "Joshua 6:12-14", text = "Joshua rose early, and the priests took up the ark. Seven priests went on before it blowing with the trumpets, the armed men before them and the rereward after. The second day they compassed the city once and returned into the camp. So they did six days." },
+  { id = "jr-6-15", layer = "scripture", ref = "Joshua 6:15", text = "And it came to pass on the seventh day, that they rose early about the dawning of the day, and compassed the city after the same manner seven times: only on that day they compassed the city seven times." },
+  { id = "jr-6-16", layer = "scripture", ref = "Joshua 6:16", text = "And it came to pass at the seventh time, when the priests blew with the trumpets, Joshua said unto the people, Shout; for the LORD hath given you the city." },
+]
+marks = [
+  { id = "m-jr-6-1", label = "None went out, and none came in", line = "jr-6-1" },
+  { id = "m-jr-6-2", label = "Seven trumpets of rams' horns", line = "jr-6-2" },
+  { id = "m-jr-6-15", label = "Compassed the city seven times", line = "jr-6-15" },
+]
+
+[[scenes.beats]]
+id = "jr-gates"
+when = "watch"
+hint = "Look out of the window."
+lines = ["jr-6-1"]
+
+[[scenes.beats]]
+id = "jr-round"
+when = "rest"
+hint = "Wait through the days. Count them."
+lines = ["jr-6-2", "jr-6-12"]
+
+[[scenes.beats]]
+id = "jr-seventh"
+when = "ask"
+lines = ["jr-6-15", "jr-6-16"]
+ask = { prompt = "On the seventh day, how many times do they go round the city?", options = [
+  { text = "Seven times", correct = true, line = "jr-6-15" },
+  { text = "Once" },
+  { text = "Forty times" },
+] }
+
+[[scenes]]
+id = "jr-fall"
+title = "The wall fell down flat"
+intro = [
+  { id = "jr-hold", layer = "daily_life", text = "The trumpets stop. There is a silence. Then the shout." },
+]
+event = [
+  { id = "jr-6-20", layer = "scripture", ref = "Joshua 6:20", text = "So the people shouted when the priests blew with the trumpets: and it came to pass, when the people heard the sound of the trumpet, and the people shouted with a great shout, that the wall fell down flat, so that the people went up into the city, every man straight before him, and they took the city." },
+  { id = "jr-6-21", layer = "retelling", ref = "Joshua 6:21", text = "They utterly destroyed all that was in the city with the edge of the sword." },
+  { id = "jr-dark", layer = "daily_life", text = "You stay inside the house on the wall with your kin, holding on to one another. Outside you hear it, and do not look." },
+  { id = "jr-6-22", layer = "retelling", ref = "Joshua 6:22-23", text = "Joshua told the two men that had spied out the country to go into the harlot's house and bring out the woman and all that she had, as they sware unto her. The young men went in and brought out Rahab, her father, mother, brethren, all that she had, and all her kindred, and left them without the camp of Israel." },
+  { id = "jr-6-24", layer = "retelling", ref = "Joshua 6:24", text = "They burnt the city with fire, and all that was in it, but the silver and gold and vessels of brass and iron they put into the treasury of the house of the LORD." },
+  { id = "jr-6-25", layer = "scripture", ref = "Joshua 6:25", text = "And Joshua saved Rahab the harlot alive, and her father’s household, and all that she had; and she dwelleth in Israel even unto this day; because she hid the messengers, which Joshua sent to spy out Jericho." },
+]
+marks = [
+  { id = "m-jr-6-20", label = "The wall fell down flat", line = "jr-6-20" },
+  { id = "m-jr-6-22", label = "Bring out thence the woman, and all that she hath", line = "jr-6-22" },
+  { id = "m-jr-6-25", label = "She dwelleth in Israel even unto this day", line = "jr-6-25" },
+]
+
+[[scenes.beats]]
+id = "jr-shout"
+when = "watch"
+hint = "Hold still by the window."
+lines = ["jr-6-20", "jr-6-21"]
+
+[[scenes.beats]]
+id = "jr-inside"
+when = "rest"
+hint = "Stay inside the house."
+lines = ["jr-dark"]
+
+[[scenes.beats]]
+id = "jr-out"
+when = "near spies"
+hint = "Go out to the two men at the door."
+lines = ["jr-6-22"]
+
+[[scenes.beats]]
+id = "jr-dwelt"
+when = "ask"
+lines = ["jr-6-24", "jr-6-25"]
+ask = { prompt = "What became of Rahab and her household?", options = [
+  { text = "They were saved alive and dwelt in Israel", correct = true, line = "jr-6-25" },
+  { text = "They went back into the city" },
+  { text = "They fled to Egypt" },
+] }
+
+[retell]
+teller = "The one from the house on the wall"
+listener = "A child of Israel"
+intro = [
+  { id = "rt-jr", layer = "daily_life", text = "Living now among Israel, the one who was a child in Rahab's house tells it to a child, who tells it back." },
+]
+
+[[retell.cards]]
+id = "c-jr-hid"
+kind = "pick"
+prompt = "Where did Rahab hide the two men?"
+hint = "On the roof."
+options = [
+  { text = "Under the stalks of flax on the roof", correct = true, line = "jr-2-6" },
+  { text = "In the well" },
+  { text = "In the king's stable" },
+]
+
+[[retell.cards]]
+id = "c-jr-sign"
+kind = "pick"
+prompt = "What was the sign on Rahab's house?"
+hint = "In the window."
+options = [
+  { text = "A line of scarlet thread", correct = true, line = "jr-2-21" },
+  { text = "Blood on the door posts" },
+  { text = "A burning lamp" },
+]
+
+[[retell.cards]]
+id = "c-jr-order"
+kind = "order"
+prompt = "Put these in order."
+hint = "From the spies to the saving."
+items = [
+  { text = "Two spies come to Rahab's house", line = "jr-2-1" },
+  { text = "She lets them down by a cord", line = "jr-2-15" },
+  { text = "They go round the city for six days", line = "jr-6-12" },
+  { text = "Seven times on the seventh day", line = "jr-6-15" },
+  { text = "The wall falls down flat", line = "jr-6-20" },
+]
+
+[[retell.cards]]
+id = "c-jr-shout"
+kind = "pick"
+prompt = "What happened when the people shouted with a great shout?"
+hint = "Flat."
+options = [
+  { text = "The wall fell down flat", correct = true, line = "jr-6-20" },
+  { text = "The gates opened" },
+  { text = "The king surrendered" },
+]
+
+[[retell.cards]]
+id = "c-jr-why"
+kind = "pick"
+prompt = "Why was Rahab saved?"
+hint = "She hid the messengers."
+options = [
+  { text = "She hid the messengers which Joshua sent", correct = true, line = "jr-6-25" },
+  { text = "She paid a ransom of gold" },
+  { text = "She was the king's daughter" },
+]

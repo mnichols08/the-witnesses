@@ -1,0 +1,248 @@
+# Deborah. Written with tools/chapter_writer.py; checked by `witness check`.
+id = "27-deborah"
+number = 27
+title = "Deborah"
+witness = "A water carrier at Deborah's palm"
+passages = ["Judges 4:1-10", "Judges 4:12-24", "Judges 5:1-3", "Judges 5:20-21", "Judges 5:31"]
+translation = "KJV"
+words = [
+  { hebrew = "דְּבוֹרָה", translit = "Devorah", meaning = "Deborah; the word means bee", ref = "Judges 4:4" },
+  { hebrew = "תֹּמֶר", translit = "tomer", meaning = "palm tree", ref = "Judges 4:5" },
+  { hebrew = "נַחַל קִישׁוֹן", translit = "nachal Kishon", meaning = "the river Kishon", ref = "Judges 4:7" },
+]
+
+[[scenes]]
+id = "db-palm"
+title = "Under the palm"
+intro = [
+  { id = "db-you", layer = "daily_life", text = "You carry water to the people who wait under a palm tree in mount Ephraim, between Ramah and Bethel, to be judged." },
+]
+tasks = [
+  { id = "t-db-water", verb = "fetch water", lines = [{ id = "t-db-water-l", layer = "daily_life", text = "You walk down to the spring and back with a full jar on your head." }] },
+]
+event = [
+  { id = "db-4-1", layer = "retelling", ref = "Judges 4:1-3", text = "The children of Israel again did evil in the sight of the LORD, and he sold them into the hand of Jabin king of Canaan, whose captain was Sisera. He had nine hundred chariots of iron, and twenty years he mightily oppressed them, and they cried unto the LORD." },
+  { id = "db-4-4", layer = "scripture", ref = "Judges 4:4", text = "And Deborah, a prophetess, the wife of Lapidoth, she judged Israel at that time." },
+  { id = "db-4-5", layer = "scripture", ref = "Judges 4:5", text = "And she dwelt under the palm tree of Deborah between Ramah and Bethel in mount Ephraim: and the children of Israel came up to her for judgment." },
+]
+marks = [
+  { id = "m-db-4-1", label = "Nine hundred chariots of iron", line = "db-4-1" },
+  { id = "m-db-4-4", label = "Deborah, a prophetess", line = "db-4-4" },
+  { id = "m-db-4-5", label = "The palm tree of Deborah", line = "db-4-5" },
+]
+
+[[scenes.beats]]
+id = "db-oppress"
+when = "watch"
+hint = "Listen to the people waiting under the palm."
+lines = ["db-4-1"]
+
+[[scenes.beats]]
+id = "db-judge"
+when = "near deborah"
+hint = "Carry water to the woman under the palm."
+lines = ["db-4-4", "db-4-5"]
+
+[[scenes]]
+id = "db-barak"
+title = "A message for Barak"
+intro = [
+  { id = "db-run", layer = "daily_life", text = "Deborah calls you over. You are fast, and she has a message to send." },
+]
+tasks = [
+  { id = "t-db-run", verb = "run", lines = [{ id = "t-db-run-l", layer = "daily_life", text = "You run the stony road north with the message held in your head, word by word." }] },
+]
+event = [
+  { id = "db-4-6", layer = "retelling", ref = "Judges 4:6-7", text = "She sent and called Barak the son of Abinoam out of Kedeshnaphtali, and told him that the LORD God of Israel commanded him to go toward mount Tabor with ten thousand men of Naphtali and Zebulun, and that Sisera and his chariots would be drawn to the river Kishon and delivered into his hand." },
+  { id = "db-4-8", layer = "scripture", ref = "Judges 4:8", text = "And Barak said unto her, If thou wilt go with me, then I will go: but if thou wilt not go with me, then I will not go." },
+  { id = "db-4-9", layer = "scripture", ref = "Judges 4:9", text = "And she said, I will surely go with thee: notwithstanding the journey that thou takest shall not be for thine honour; for the LORD shall sell Sisera into the hand of a woman. And Deborah arose, and went with Barak to Kedesh." },
+  { id = "db-4-10", layer = "retelling", ref = "Judges 4:10", text = "Barak called Zebulun and Naphtali to Kedesh, and went up with ten thousand men at his feet, and Deborah went up with him." },
+]
+marks = [
+  { id = "m-db-4-6", label = "Toward mount Tabor", line = "db-4-6" },
+  { id = "m-db-4-8", label = "If thou wilt go with me", line = "db-4-8" },
+  { id = "m-db-4-9", label = "Into the hand of a woman", line = "db-4-9" },
+]
+
+[[scenes.beats]]
+id = "db-message"
+when = "near barak"
+hint = "Run north and find Barak."
+lines = ["db-4-6"]
+
+[[scenes.beats]]
+id = "db-if"
+when = "ask"
+lines = ["db-4-8"]
+ask = { prompt = "What does Barak say to Deborah?", options = [
+  { text = "If thou wilt go with me, then I will go", correct = true, line = "db-4-8" },
+  { text = "I will go alone" },
+  { text = "Send someone else" },
+] }
+
+[[scenes.beats]]
+id = "db-woman"
+when = "watch"
+hint = "Watch Deborah answer."
+lines = ["db-4-9", "db-4-10"]
+
+[[scenes]]
+id = "db-tabor"
+title = "Down from Tabor"
+intro = [
+  { id = "db-mount", layer = "daily_life", text = "On mount Tabor ten thousand men wait. Below, along the river, the iron chariots gather." },
+]
+tasks = [
+  { id = "t-db-skins", verb = "carry water skins", lines = [{ id = "t-db-skins-l", layer = "daily_life", text = "You carry skins of water along the lines of waiting men." }] },
+]
+event = [
+  { id = "db-4-12", layer = "retelling", ref = "Judges 4:12-13", text = "They told Sisera that Barak was gone up to mount Tabor, and Sisera gathered all his chariots, nine hundred chariots of iron, and all his people, unto the river of Kishon." },
+  { id = "db-4-14", layer = "scripture", ref = "Judges 4:14", text = "And Deborah said unto Barak, Up; for this is the day in which the LORD hath delivered Sisera into thine hand: is not the LORD gone out before thee? So Barak went down from mount Tabor, and ten thousand men after him." },
+  { id = "db-4-15", layer = "retelling", ref = "Judges 4:15-16", text = "The LORD discomfited Sisera and all his chariots and all his host before Barak. Sisera lighted down off his chariot and fled away on his feet, and Barak pursued after the chariots, and all the host of Sisera fell." },
+  { id = "db-5-20", layer = "scripture", ref = "Judges 5:20", text = "They fought from heaven; the stars in their courses fought against Sisera." },
+  { id = "db-5-21", layer = "scripture", ref = "Judges 5:21", text = "The river of Kishon swept them away, that ancient river, the river Kishon. O my soul, thou hast trodden down strength." },
+]
+marks = [
+  { id = "m-db-4-14", label = "Is not the LORD gone out before thee?", line = "db-4-14" },
+  { id = "m-db-5-20", label = "The stars in their courses fought", line = "db-5-20" },
+  { id = "m-db-5-21", label = "The river of Kishon swept them away", line = "db-5-21" },
+]
+
+[[scenes.beats]]
+id = "db-gather"
+when = "watch"
+hint = "Look down at the river from the mountain."
+lines = ["db-4-12"]
+
+[[scenes.beats]]
+id = "db-up"
+when = "ask"
+lines = ["db-4-14"]
+ask = { prompt = "What does Deborah say to Barak?", options = [
+  { text = "Up; for this is the day", correct = true, line = "db-4-14" },
+  { text = "Wait until night" },
+  { text = "Go home" },
+] }
+
+[[scenes.beats]]
+id = "db-storm"
+when = "near edge"
+hint = "Go to the edge and watch, far off."
+lines = ["db-4-15", "db-5-20", "db-5-21"]
+
+[[scenes]]
+id = "db-song"
+title = "The song"
+intro = [
+  { id = "db-news", layer = "daily_life", text = "News reaches the camp at evening of where Sisera ran, and what happened at a tent in the plain." },
+]
+tasks = [
+  { id = "t-db-drum", verb = "keep the beat", lines = [{ id = "t-db-drum-l", layer = "daily_life", text = "You tap a jar with your fingers while the women sing." }] },
+]
+event = [
+  { id = "db-4-17", layer = "retelling", ref = "Judges 4:17-20", text = "Sisera fled away on his feet to the tent of Jael the wife of Heber the Kenite, for there was peace between Jabin and the house of Heber. Jael went out and said, turn in, my lord, turn in to me, fear not. She covered him with a mantle, gave him milk when he asked for water, and he told her to stand in the door and say no man was there." },
+  { id = "db-4-21", layer = "retelling", ref = "Judges 4:21", text = "Jael took a nail of the tent and an hammer in her hand and went softly unto him, for he was fast asleep and weary, and smote him, and so he died." },
+  { id = "db-4-22", layer = "retelling", ref = "Judges 4:22", text = "As Barak pursued Sisera, Jael came out to meet him and showed him the man he sought, and Sisera lay dead." },
+  { id = "db-4-23", layer = "retelling", ref = "Judges 4:23-24", text = "So God subdued on that day Jabin the king of Canaan before the children of Israel, and their hand prospered until they had destroyed him." },
+  { id = "db-5-1", layer = "scripture", ref = "Judges 5:1", text = "Then sang Deborah and Barak the son of Abinoam on that day, saying," },
+  { id = "db-5-2", layer = "retelling", ref = "Judges 5:2", text = "Praise ye the LORD for the avenging of Israel, when the people willingly offered themselves." },
+  { id = "db-5-3", layer = "scripture", ref = "Judges 5:3", text = "Hear, O ye kings; give ear, O ye princes; I, even I, will sing unto the LORD; I will sing praise to the LORD God of Israel." },
+  { id = "db-5-31", layer = "scripture", ref = "Judges 5:31", text = "So let all thine enemies perish, O LORD: but let them that love him be as the sun when he goeth forth in his might. And the land had rest forty years." },
+]
+marks = [
+  { id = "m-db-4-21", label = "A nail of the tent", line = "db-4-21" },
+  { id = "m-db-5-1", label = "Then sang Deborah and Barak", line = "db-5-1" },
+  { id = "m-db-5-31", label = "As the sun when he goeth forth in his might", line = "db-5-31" },
+]
+
+[[scenes.beats]]
+id = "db-jael"
+when = "watch"
+hint = "Listen to the news."
+lines = ["db-4-17", "db-4-21", "db-4-22"]
+
+[[scenes.beats]]
+id = "db-subdued"
+when = "watch"
+hint = "Listen."
+lines = ["db-4-23"]
+
+[[scenes.beats]]
+id = "db-sang"
+when = "near deborah"
+hint = "Go to where Deborah and Barak are singing."
+lines = ["db-5-1", "db-5-2", "db-5-3"]
+
+[[scenes.beats]]
+id = "db-rest"
+when = "ask"
+lines = ["db-5-31"]
+ask = { prompt = "At the end of the song, how long did the land have rest?", options = [
+  { text = "Forty years", correct = true, line = "db-5-31" },
+  { text = "Seven years" },
+  { text = "A hundred years" },
+] }
+
+[retell]
+teller = "The old water carrier"
+listener = "A child"
+intro = [
+  { id = "rt-db", layer = "daily_life", text = "Under a palm, the old water carrier tells it, and taps a jar to keep the beat of the song. The child tells it back." },
+]
+
+[[retell.cards]]
+id = "c-db-who"
+kind = "pick"
+prompt = "Who judged Israel under the palm tree?"
+hint = "A prophetess."
+options = [
+  { text = "Deborah", correct = true, line = "db-4-4" },
+  { text = "Jael" },
+  { text = "Miriam" },
+]
+
+[[retell.cards]]
+id = "c-db-barak"
+kind = "pick"
+prompt = "What did Barak ask of Deborah?"
+hint = "He would not go without her."
+options = [
+  { text = "That she would go with him", correct = true, line = "db-4-8" },
+  { text = "That she would send more men" },
+  { text = "That she would stay home" },
+]
+
+[[retell.cards]]
+id = "c-db-honour"
+kind = "pick"
+prompt = "Into whose hand did Deborah say Sisera would be sold?"
+hint = "Not Barak's."
+options = [
+  { text = "A woman's", correct = true, line = "db-4-9" },
+  { text = "A king's" },
+  { text = "A child's" },
+]
+
+[[retell.cards]]
+id = "c-db-order"
+kind = "order"
+prompt = "Put these in order."
+hint = "From the palm to the song."
+items = [
+  { text = "Deborah judges under the palm", line = "db-4-5" },
+  { text = "She sends for Barak", line = "db-4-6" },
+  { text = "Up; for this is the day", line = "db-4-14" },
+  { text = "The river Kishon sweeps them away", line = "db-5-21" },
+  { text = "Then sang Deborah and Barak", line = "db-5-1" },
+]
+
+[[retell.cards]]
+id = "c-db-stars"
+kind = "pick"
+prompt = "What does the song say fought against Sisera?"
+hint = "From heaven."
+options = [
+  { text = "The stars in their courses", correct = true, line = "db-5-20" },
+  { text = "The lions of the hills" },
+  { text = "The kings of Egypt" },
+]

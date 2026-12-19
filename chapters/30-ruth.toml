@@ -1,0 +1,270 @@
+# Ruth. Written with tools/chapter_writer.py; checked by `witness check`.
+id = "30-ruth"
+number = 30
+title = "Ruth"
+witness = "A gleaner beside Ruth"
+passages = ["Ruth 1:1-5", "Ruth 1:14-22", "Ruth 2:1-3", "Ruth 2:8-12", "Ruth 2:14-17", "Ruth 3:6-11", "Ruth 4:1-2", "Ruth 4:9-10", "Ruth 4:13-17"]
+translation = "KJV"
+words = [
+  { hebrew = "מָרָא", translit = "Mara", meaning = "bitter", ref = "Ruth 1:20" },
+  { hebrew = "גֹּאֵל", translit = "go'el", meaning = "a near kinsman; one who redeems", ref = "Ruth 3:9" },
+  { hebrew = "עוֹבֵד", translit = "Oved", meaning = "Obed; one who serves", ref = "Ruth 4:17" },
+]
+
+[[scenes]]
+id = "ru-return"
+title = "Whither thou goest"
+intro = [
+  { id = "ru-you", layer = "daily_life", text = "You are a poor child of Bethlehem. In harvest you glean behind the reapers, and the rest of the year you watch the road." },
+]
+tasks = [
+  { id = "t-ru-water", verb = "fetch water", lines = [{ id = "t-ru-water-l", layer = "daily_life", text = "You fill a jar at the well by the gate." }] },
+]
+event = [
+  { id = "ru-1-1", layer = "scripture", ref = "Ruth 1:1", text = "Now it came to pass in the days when the judges ruled, that there was a famine in the land. And a certain man of Bethlehemjudah went to sojourn in the country of Moab, he, and his wife, and his two sons." },
+  { id = "ru-1-2", layer = "retelling", ref = "Ruth 1:2-5", text = "The man was Elimelech, his wife Naomi, and his sons Mahlon and Chilion. Elimelech died, and the sons took wives of the women of Moab, Orpah and Ruth. After about ten years Mahlon and Chilion died also, and the woman was left of her two sons and her husband." },
+  { id = "ru-1-14", layer = "scripture", ref = "Ruth 1:14", text = "And they lifted up their voice, and wept again: and Orpah kissed her mother in law; but Ruth clave unto her." },
+  { id = "ru-1-15", layer = "retelling", ref = "Ruth 1:15", text = "Naomi said, thy sister in law is gone back unto her people and unto her gods: return thou after thy sister in law." },
+  { id = "ru-1-16", layer = "scripture", ref = "Ruth 1:16", text = "And Ruth said, Intreat me not to leave thee, or to return from following after thee: for whither thou goest, I will go; and where thou lodgest, I will lodge: thy people shall be my people, and thy God my God:" },
+  { id = "ru-1-17", layer = "scripture", ref = "Ruth 1:17", text = "Where thou diest, will I die, and there will I be buried: the LORD do so to me, and more also, if ought but death part thee and me." },
+  { id = "ru-1-18", layer = "retelling", ref = "Ruth 1:18-19", text = "When she saw that Ruth was stedfastly minded to go with her, she left speaking. The two went until they came to Bethlehem, and all the city was moved about them, and they said, is this Naomi?" },
+  { id = "ru-1-20", layer = "scripture", ref = "Ruth 1:20", text = "And she said unto them, Call me not Naomi, call me Mara: for the Almighty hath dealt very bitterly with me." },
+  { id = "ru-1-21", layer = "retelling", ref = "Ruth 1:21", text = "I went out full, and the LORD hath brought me home again empty." },
+  { id = "ru-1-22", layer = "scripture", ref = "Ruth 1:22", text = "So Naomi returned, and Ruth the Moabitess, her daughter in law, with her, which returned out of the country of Moab: and they came to Bethlehem in the beginning of barley harvest." },
+]
+marks = [
+  { id = "m-ru-1-14", label = "Ruth clave unto her", line = "ru-1-14" },
+  { id = "m-ru-1-16", label = "Thy people shall be my people, and thy God my God", line = "ru-1-16" },
+  { id = "m-ru-1-20", label = "Call me Mara", line = "ru-1-20" },
+  { id = "m-ru-1-22", label = "The beginning of barley harvest", line = "ru-1-22" },
+]
+
+[[scenes.beats]]
+id = "ru-famine"
+when = "watch"
+hint = "Listen to the old women at the well."
+lines = ["ru-1-1", "ru-1-2"]
+
+[[scenes.beats]]
+id = "ru-clave"
+when = "watch"
+hint = "The story goes on."
+lines = ["ru-1-14", "ru-1-15"]
+
+[[scenes.beats]]
+id = "ru-whither"
+when = "ask"
+lines = ["ru-1-16", "ru-1-17"]
+ask = { prompt = "What did Ruth say to Naomi?", options = [
+  { text = "Whither thou goest, I will go", correct = true, line = "ru-1-16" },
+  { text = "I will go back to Moab" },
+  { text = "I will find another husband" },
+] }
+
+[[scenes.beats]]
+id = "ru-arrive"
+when = "near gate"
+hint = "Run to the gate to see the two women coming."
+lines = ["ru-1-18", "ru-1-20", "ru-1-21", "ru-1-22"]
+
+[[scenes]]
+id = "ru-field"
+title = "The field of Boaz"
+intro = [
+  { id = "ru-glean", layer = "daily_life", text = "Barley harvest. You walk behind the reapers with your basket, and a young woman from Moab walks beside you." },
+]
+tasks = [
+  { id = "t-ru-glean", verb = "glean", lines = [{ id = "t-ru-glean-l", layer = "daily_life", text = "You pick up the stalks the reapers drop, one by one, and add them to your bundle." }] },
+]
+event = [
+  { id = "ru-2-1", layer = "scripture", ref = "Ruth 2:1", text = "And Naomi had a kinsman of her husband’s, a mighty man of wealth, of the family of Elimelech; and his name was Boaz." },
+  { id = "ru-2-2", layer = "retelling", ref = "Ruth 2:2", text = "Ruth asked Naomi to let her go to the field and glean ears of corn after him in whose sight she would find grace. Naomi said, go, my daughter." },
+  { id = "ru-2-3", layer = "scripture", ref = "Ruth 2:3", text = "And she went, and came, and gleaned in the field after the reapers: and her hap was to light on a part of the field belonging unto Boaz, who was of the kindred of Elimelech." },
+  { id = "ru-2-8", layer = "retelling", ref = "Ruth 2:8-9", text = "Boaz told Ruth not to go to glean in another field, but to stay by his maidens, and when she was thirsty to go and drink of what the young men had drawn." },
+  { id = "ru-2-10", layer = "retelling", ref = "Ruth 2:10-11", text = "She fell on her face and asked why she had found grace in his eyes, seeing she was a stranger. He said it had been fully shewed him all she had done for her mother in law since the death of her husband, and how she had left her father and mother and the land of her birth." },
+  { id = "ru-2-12", layer = "scripture", ref = "Ruth 2:12", text = "The LORD recompense thy work, and a full reward be given thee of the LORD God of Israel, under whose wings thou art come to trust." },
+  { id = "ru-2-14", layer = "retelling", ref = "Ruth 2:14", text = "At mealtime Boaz told her to come and eat of the bread and dip her morsel in the vinegar. She sat beside the reapers, and he reached her parched corn, and she did eat, and was sufficed, and left." },
+  { id = "ru-2-15", layer = "retelling", ref = "Ruth 2:15-16", text = "When she rose to glean, Boaz commanded his young men to let her glean even among the sheaves, and reproach her not, and let fall also some of the handfuls of purpose for her." },
+  { id = "ru-handfuls", layer = "daily_life", text = "You see a reaper drop a whole handful where she walks, and look away so no one knows you saw." },
+  { id = "ru-2-17", layer = "scripture", ref = "Ruth 2:17", text = "So she gleaned in the field until even, and beat out that she had gleaned: and it was about an ephah of barley." },
+]
+marks = [
+  { id = "m-ru-2-1", label = "A mighty man of wealth, Boaz", line = "ru-2-1" },
+  { id = "m-ru-2-3", label = "Her hap was to light on a part of the field belonging unto Boaz", line = "ru-2-3" },
+  { id = "m-ru-2-12", label = "Under whose wings thou art come to trust", line = "ru-2-12" },
+  { id = "m-ru-2-17", label = "About an ephah of barley", line = "ru-2-17" },
+]
+
+[[scenes.beats]]
+id = "ru-hap"
+when = "watch"
+hint = "Follow the reapers."
+lines = ["ru-2-1", "ru-2-2", "ru-2-3"]
+
+[[scenes.beats]]
+id = "ru-boaz"
+when = "near boaz"
+hint = "Glean your way toward the man who owns the field."
+lines = ["ru-2-8", "ru-2-10"]
+
+[[scenes.beats]]
+id = "ru-wings"
+when = "ask"
+lines = ["ru-2-12"]
+ask = { prompt = "Boaz blesses Ruth. Under whose wings does he say she has come to trust?", options = [
+  { text = "The LORD God of Israel's", correct = true, line = "ru-2-12" },
+  { text = "Her mother in law's" },
+  { text = "The king's" },
+] }
+
+[[scenes.beats]]
+id = "ru-meal"
+when = "rest"
+hint = "Sit with the reapers at mealtime."
+lines = ["ru-2-14"]
+
+[[scenes.beats]]
+id = "ru-purpose"
+when = "near sheaves"
+hint = "Glean among the sheaves after the meal."
+lines = ["ru-2-15", "ru-handfuls", "ru-2-17"]
+
+[[scenes]]
+id = "ru-floor"
+title = "The threshing floor"
+intro = [
+  { id = "ru-winnow", layer = "daily_life", text = "At the end of harvest the men winnow barley on the threshing floor at night, and sleep beside the heap." },
+]
+tasks = [
+  { id = "t-ru-sweep", verb = "sweep", lines = [{ id = "t-ru-sweep-l", layer = "daily_life", text = "You sweep spilled grain into a pile with your hands." }] },
+]
+event = [
+  { id = "ru-3-6", layer = "retelling", ref = "Ruth 3:6-9", text = "Ruth went down unto the floor and did as Naomi bade her. When Boaz had eaten and drunk, he lay down at the end of the heap of corn. At midnight he was afraid and turned himself, and asked, who art thou? She said, I am Ruth thine handmaid: spread therefore thy skirt over thine handmaid, for thou art a near kinsman." },
+  { id = "ru-3-10", layer = "retelling", ref = "Ruth 3:10-11", text = "He said, blessed be thou of the LORD, my daughter, for thou hast shewed more kindness in the latter end than at the beginning. Fear not, I will do to thee all that thou requirest, for all the city of my people doth know that thou art a virtuous woman." },
+]
+marks = [
+  { id = "m-ru-3-6", label = "Thou art a near kinsman", line = "ru-3-6" },
+  { id = "m-ru-3-10", label = "A virtuous woman", line = "ru-3-10" },
+]
+
+[[scenes.beats]]
+id = "ru-night"
+when = "rest"
+hint = "Sleep at the edge of the threshing floor."
+lines = ["ru-3-6"]
+
+[[scenes.beats]]
+id = "ru-virtuous"
+when = "ask"
+lines = ["ru-3-10"]
+ask = { prompt = "What does Boaz say all the city knows about Ruth?", options = [
+  { text = "That she is a virtuous woman", correct = true, line = "ru-3-10" },
+  { text = "That she is from Moab" },
+  { text = "That she is poor" },
+] }
+
+[[scenes]]
+id = "ru-gate"
+title = "At the gate"
+intro = [
+  { id = "ru-elders", layer = "daily_life", text = "Boaz sits down in the gate of the town. People stop to see why." },
+]
+event = [
+  { id = "ru-4-1", layer = "retelling", ref = "Ruth 4:1-2", text = "Boaz went up to the gate and sat down there, and the kinsman of whom he spake came by. He took ten men of the elders of the city and said, sit ye down here. And they sat down." },
+  { id = "ru-4-9", layer = "retelling", ref = "Ruth 4:9-10", text = "Boaz said to the elders and all the people, ye are witnesses this day that I have bought all that was Elimelech's, and Ruth the Moabitess, the wife of Mahlon, have I purchased to be my wife, that the name of the dead be not cut off from among his brethren." },
+  { id = "ru-4-13", layer = "retelling", ref = "Ruth 4:13", text = "So Boaz took Ruth, and she was his wife, and the LORD gave her conception, and she bare a son." },
+  { id = "ru-4-14", layer = "retelling", ref = "Ruth 4:14-15", text = "The women said unto Naomi, blessed be the LORD, which hath not left thee this day without a kinsman, and he shall be unto thee a restorer of thy life and a nourisher of thine old age, for thy daughter in law, which loveth thee, is better to thee than seven sons." },
+  { id = "ru-4-16", layer = "scripture", ref = "Ruth 4:16", text = "And Naomi took the child, and laid it in her bosom, and became nurse unto it." },
+  { id = "ru-4-17", layer = "scripture", ref = "Ruth 4:17", text = "And the women her neighbours gave it a name, saying, There is a son born to Naomi; and they called his name Obed: he is the father of Jesse, the father of David." },
+]
+marks = [
+  { id = "m-ru-4-9", label = "Ye are witnesses this day", line = "ru-4-9" },
+  { id = "m-ru-4-14", label = "Better to thee than seven sons", line = "ru-4-14" },
+  { id = "m-ru-4-17", label = "The father of Jesse, the father of David", line = "ru-4-17" },
+]
+
+[[scenes.beats]]
+id = "ru-sit"
+when = "near gate"
+hint = "Go and stand at the edge of the gate."
+lines = ["ru-4-1", "ru-4-9"]
+
+[[scenes.beats]]
+id = "ru-son"
+when = "watch"
+hint = "Watch Naomi."
+lines = ["ru-4-13", "ru-4-14", "ru-4-16"]
+
+[[scenes.beats]]
+id = "ru-david"
+when = "ask"
+lines = ["ru-4-17"]
+ask = { prompt = "Obed was the father of Jesse. Who was Jesse's son?", options = [
+  { text = "David", correct = true, line = "ru-4-17" },
+  { text = "Samuel" },
+  { text = "Saul" },
+] }
+
+[retell]
+teller = "The old gleaner"
+listener = "A child of Bethlehem"
+intro = [
+  { id = "rt-ru", layer = "daily_life", text = "The old gleaner of Bethlehem still picks up every dropped stalk. She tells it to a child, who tells it back." },
+]
+
+[[retell.cards]]
+id = "c-ru-words"
+kind = "pick"
+prompt = "What did Ruth say when Naomi told her to go back?"
+hint = "Whither thou goest."
+options = [
+  { text = "Thy people shall be my people, and thy God my God", correct = true, line = "ru-1-16" },
+  { text = "I will go home to Moab" },
+  { text = "I will wait here for you" },
+]
+
+[[retell.cards]]
+id = "c-ru-mara"
+kind = "pick"
+prompt = "What did Naomi ask to be called?"
+hint = "It means bitter."
+options = [
+  { text = "Mara", correct = true, line = "ru-1-20" },
+  { text = "Ruth" },
+  { text = "Orpah" },
+]
+
+[[retell.cards]]
+id = "c-ru-kind"
+kind = "pick"
+prompt = "What did Boaz tell his young men to do for Ruth?"
+hint = "Of purpose."
+options = [
+  { text = "Let fall some handfuls for her", correct = true, line = "ru-2-15" },
+  { text = "Send her away" },
+  { text = "Make her pay" },
+]
+
+[[retell.cards]]
+id = "c-ru-order"
+kind = "order"
+prompt = "Put these in order."
+hint = "From Moab to the child."
+items = [
+  { text = "Ruth clave unto Naomi", line = "ru-1-14" },
+  { text = "They come to Bethlehem at barley harvest", line = "ru-1-22" },
+  { text = "Ruth gleans in the field of Boaz", line = "ru-2-3" },
+  { text = "Boaz sits down in the gate", line = "ru-4-1" },
+  { text = "Naomi lays the child in her bosom", line = "ru-4-16" },
+]
+
+[[retell.cards]]
+id = "c-ru-line"
+kind = "pick"
+prompt = "Who was Ruth's great grandson?"
+hint = "A shepherd boy, later a king."
+options = [
+  { text = "David", correct = true, line = "ru-4-17" },
+  { text = "Solomon" },
+  { text = "Boaz" },
+]

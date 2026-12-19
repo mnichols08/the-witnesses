@@ -64,6 +64,10 @@ It warns when a verse in the chapter's passages is not covered, and when a Hebre
 
 The checker cannot judge whether a retelling's meaning is faithful. That is what human review is for.
 
+## Adding a chapter
+
+Write the chapter as a script in `tools/authoring/` using `tools/chapter_writer.py`, which copies scripture straight from the source so quotes can't drift. Run it to make the TOML, then `cargo run -p witness-cli -- check chapters/<id>.toml`. Add a scene set in `web/src/sets/<id>.js` (what each scene looks like and what changes on each line) and list it in `web/src/sets/index.js`. `npm test` in `web/` checks that the set only points at scenes, lines and targets the chapter really has.
+
 ## Layout
 
 | Path | What |
@@ -92,4 +96,11 @@ The art follows the text where the text is specific: the tree of knowledge has n
 
 ## Status
 
-- Chapter 1 (The Garden, Genesis 1–3): playable in the terminal and the browser. All 80 verses covered, all quotes verified. The Hebrew words and the chapter as a whole still need review by a Hebrew scholar and by readers from the Jewish, Christian, and Muslim traditions.
+- Act 1, Beginnings, is playable in the browser and the terminal:
+  - Chapter 1, The Garden (Genesis 1–3): you are a lion. 80 of 80 verses.
+  - Chapter 2, The Two Brothers (Genesis 4): you are a lamb in Abel's flock. 26 of 26 verses.
+  - Chapter 3, The Flood (Genesis 6:5–9:17): you are the dove. 81 of 81 verses. Genesis 6:1–4 and 9:18–29 are not yet covered.
+  - Chapter 4, Babel (Genesis 11:1–9): you are a brickmaker's child. 9 of 9 verses.
+- All quotes are checked word for word against the KJV. The source text for all 39 Old Testament books is in `sources/kjv/`; about 146 verses where two copies disagree are listed in `sources/kjv/disputed.json`, and quoting one of them is an error (retell it instead).
+- Chapters 2–4 use scenes drawn in code (`web/src/land.js`); only Eden uses painted art so far.
+- The Hebrew words and every chapter still need review by a Hebrew scholar and by readers from the Jewish, Christian, and Muslim traditions.

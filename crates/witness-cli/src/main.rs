@@ -47,6 +47,10 @@ fn load_source(chapter: &Chapter, root: &Path) -> Result<Translation, String> {
         let json = std::fs::read_to_string(&path).map_err(|e| format!("{}: {e}", path.display()))?;
         translation.add_book_json(&json).map_err(|e| format!("{}: {e}", path.display()))?;
     }
+    let disputed = root.join(chapter.translation.to_lowercase()).join("disputed.json");
+    if let Ok(json) = std::fs::read_to_string(&disputed) {
+        translation.add_disputed_json(&json).map_err(|e| format!("{}: {e}", disputed.display()))?;
+    }
     Ok(translation)
 }
 

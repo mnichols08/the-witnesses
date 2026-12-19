@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>The Witnesses: The Garden</title>
-  <meta name="description" content="A game that teaches the Hebrew Bible through the eyes of ordinary witnesses. Chapter 1: the garden, seen by a lion.">
+  <title>The Witnesses</title>
+  <meta name="description" content="A game that teaches the Hebrew Bible through the eyes of ordinary witnesses: a lion in Eden, a lamb in Abel's flock, the dove of the flood, a child at Babel.">
   <link rel="icon" type="image/png" href="assets/favicon.png">
   <link rel="apple-touch-icon" href="assets/apple_touch_icon.png">
-  <meta property="og:title" content="The Witnesses: The Garden">
-  <meta property="og:description" content="Learn the Hebrew Bible through the eyes of ordinary witnesses. Chapter 1: the garden of Eden, seen by a lion.">
+  <meta property="og:title" content="The Witnesses">
+  <meta property="og:description" content="Learn the Hebrew Bible through the eyes of ordinary witnesses, one story at a time.">
   <meta property="og:image" content="https://mnichols08.github.io/the-witnesses/assets/social_preview.jpg">
   <meta property="og:url" content="https://mnichols08.github.io/the-witnesses/">
   <meta name="twitter:card" content="summary_large_image">
@@ -43,16 +43,10 @@
     <section id="scroll" class="overlay scroll" hidden></section>
     <section id="codex" class="overlay codex" hidden></section>
 
-    <section id="intro" class="overlay intro">
-      <div class="intro-body">
-        <p class="kicker">Chapter 1</p>
-        <h1>The Garden</h1>
-        <p>You are a lion. You have no words of your own. You wander, you watch, and you remember.</p>
-        <p>Move with the arrow keys or WASD, or tap where you want to go. A glowing marker shows where the story is waiting for you. Tap the small lights that appear to remember what you saw.</p>
-        <p class="small">Every scripture line is quoted from the King James Version and checked word for word. Open the <strong>Scroll</strong> to read everything you have heard, and tap <strong>Layers</strong> to see which lines are quoted, retold, or invented.</p>
-        <button id="begin" class="btn primary" type="button" disabled>Begin</button>
-      </div>
+    <section id="intro" class="overlay intro" hidden>
+      <div class="intro-body"></div>
     </section>
+    <section id="picker" class="overlay picker" hidden></section>
   </main>
 
   <script type="module" src="src/main.js"></script>

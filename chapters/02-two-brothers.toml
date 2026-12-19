@@ -1,0 +1,284 @@
+# Two Brothers. Written with tools/chapter_writer.py; checked by `witness check`.
+id = "02-two-brothers"
+number = 2
+title = "Two Brothers"
+witness = "A lamb"
+passages = ["Genesis 4:1-26"]
+translation = "KJV"
+words = [
+  { hebrew = "קַיִן", translit = "Kayin", meaning = "Cain; Eve's words I have gotten (kaniti) sound like his name", ref = "Genesis 4:1" },
+  { hebrew = "הֶבֶל", translit = "Hevel", meaning = "Abel; the same word means breath or vapor", ref = "Genesis 4:2" },
+  { hebrew = "שֵׁת", translit = "Shet", meaning = "Seth; Eve's word appointed (shat) sounds like his name", ref = "Genesis 4:25" },
+]
+
+[[scenes]]
+id = "tb-telling"
+title = "Two sons"
+intro = [
+  { id = "tb-fire", layer = "daily_life", text = "The fire again, another night. The child asks what happened after the garden. The old woman pulls her shawl close and begins." },
+]
+event = [
+  { id = "tb-4-1", layer = "scripture", ref = "Genesis 4:1", text = "And Adam knew Eve his wife; and she conceived, and bare Cain, and said, I have gotten a man from the LORD." },
+  { id = "tb-4-2", layer = "retelling", ref = "Genesis 4:2", text = "Then Eve bore his brother Abel. Abel was a keeper of sheep, and Cain was a tiller of the ground." },
+  { id = "tb-turn", layer = "daily_life", text = "The old woman says this part belongs to a lamb in Abel's flock." },
+]
+marks = [
+  { id = "m-tb-work", label = "Abel kept sheep, Cain tilled the ground", line = "tb-4-2" },
+]
+
+[[scenes.beats]]
+id = "tb-born"
+when = "watch"
+hint = "Listen to the old woman."
+lines = ["tb-4-1"]
+
+[[scenes.beats]]
+id = "tb-work"
+when = "ask"
+lines = ["tb-4-2", "tb-turn"]
+ask = { prompt = "What work does Abel do?", options = [
+  { text = "He keeps sheep", correct = true, line = "tb-4-2" },
+  { text = "He tills the ground" },
+  { text = "He builds a city" },
+] }
+
+[[scenes]]
+id = "tb-pasture"
+title = "The offerings"
+intro = [
+  { id = "tb-wake", layer = "daily_life", text = "You are a lamb. The grass is short and sweet, and the other sheep are warm around you." },
+  { id = "tb-rows", layer = "daily_life", text = "Past the pasture, rows of tilled ground run toward the hills." },
+]
+tasks = [
+  { id = "t-tb-graze", verb = "graze", lines = [{ id = "tk-tb-graze", layer = "daily_life", text = "You crop the grass close to the ground." }] },
+  { id = "t-tb-bleat", verb = "bleat", lines = [{ id = "tk-tb-bleat", layer = "daily_life", text = "You bleat. Another lamb answers." }] },
+]
+event = [
+  { id = "tb-follow", layer = "daily_life", text = "The shepherd walks ahead, and the flock follows him to new grass." },
+  { id = "tb-4-3", layer = "scripture", ref = "Genesis 4:3", text = "And in process of time it came to pass, that Cain brought of the fruit of the ground an offering unto the LORD." },
+  { id = "tb-4-4", layer = "scripture", ref = "Genesis 4:4", text = "And Abel, he also brought of the firstlings of his flock and of the fat thereof. And the LORD had respect unto Abel and to his offering:" },
+  { id = "tb-4-5", layer = "scripture", ref = "Genesis 4:5", text = "But unto Cain and to his offering he had not respect. And Cain was very wroth, and his countenance fell." },
+  { id = "tb-4-6", layer = "scripture", ref = "Genesis 4:6-7", text = "And the LORD said unto Cain, Why art thou wroth? and why is thy countenance fallen? If thou doest well, shalt thou not be accepted? and if thou doest not well, sin lieth at the door. And unto thee shall be his desire, and thou shalt rule over him." },
+]
+marks = [
+  { id = "m-tb-fruit", label = "Cain brought the fruit of the ground", line = "tb-4-3" },
+  { id = "m-tb-firstlings", label = "Abel brought the firstlings of his flock", line = "tb-4-4" },
+  { id = "m-tb-door", label = "Sin lieth at the door", line = "tb-4-6" },
+]
+
+[[scenes.beats]]
+id = "tb-shepherd"
+when = "near abel"
+hint = "Follow the shepherd."
+lines = ["tb-follow", "tb-4-3"]
+
+[[scenes.beats]]
+id = "tb-abel"
+when = "ask"
+lines = ["tb-4-4", "tb-4-5"]
+ask = { prompt = "Cain brings fruit of the ground. What does Abel bring?", options = [
+  { text = "The firstlings of his flock", correct = true, line = "tb-4-4" },
+  { text = "Fruit from the trees" },
+  { text = "Grain from the field" },
+] }
+
+[[scenes.beats]]
+id = "tb-warning"
+when = "watch"
+hint = "Watch."
+lines = ["tb-4-6"]
+
+[[scenes]]
+id = "tb-field"
+title = "In the field"
+intro = [
+  { id = "tb-edge", layer = "daily_life", text = "Evening. The flock settles. You wander to the edge of the pasture, where the tilled field begins." },
+]
+event = [
+  { id = "tb-far", layer = "daily_life", text = "Far out in the field, two figures walk together. You stand still at the edge of the grass." },
+  { id = "tb-4-8", layer = "scripture", ref = "Genesis 4:8", text = "And Cain talked with Abel his brother: and it came to pass, when they were in the field, that Cain rose up against Abel his brother, and slew him." },
+  { id = "tb-4-9", layer = "scripture", ref = "Genesis 4:9", text = "And the LORD said unto Cain, Where is Abel thy brother? And he said, I know not: Am I my brother’s keeper?" },
+  { id = "tb-4-10", layer = "scripture", ref = "Genesis 4:10", text = "And he said, What hast thou done? the voice of thy brother’s blood crieth unto me from the ground." },
+  { id = "tb-4-11", layer = "retelling", ref = "Genesis 4:11-12", text = "Cain was cursed from the earth that had received his brother's blood. The ground would no longer yield its strength to him, and he would be a fugitive and a vagabond." },
+  { id = "tb-4-13", layer = "scripture", ref = "Genesis 4:13", text = "And Cain said unto the LORD, My punishment is greater than I can bear." },
+  { id = "tb-4-14", layer = "retelling", ref = "Genesis 4:14", text = "Cain said he was driven out from the face of the earth and hidden from the LORD's face, and that anyone who found him would slay him." },
+  { id = "tb-4-15", layer = "scripture", ref = "Genesis 4:15", text = "And the LORD said unto him, Therefore whosoever slayeth Cain, vengeance shall be taken on him sevenfold. And the LORD set a mark upon Cain, lest any finding him should kill him." },
+  { id = "tb-4-16", layer = "scripture", ref = "Genesis 4:16", text = "And Cain went out from the presence of the LORD, and dwelt in the land of Nod, on the east of Eden." },
+]
+marks = [
+  { id = "m-tb-keeper", label = "Am I my brother's keeper?", line = "tb-4-9" },
+  { id = "m-tb-markcain", label = "A mark upon Cain", line = "tb-4-15" },
+  { id = "m-tb-nod", label = "The land of Nod, east of Eden", line = "tb-4-16" },
+]
+
+[[scenes.beats]]
+id = "tb-edge-go"
+when = "near field"
+hint = "Walk to the edge of the field."
+lines = ["tb-far", "tb-4-8"]
+
+[[scenes.beats]]
+id = "tb-where"
+when = "rest"
+hint = "Lie down in the grass and stay still."
+lines = ["tb-4-9", "tb-4-10"]
+
+[[scenes.beats]]
+id = "tb-curse"
+when = "watch"
+hint = "Keep listening."
+lines = ["tb-4-11", "tb-4-13", "tb-4-14"]
+
+[[scenes.beats]]
+id = "tb-mark"
+when = "ask"
+lines = ["tb-4-15", "tb-4-16"]
+ask = { prompt = "What does the LORD set upon Cain?", options = [
+  { text = "A mark, lest any finding him should kill him", correct = true, line = "tb-4-15" },
+  { text = "A crown" },
+  { text = "A heavy stone" },
+] }
+
+[[scenes]]
+id = "tb-generations"
+title = "The generations"
+intro = [
+  { id = "tb-later", layer = "daily_life", text = "Back at the fire. The old woman counts names on her fingers, the way her own mother did." },
+]
+event = [
+  { id = "tb-4-17", layer = "scripture", ref = "Genesis 4:17", text = "And Cain knew his wife; and she conceived, and bare Enoch: and he builded a city, and called the name of the city, after the name of his son, Enoch." },
+  { id = "tb-4-18", layer = "retelling", ref = "Genesis 4:18", text = "Enoch's line ran on: Irad, Mehujael, Methusael, and Lamech." },
+  { id = "tb-4-19", layer = "retelling", ref = "Genesis 4:19-20", text = "Lamech took two wives, Adah and Zillah. Adah bore Jabal, the father of those who dwell in tents and have cattle." },
+  { id = "tb-4-21", layer = "scripture", ref = "Genesis 4:21", text = "And his brother’s name was Jubal: he was the father of all such as handle the harp and organ." },
+  { id = "tb-4-22", layer = "retelling", ref = "Genesis 4:22", text = "Zillah bore Tubalcain, who taught every worker in brass and iron, and his sister was Naamah." },
+  { id = "tb-4-23", layer = "scripture", ref = "Genesis 4:23-24", text = "And Lamech said unto his wives, Adah and Zillah, Hear my voice; ye wives of Lamech, hearken unto my speech: for I have slain a man to my wounding, and a young man to my hurt. If Cain shall be avenged sevenfold, truly Lamech seventy and sevenfold." },
+  { id = "tb-4-25", layer = "scripture", ref = "Genesis 4:25", text = "And Adam knew his wife again; and she bare a son, and called his name Seth: For God, said she, hath appointed me another seed instead of Abel, whom Cain slew." },
+  { id = "tb-4-26", layer = "scripture", ref = "Genesis 4:26", text = "And to Seth, to him also there was born a son; and he called his name Enos: then began men to call upon the name of the LORD." },
+]
+marks = [
+  { id = "m-tb-enoch", label = "A city called Enoch", line = "tb-4-17" },
+  { id = "m-tb-seth", label = "Seth, appointed instead of Abel", line = "tb-4-25" },
+]
+
+[[scenes.beats]]
+id = "tb-city"
+when = "watch"
+hint = "Listen to the names."
+lines = ["tb-4-17", "tb-4-18", "tb-4-19"]
+
+[[scenes.beats]]
+id = "tb-harp"
+when = "ask"
+lines = ["tb-4-21", "tb-4-22", "tb-4-23"]
+ask = { prompt = "Jabal fathered those who live in tents. What did his brother Jubal father?", options = [
+  { text = "All who handle the harp and organ", correct = true, line = "tb-4-21" },
+  { text = "All who work in brass and iron" },
+  { text = "All who build cities" },
+] }
+
+[[scenes.beats]]
+id = "tb-seth"
+when = "watch"
+hint = "Listen."
+lines = ["tb-4-25", "tb-4-26"]
+
+[retell]
+teller = "The old woman"
+listener = "The child"
+intro = [
+  { id = "rt-tb", layer = "daily_life", text = "The child is quiet for a long time. Then asks to hear it again, and you tell it back." },
+]
+
+[[retell.cards]]
+id = "c-tb-order"
+kind = "order"
+prompt = "Put these in order."
+hint = "What did the brothers do before they went into the field?"
+items = [
+  { text = "Cain and Abel bring their offerings", line = "tb-4-3" },
+  { text = "The brothers are in the field", line = "tb-4-8" },
+  { text = "The LORD sets a mark upon Cain", line = "tb-4-15" },
+  { text = "Cain dwells in the land of Nod", line = "tb-4-16" },
+  { text = "Seth is born", line = "tb-4-25" },
+]
+
+[[retell.cards]]
+id = "c-tb-keeper"
+kind = "pick"
+prompt = "Who was the keeper of sheep?"
+hint = "Your own flock had a shepherd."
+options = [
+  { text = "Cain" },
+  { text = "Abel", correct = true, line = "tb-4-2" },
+  { text = "Seth" },
+  { text = "Lamech" },
+]
+
+[[retell.cards]]
+id = "c-tb-cain"
+kind = "pick"
+prompt = "What did Cain bring as his offering?"
+hint = "Cain tilled the ground."
+options = [
+  { text = "The firstlings of his flock" },
+  { text = "The fruit of the ground", correct = true, line = "tb-4-3" },
+  { text = "Gold and onyx" },
+  { text = "Nothing at all" },
+]
+
+[[retell.cards]]
+id = "c-tb-answer"
+kind = "pick"
+prompt = "Asked where his brother was, what did Cain answer?"
+hint = "He asked a question back."
+options = [
+  { text = "He is in the field" },
+  { text = "I know not: Am I my brother's keeper?", correct = true, line = "tb-4-9" },
+  { text = "He went to the land of Nod" },
+  { text = "He is with the flock" },
+]
+
+[[retell.cards]]
+id = "c-tb-mark"
+kind = "pick"
+prompt = "Why did the LORD set a mark upon Cain?"
+hint = "Cain was afraid of what others would do."
+options = [
+  { text = "Lest any finding him should kill him", correct = true, line = "tb-4-15" },
+  { text = "To show he was a king" },
+  { text = "So he could find his way home" },
+]
+
+[[retell.cards]]
+id = "c-tb-nod"
+kind = "pick"
+prompt = "Where did Cain go to dwell?"
+hint = "It was east of the garden."
+options = [
+  { text = "The land of Nod, on the east of Eden", correct = true, line = "tb-4-16" },
+  { text = "The plain of Shinar" },
+  { text = "The mountains of Ararat" },
+]
+
+[[retell.cards]]
+id = "c-tb-jubal"
+kind = "pick"
+prompt = "Who was the father of all who handle the harp and organ?"
+hint = "His brother lived in tents."
+options = [
+  { text = "Jabal" },
+  { text = "Jubal", correct = true, line = "tb-4-21" },
+  { text = "Tubalcain" },
+  { text = "Enoch" },
+]
+
+[[retell.cards]]
+id = "c-tb-seth"
+kind = "pick"
+prompt = "Why did Eve name her son Seth?"
+hint = "She said God had given her something in place of what was lost."
+options = [
+  { text = "God had appointed her another seed instead of Abel", correct = true, line = "tb-4-25" },
+  { text = "He was born in the field" },
+  { text = "He would build a city" },
+]

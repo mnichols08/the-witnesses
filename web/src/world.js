@@ -5,15 +5,15 @@ export const WORLD = { width: 960, height: 600 };
 /** Walkable area: the lion stays on the bank, below the river. */
 export const BOUNDS = { minX: 24, maxX: 936, minY: 118, maxY: 584 };
 
-/** Places in the naming scene, matched to chapter place ids. Checked in order. */
-export const REGIONS = [
+/** Places in Eden's naming scene, matched to chapter place ids. Checked in order. */
+export const EDEN_REGIONS = [
   { id: 'middle', shape: 'circle', x: 520, y: 330, r: 95 },
   { id: 'river', shape: 'rect', x: 0, y: 0, w: 960, h: 160 },
   { id: 'orchard', shape: 'rect', x: 0, y: 160, w: 330, h: 440 },
   { id: 'meadow', shape: 'rect', x: 640, y: 380, w: 320, h: 220 },
 ];
 
-export function regionAt(point, regions = REGIONS) {
+export function regionAt(point, regions = []) {
   for (const r of regions) {
     if (r.shape === 'circle' && Math.hypot(point.x - r.x, point.y - r.y) <= r.r) return r.id;
     if (r.shape === 'rect' && point.x >= r.x && point.x < r.x + r.w && point.y >= r.y && point.y < r.y + r.h) return r.id;

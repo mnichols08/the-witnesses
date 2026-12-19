@@ -44,7 +44,7 @@ jobs:
       - name: Assemble the site
         run: |
           mkdir -p _site
-          cp -r web/index.html web/style.css web/src web/pkg web/assets _site/
+          cp -r web/index.html web/style.css web/src web/pkg web/assets _site/ && cp -r chapters _site/chapters
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site

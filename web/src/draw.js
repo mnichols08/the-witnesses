@@ -11,11 +11,16 @@ const TAU = Math.PI * 2;
 let art = {};
 const patterns = new WeakMap();
 
+/** The loaded image for a name, if any. */
+export function image(name) {
+  return art[name];
+}
+
 export function setArt(images) {
   art = images;
 }
 
-function pattern(ctx, name) {
+export function pattern(ctx, name) {
   const img = art[name];
   if (!img) return null;
   let cache = patterns.get(ctx);
@@ -31,7 +36,7 @@ const GROUND = {
 };
 
 /** Draws a named image standing on (x, y), scaled by k. Returns false if missing. */
-function blit(ctx, name, x, y, k, flip = false, alpha = 1) {
+export function blit(ctx, name, x, y, k, flip = false, alpha = 1) {
   const img = art[name];
   if (!img) return false;
   const w = img.width * k;
@@ -54,12 +59,12 @@ function blitCentered(ctx, name, x, y, k) {
 }
 
 /** Scale that makes `name` the given width in world units. */
-function fit(name, width) {
+export function fit(name, width) {
   return art[name] ? width / art[name].width : 0;
 }
 
 /** Scale that makes `name` the given height in world units. */
-function fitHeight(name, height) {
+export function fitHeight(name, height) {
   return art[name] ? height / art[name].height : 0;
 }
 
@@ -390,7 +395,10 @@ function animalFrame(a, t) {
 export function drawAnimal(ctx, a, t) {
   const stand = a.kind === 'bird' ? 'bird_perch' : `${a.kind}_stand`;
   if (art[stand]) {
+    ctx.save();
+    if (a.dark) ctx.filter = 'brightness(0.25)';
     blit(ctx, animalFrame(a, t), a.x, a.y + 10, fit(stand, ANIMAL_WIDTH[a.kind] ?? 30), (a.facing ?? 1) < 0);
+    ctx.restore();
     return;
   }
   if (a.kind === 'deer' || a.kind === 'goat') a = { ...a, kind: 'lamb' };
@@ -436,14 +444,17 @@ export function drawAnimal(ctx, a, t) {
 
 /** A faceless figure seen from a distance. */
 export function drawPerson(ctx, p, t) {
-  const who = p.id === 'woman' ? 'woman' : 'man';
+  const figure = p.figure ?? (p.id === 'woman' ? 'woman' : 'man');
+  const who = figure === 'woman' ? 'woman' : 'man';
+  const height = figure === 'child' ? 34 : who === 'man' ? 50 : 46;
   const dress = p.tint === 'fig' || p.tint === 'skins' ? p.tint : 'base';
   const stand = `person_${who}_${dress}_stand`;
   if (art[stand]) {
     let pose = 'stand';
     if (p.pose === 'lying') pose = 'lie';
     else if (p.moving) pose = `walk_${Math.floor(t * 4) % 2}`;
-    blit(ctx, `person_${who}_${dress}_${pose}`, p.x, p.y + 22, fitHeight(stand, who === 'man' ? 50 : 46), (p.facing ?? 1) < 0, p.alpha ?? 1);
+    blit(ctx, `person_${who}_${dress}_${pose}`, p.x, p.y + 22, fitHeight(stand, height), (p.facing ?? 1) < 0, p.alpha ?? 1);
+    if (p.carry) drawCarried(ctx, p.carry, p.x + (p.facing ?? 1) * 8, p.y + 2 - (50 - height) * 0.4);
     return;
   }
   const alpha = p.alpha ?? 0.9;
@@ -882,5 +893,33 @@ export function drawMarker(ctx, point, t) {
   ctx.lineTo(point.x + 8, point.y - 48 + bob);
   ctx.closePath();
   ctx.fill();
+  ctx.restore();
+}
+
+/** Small things people carry: a basket of fruit, a lamb, a brick. */
+export function drawCarried(ctx, item, x, y) {
+  ctx.save();
+  if (item === 'basket') {
+    ctx.fillStyle = '#9a7240';
+    ctx.beginPath();
+    ctx.ellipse(x, y, 9, 6, 0, 0, TAU);
+    ctx.fill();
+    for (const [dx, c] of [[-4, '#d9534f'], [1, '#e8b04b'], [5, '#7fae4f']]) {
+      ctx.fillStyle = c;
+      ctx.beginPath();
+      ctx.arc(x + dx, y - 4, 3, 0, TAU);
+      ctx.fill();
+    }
+  } else if (item === 'lamb') {
+    ctx.fillStyle = '#f1ede2';
+    ctx.beginPath();
+    ctx.ellipse(x, y - 2, 8, 5, 0, 0, TAU);
+    ctx.fill();
+  } else if (item === 'brick') {
+    ctx.fillStyle = '#b5653b';
+    ctx.fillRect(x - 7, y - 6, 14, 8);
+    ctx.strokeStyle = 'rgba(0,0,0,0.25)';
+    ctx.strokeRect(x - 7, y - 6, 14, 8);
+  }
   ctx.restore();
 }

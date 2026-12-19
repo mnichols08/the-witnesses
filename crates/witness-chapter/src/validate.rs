@@ -173,6 +173,14 @@ fn check_quote(line: &Line, reference: &Reference, source: &dyn VerseSource, rep
         report.error(&line.id, "scripture quotes may not use ellipses to join separate words");
         return;
     }
+    if let Ok(verses) = reference.verses(source) {
+        for v in verses.iter().filter(|v| source.is_disputed(&v.book, v.chapter, v.verse)) {
+            report.error(
+                &line.id,
+                format!("copies of the {} disagree on {v}; check a printed edition, or retell it instead of quoting", source.name()),
+            );
+        }
+    }
     let Ok(text) = reference.text(source) else { return };
     if !normalize(&text).contains(&normalize(&line.text)) {
         report.error(

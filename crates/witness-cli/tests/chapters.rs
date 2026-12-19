@@ -36,6 +36,10 @@ fn source_for(chapter: &Chapter) -> Translation {
         let path = root().join("sources").join(chapter.translation.to_lowercase()).join(format!("{book}.json"));
         t.add_book_json(&std::fs::read_to_string(path).expect("source book")).expect("valid source");
     }
+    let disputed = root().join("sources").join(chapter.translation.to_lowercase()).join("disputed.json");
+    if let Ok(json) = std::fs::read_to_string(disputed) {
+        t.add_disputed_json(&json).expect("valid disputed list");
+    }
     t
 }
 

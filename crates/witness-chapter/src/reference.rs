@@ -25,6 +25,11 @@ pub trait VerseSource {
     fn verse(&self, book: &str, chapter: u32, verse: u32) -> Option<&str>;
     /// How many verses a chapter has, if the source has the chapter.
     fn verse_count(&self, book: &str, chapter: u32) -> Option<u32>;
+    /// True when independent copies of the translation disagree on this verse,
+    /// so a quote from it needs checking against a printed edition.
+    fn is_disputed(&self, _book: &str, _chapter: u32, _verse: u32) -> bool {
+        false
+    }
 }
 
 /// A contiguous range of verses within one book.

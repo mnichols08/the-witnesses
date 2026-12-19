@@ -1,24 +1,26 @@
 // Boots the game and keeps the screen in step with the engine.
 //
-// The engine (Rust, as wasm) decides what happens. This file draws the
-// world, shows story lines one at a time as captions, and turns what the
-// player does in the world (walking near someone, resting, tapping a
-// light, guessing) into the engine's commands.
+// The engine (Rust, as wasm) decides what happens. This file loads a
+// chapter and its set, draws the world, shows story lines one at a time
+// as captions, and turns what the player does (walking near someone,
+// resting, tapping a light, guessing) into the engine's commands.
 
 import init, { WitnessGame } from '../pkg/witness_wasm.js';
-import { WORLD, REGIONS, regionAt, clamp, stepToward, keyDirection, rng } from './world.js';
+import { WORLD, BOUNDS, regionAt, clamp, stepToward, keyDirection, rng } from './world.js';
 import { readable } from './story.js';
 import { sceneState, isCampfire, targetPoint, NEAR_DISTANCE } from './cues.js';
 import {
-  drawGarden, drawLightOverlay, drawLion, drawAnimal, drawPerson, drawEffects, drawCampfire,
+  drawGarden, drawLightOverlay, drawAnimal, drawPerson, drawEffects, drawCampfire,
   scenery, drawScenery, setArt, drawMote, drawMarker,
 } from './draw.js';
+import { drawLand, propSprites, drawWeather, drawPlayer, playerBounds } from './land.js';
 import { loadArt } from './assets.js';
 import { Sound } from './audio.js';
-import { SOUND_FILES, LINE_SOUNDS, riverGain } from './sounds.js';
+import { SOUND_FILES, riverGain } from './sounds.js';
+import { ACTS, CHAPTERS, loadSet, loadChapterText } from './sets/index.js';
 import { el, itemNode, wordNode, button, fill, capitalize } from './ui.js';
 
-const LION_SPEED = 150;
+const PLAYER_SPEED = { lion: 150, lamb: 110, dove: 190, child: 120 };
 const MOTE_RADIUS = 26;
 const $ = (id) => document.getElementById(id);
 
@@ -39,6 +41,7 @@ const ui = {
   scroll: $('scroll'),
   codex: $('codex'),
   intro: $('intro'),
+  picker: $('picker'),
   layers: $('layers'),
   scrollButton: $('scroll-button'),
   sound: $('sound'),
@@ -48,13 +51,15 @@ const sound = new Sound('assets/sound/', SOUND_FILES);
 
 const s = {
   game: null,
+  chapter: null, // entry from CHAPTERS
+  set: null, // the chapter's scene set
   view: null,
   phase: 'scene', // scene | retell | done
   seen: new Set(),
   scene: null,
-  captions: [], // story items waiting to be shown
+  captions: [],
   captionShown: null,
-  journal: [], // every story item shown, for the Scroll
+  journal: [],
   lion: { x: 760, y: 470, facing: -1, pose: 'walk', moving: false, poseUntil: 0, heading: 'side' },
   target: null,
   keys: new Set(),
@@ -66,6 +71,27 @@ const s = {
   order: [],
   layersOn: false,
 };
+
+// ---------------------------------------------------------------- progress
+
+function readDone() {
+  try {
+    return new Set(JSON.parse(localStorage.getItem('witness-done') ?? '[]'));
+  } catch {
+    return new Set();
+  }
+}
+
+function markDone(id) {
+  const done = readDone();
+  done.add(id);
+  try {
+    localStorage.setItem('witness-done', JSON.stringify([...done]));
+  } catch {
+    // Without storage, progress lasts this visit only.
+  }
+  return done;
+}
 
 // ------------------------------------------------------------------ engine
 
@@ -85,9 +111,11 @@ function next() {
   return s.view?.scene?.next ?? null;
 }
 
+const playerKind = () => s.set?.player ?? 'lion';
+const campfire = (id = s.view?.scene?.id) => isCampfire(s.set, id);
+
 // --------------------------------------------------------------- captions
 
-/** Queues engine output: story lines become captions; feedback becomes a toast. */
 function show(outputs) {
   for (const item of readable(outputs)) {
     if (item.kind === 'text') s.captions.push(item);
@@ -105,7 +133,8 @@ function advanceCaption() {
   if (item) {
     s.journal.push(item);
     s.seen.add(item.id);
-    if (LINE_SOUNDS[item.id]) sound.play(LINE_SOUNDS[item.id]);
+    const sfx = s.set?.lineSounds?.[item.id];
+    if (sfx) sound.play(sfx);
     updateSceneState();
     fill(ui.captionBody, [itemNode(item)]);
     ui.captionNext.textContent = s.captions.length ? 'Continue' : 'Close';
@@ -135,12 +164,13 @@ function banner(text) {
 function updateSceneState() {
   const id = s.view?.scene?.id;
   if (!id) return;
-  s.scene = sceneState(id, s.seen);
+  s.scene = sceneState(s.set, id, s.seen);
   syncActors();
   if (s.scene.lionTo && !s.lionToApplied) {
     s.target = { ...s.scene.lionTo };
     s.lionToApplied = true;
   }
+  s.lion.leaf = Boolean(s.scene.leaf);
 }
 
 function syncActors() {
@@ -159,41 +189,53 @@ function enterScene(outputs) {
   s.target = null;
   s.region = null;
   updateSceneState();
-  if (s.scene?.lion) Object.assign(s.lion, s.scene.lion, { pose: 'walk', moving: false });
+  const start = s.scene?.player ?? s.scene?.lion;
+  if (start) Object.assign(s.lion, start, { pose: 'walk', moving: false });
   spawnAnimals(s.scene?.animals);
-  if (s.scene?.mode === 'garden') {
-    sound.loop('soft_ambient_garden', 0.45);
-    sound.loop('gentle_river', riverGain(s.lion.y));
-  } else {
-    sound.stopLoops();
-  }
+  startLoops();
   show(outputs);
 }
 
-function spawnAnimals(amount) {
-  const counts = { many: [4, 3, 2, 2, 6], few: [2, 2, 1, 1, 3] }[amount] ?? [0, 0, 0, 0, 0];
-  const rand = rng(42);
-  s.animals = [];
-  ['cow', 'lamb', 'goat', 'deer', 'bird'].forEach((kind, k) => {
-    for (let i = 0; i < counts[k]; i++) {
-      const x = 640 + rand() * 280;
-      const y = kind === 'bird' ? 180 + rand() * 200 : 400 + rand() * 160;
-      s.animals.push({ kind, x, y, facing: 1, seed: i * 3 + k, rand: rng(i * 17 + k * 101), goal: null, wait: rand() * 3 });
-    }
-  });
+function startLoops() {
+  sound.stopLoops();
+  const mode = s.scene?.mode === 'land' && s.scene?.biome === 'flood' ? 'flood' : s.scene?.mode;
+  for (const [name, gain] of s.set?.loops?.[mode] ?? []) {
+    sound.loop(name, gain === 'river' ? riverGain(s.lion.y) : gain);
+  }
 }
 
-/** Lights for details the player can now remember, gathered near the lion or the fire. */
+const HERDS = {
+  many: [['cow', 4], ['lamb', 3], ['goat', 2], ['deer', 2], ['bird', 6]],
+  few: [['cow', 2], ['lamb', 2], ['goat', 1], ['deer', 1], ['bird', 3]],
+  flock: [['lamb', 7], ['goat', 2], ['bird', 3]],
+  pairs: [['cow', 2], ['lamb', 2], ['goat', 2], ['deer', 2], ['bird', 4]],
+};
+
+function spawnAnimals(amount) {
+  const rand = rng(42);
+  s.animals = [];
+  const flock = amount === 'flock';
+  const pairs = amount === 'pairs';
+  for (const [kind, count] of HERDS[amount] ?? []) {
+    for (let i = 0; i < count; i++) {
+      let x = 640 + rand() * 280;
+      let y = kind === 'bird' ? 180 + rand() * 200 : 400 + rand() * 160;
+      if (flock && kind !== 'bird') { x = 150 + rand() * 300; y = 360 + rand() * 180; }
+      if (pairs && kind !== 'bird') { x = 40 + (i % 2) * 26; y = 420 + s.animals.length * 12; }
+      s.animals.push({ kind, x, y, facing: 1, seed: s.animals.length * 3, rand: rng(s.animals.length * 17 + 5), goal: null, wait: rand() * 3, flock, pairs });
+    }
+  }
+}
+
 function updateMotes() {
   const marks = (s.view?.scene?.marks ?? []).filter((m) => !m.marked);
   s.motes = s.motes.filter((m) => marks.some((k) => k.number === m.number));
-  const campfire = isCampfire(s.view?.scene?.id);
   for (const mark of marks) {
     if (s.motes.some((m) => m.number === mark.number)) continue;
     const i = s.motes.length;
-    const base = campfire ? { x: 480, y: 330 } : s.lion;
+    const base = campfire() ? { x: 480, y: 330 } : s.lion;
     const angle = -Math.PI / 2 + (i - 1) * 0.9;
-    const spot = clamp({ x: base.x + Math.cos(angle) * 70, y: base.y + Math.sin(angle) * 55 });
+    const spot = clamp({ x: base.x + Math.cos(angle) * 70, y: base.y + Math.sin(angle) * 55 }, { minX: 30, maxX: 930, minY: 40, maxY: 570 });
     s.motes.push({ number: mark.number, label: mark.label, ...spot });
   }
 }
@@ -205,7 +247,6 @@ function remember(number) {
 
 // ---------------------------------------------------------------- the dock
 
-/** Shows the objective, any guess, and the buttons that fit the moment. */
 function render() {
   const v = s.view;
   if (!v) return;
@@ -233,8 +274,8 @@ function render() {
 
   const nodes = [];
   if (scene && s.phase === 'scene' && !reading && !asking) {
-    const campfire = isCampfire(scene.id);
-    if (!campfire) {
+    const atFire = campfire(scene.id);
+    if (!atFire) {
       for (const verb of scene.tasks) {
         const wanted = step?.kind === 'rest' && verb === 'rest';
         nodes.push(button(capitalize(verb), () => doTask(verb), wanted ? 'round wanted' : 'round'));
@@ -243,7 +284,7 @@ function render() {
         nodes.push(button('Rest', () => doTask('rest'), 'round wanted'));
       }
     }
-    if (step?.kind === 'watch') nodes.push(button(campfire ? 'Listen' : 'Watch', () => show(send('watch')), 'primary'));
+    if (step?.kind === 'watch') nodes.push(button(atFire ? 'Listen' : 'Watch', () => show(send('watch')), 'primary'));
     if (scene.watched) nodes.push(button('Go on', goOn, 'primary'));
   }
   fill(ui.dock, nodes);
@@ -266,7 +307,6 @@ function goOn() {
     s.scene = { mode: 'campfire', sky: [] };
     s.motes = [];
     s.order = [];
-    // The campfire's opening lines sit at the top of the first card.
     s.retellIntro = readable(outputs).filter((i) => i.kind === 'text');
     s.journal.push(...s.retellIntro);
     render();
@@ -348,19 +388,25 @@ function answer(text) {
 
 function showCodex(outputs) {
   sound.play('oil_lamp_light');
+  const done = markDone(s.chapter.id);
   const items = readable(outputs);
+  const after = CHAPTERS[CHAPTERS.findIndex((c) => c.id === s.chapter.id) + 1];
+  const marks = done.size;
   fill(ui.codex, [
     el('h2', { text: 'Codex unlocked' }),
-    el('p', { text: 'You told the whole story back to the child.' }),
+    el('p', { text: `You told ${s.chapter.title.toLowerCase().startsWith('the') ? s.chapter.title.toLowerCase() : `the story of ${s.chapter.title.toLowerCase()}`} back to the child.` }),
     ...items.filter((i) => i.kind === 'note').map(itemNode),
     el('figure', { class: 'lamp' }, [
-      el('img', { src: 'assets/heirloom_lamp.png', alt: 'A small clay oil lamp with one scratched mark' }),
-      el('figcaption', { text: 'The old woman scratches one mark on her lamp. It will pass down with the story, and every teller after her will add one.' }),
+      el('img', { src: 'assets/heirloom_lamp.png', alt: `A small clay oil lamp with ${marks} scratched ${marks === 1 ? 'mark' : 'marks'}` }),
+      el('figcaption', { text: `A new mark is scratched on the lamp. It has ${marks} ${marks === 1 ? 'mark' : 'marks'} now, one for each story told. It will pass down with the stories, and every teller will add one.` }),
     ]),
     el('h3', { text: 'Hebrew words' }),
     el('div', { class: 'words' }, items.filter((i) => i.kind === 'word').map(wordNode)),
     el('p', { class: 'note', text: 'These words still await review by a Hebrew scholar.' }),
-    button('Play again', () => location.reload(), 'primary'),
+    el('div', { class: 'row' }, [
+      after ? button(`Next: ${after.title}`, () => openChapter(after.id), 'primary') : null,
+      button('All chapters', showPicker),
+    ]),
   ]);
   render();
 }
@@ -391,22 +437,97 @@ function closeScroll() {
 function toggleLayers() {
   s.layersOn = !s.layersOn;
   ui.layers.setAttribute('aria-pressed', String(s.layersOn));
-  send('layers');
+  if (s.game) send('layers');
   toast(s.layersOn ? 'Layers on: each line shows if it is scripture, retelling, or daily life.' : 'Layers off.');
+}
+
+// ---------------------------------------------------------------- chapters
+
+function showPicker() {
+  const done = readDone();
+  ui.codex.hidden = true;
+  ui.card.hidden = true;
+  ui.intro.hidden = true;
+  fill(ui.picker, [
+    el('p', { class: 'kicker', text: 'The Witnesses' }),
+    el('h1', { text: 'Choose a story' }),
+    el('p', { class: 'small', text: 'Each story is seen by someone at its edge. Every scripture line is quoted from the King James Version and checked word for word.' }),
+    ...ACTS.map((act) =>
+      el('section', { class: 'act' }, [
+        el('h2', { text: `Act ${act.number}: ${act.title}` }),
+        el('div', { class: 'chapter-grid' }, CHAPTERS.filter((c) => c.act === act.number).map((c) =>
+          el('button', { class: `chapter-card${done.has(c.id) ? ' done' : ''}`, type: 'button', onclick: () => openChapter(c.id) }, [
+            el('span', { class: 'chapter-number', text: `Chapter ${c.number}` }),
+            el('span', { class: 'chapter-title', text: c.title }),
+            el('span', { class: 'chapter-meta', text: `${c.witness} \u00b7 ${c.passages}` }),
+            done.has(c.id) ? el('span', { class: 'chapter-done', text: 'Told' }) : null,
+          ]),
+        )),
+      ]),
+    ),
+  ]);
+  ui.picker.hidden = false;
+  ui.title.textContent = '';
+  ui.progress.textContent = '';
+}
+
+async function openChapter(id) {
+  const chapter = CHAPTERS.find((c) => c.id === id) ?? CHAPTERS[0];
+  ui.picker.hidden = true;
+  ui.codex.hidden = true;
+  ui.card.hidden = true;
+  const [set, text] = await Promise.all([loadSet(chapter.id), loadChapterText(chapter.id)]);
+  s.chapter = chapter;
+  s.set = set;
+  s.game = new WitnessGame(text);
+  s.journal = [];
+  s.captions = [];
+  s.captionShown = null;
+  ui.caption.hidden = true;
+  const opening = JSON.parse(s.game.start());
+  if (s.layersOn) s.game.input('layers');
+  refreshView();
+  s.scene = null;
+  try {
+    history.replaceState(null, '', `?chapter=${chapter.id}`);
+  } catch {
+    // Some hosts refuse history changes; the game still plays.
+  }
+  fill(ui.intro.querySelector('.intro-body'), [
+    el('p', { class: 'kicker', text: `Chapter ${chapter.number} \u00b7 ${chapter.passages}` }),
+    el('h1', { text: chapter.title }),
+    ...(set.intro ?? []).map((t) => el('p', { text: t })),
+    el('p', { text: 'Move with the arrow keys or WASD, or tap where you want to go. A glowing marker shows where the story is waiting for you. Tap the small lights to remember what you saw.' }),
+    el('div', { class: 'row' }, [
+      button('Begin', () => {
+        ui.intro.hidden = true;
+        sound.unlock().then(startLoops);
+        enterScene(opening);
+      }, 'primary'),
+      button('All chapters', showPicker),
+    ]),
+  ]);
+  ui.intro.hidden = false;
 }
 
 // -------------------------------------------------------------------- loop
 
+function bounds() {
+  if (s.scene?.mode === 'garden') return BOUNDS;
+  return playerBounds(playerKind(), s.set?.bounds);
+}
+
 function update(dt, now) {
-  if (!s.scene || s.scene.mode !== 'garden') return;
+  if (!s.scene || s.scene.mode === 'campfire' || s.scene.mode === 'blank') return;
   const lion = s.lion;
   const before = { x: lion.x, y: lion.y };
+  const speed = PLAYER_SPEED[playerKind()] ?? 140;
   const dir = keyDirection(s.keys);
   if (dir.x || dir.y) {
     s.target = null;
-    Object.assign(lion, clamp({ x: lion.x + dir.x * LION_SPEED * dt, y: lion.y + dir.y * LION_SPEED * dt }));
+    Object.assign(lion, clamp({ x: lion.x + dir.x * speed * dt, y: lion.y + dir.y * speed * dt }, bounds()));
   } else if (s.target) {
-    Object.assign(lion, stepToward(lion, s.target, LION_SPEED, dt));
+    Object.assign(lion, stepToward(lion, s.target, speed, dt));
     if (lion.x === s.target.x && lion.y === s.target.y) s.target = null;
   }
   const dx = lion.x - before.x;
@@ -434,17 +555,16 @@ function update(dt, now) {
 function checkRegion() {
   const places = s.view?.scene?.places ?? [];
   if (!places.length || s.captionShown) return;
-  const region = regionAt(s.lion);
+  const region = regionAt(s.lion, s.set?.regions ?? []);
   if (region === s.region) return;
   s.region = region;
   if (region && places.some((p) => p.id === region)) show(send(`go ${region}`));
 }
 
-/** Plays a `near` beat when the lion reaches the person or spot. */
 function checkNear() {
   const step = next();
   if (step?.kind !== 'near' || s.captionShown) return;
-  const point = targetPoint(step, s.actors, REGIONS);
+  const point = targetPoint(s.set, step, s.actors);
   if (point && Math.hypot(point.x - s.lion.x, point.y - s.lion.y) < NEAR_DISTANCE) {
     s.target = null;
     show(send(`near ${step.target}`));
@@ -452,18 +572,28 @@ function checkNear() {
 }
 
 function updateAnimals(dt) {
-  const gather = s.scene.effects?.gather;
+  const effects = s.scene.effects ?? {};
   const man = s.actors.find((a) => a.id === 'man');
+  const door = s.set?.spots?.ark;
   s.animals.forEach((a, i) => {
-    if (gather && man && a.kind !== 'bird') {
+    if (a.gone) return;
+    if (effects.board && door && a.pairs) {
+      // Two and two into the ark (Genesis 7:9).
+      a.goal = { x: door.x - 90, y: door.y + 40 };
+      if (Math.hypot(a.x - a.goal.x, a.y - a.goal.y) < 6) a.gone = true;
+    } else if (effects.gather && man && a.kind !== 'bird') {
       a.goal = { x: man.x + 40 + (i % 5) * 26, y: man.y + 30 + Math.floor(i / 5) * 24 };
     } else if (!a.goal || (a.wait -= dt) < 0) {
       const r = a.rand;
-      a.goal = a.kind === 'bird' ? { x: 100 + r() * 760, y: 150 + r() * 300 } : { x: 660 + r() * 270, y: 400 + r() * 170 };
+      const shepherd = s.actors.find((p) => p.id === 'abel');
+      if (a.kind === 'bird') a.goal = { x: 100 + r() * 760, y: 150 + r() * 300 };
+      else if (a.flock && shepherd) a.goal = { x: shepherd.x - 120 + r() * 160, y: shepherd.y + 30 + r() * 120 };
+      else if (a.pairs) a.goal = { x: 40 + r() * 120, y: 380 + r() * 180 };
+      else a.goal = { x: 660 + r() * 270, y: 400 + r() * 170 };
       a.wait = 3 + r() * 5;
       a.rest = ['stand', 'graze', 'down'][Math.floor(r() * 3)];
     }
-    const p = stepToward(a, a.goal, a.kind === 'bird' ? 90 : 22, dt);
+    const p = stepToward(a, a.goal, a.kind === 'bird' ? 90 : effects.board ? 40 : 22, dt);
     a.moving = p.x !== a.x || p.y !== a.y;
     if (p.x !== a.x) a.facing = Math.sign(p.x - a.x);
     Object.assign(a, p);
@@ -472,30 +602,39 @@ function updateAnimals(dt) {
 
 function draw(t) {
   const scene = s.scene;
-  if (!scene) return;
+  if (!scene) {
+    ctx.fillStyle = '#0c0a08';
+    ctx.fillRect(0, 0, WORLD.width, WORLD.height);
+    return;
+  }
   if (scene.mode === 'campfire') {
     drawCampfire(ctx, t, scene);
   } else {
-    drawGarden(ctx, t, scene);
-    const ground = s.animals.filter((a) => a.kind !== 'bird');
+    const garden = scene.mode === 'garden';
+    if (garden) drawGarden(ctx, t, scene);
+    else drawLand(ctx, t, scene);
+    const animals = s.animals.filter((a) => !a.gone);
+    const ground = animals.filter((a) => a.kind !== 'bird');
+    const kind = playerKind();
     const sprites = [
-      ...scenery(scene).map((item) => ({ y: item.y, draw: () => drawScenery(ctx, item, t) })),
+      ...(garden ? scenery(scene).map((item) => ({ y: item.y, draw: () => drawScenery(ctx, item, t) })) : propSprites(ctx, scene, t)),
       ...ground.map((a) => ({ y: a.y, draw: () => drawAnimal(ctx, a, t) })),
       ...s.actors.map((p) => ({ y: p.y + 20, draw: () => drawPerson(ctx, p, t) })),
-      { y: s.lion.y + 10, draw: () => drawLion(ctx, s.lion, t) },
+      { y: kind === 'dove' ? 9999 : s.lion.y + 10, draw: () => drawPlayer(ctx, kind, s.lion, t) },
     ].sort((a, b) => a.y - b.y);
     for (const sprite of sprites) sprite.draw();
     drawEffects(ctx, t, scene.effects ?? {}, s.actors);
-    for (const a of s.animals) if (a.kind === 'bird') drawAnimal(ctx, a, t);
+    if (!garden) drawWeather(ctx, t, scene.effects ?? {}, s.actors);
+    for (const a of animals) if (a.kind === 'bird') drawAnimal(ctx, a, t);
     drawLightOverlay(ctx, scene.light);
-    const point = !s.captionShown && s.phase === 'scene' ? targetPoint(next(), s.actors, REGIONS) : null;
+    const point = !s.captionShown && s.phase === 'scene' ? targetPoint(s.set, next(), s.actors) : null;
     if (point) drawMarker(ctx, point, t);
   }
   if (s.phase === 'scene') for (const m of s.motes) drawMote(ctx, m, t);
 }
 
 // The camera. On wide screens the whole world fits. On a phone held
-// upright the world fills the screen's height and follows the lion.
+// upright the world fills the screen's height and follows the player.
 const cam = { scale: 1, viewW: WORLD.width, x0: 0, dpr: 1 };
 
 function resize() {
@@ -519,16 +658,15 @@ function resize() {
   ui.canvas.height = Math.round(h * cam.dpr);
 }
 
-/** Moves the camera toward the lion (or the fire) and sets the drawing transform. */
 function placeCamera(dt) {
-  const focus = s.scene?.mode === 'garden' ? s.lion.x : WORLD.width / 2;
+  const free = s.scene && s.scene.mode !== 'campfire';
+  const focus = free ? s.lion.x : WORLD.width / 2;
   const goal = Math.min(WORLD.width - cam.viewW, Math.max(0, focus - cam.viewW / 2));
   cam.x0 += (goal - cam.x0) * Math.min(1, dt * 4);
   const k = cam.scale * cam.dpr;
   ctx.setTransform(k, 0, 0, k, -cam.x0 * k, 0);
 }
 
-/** Screen position of a world point, in CSS pixels (used by tests). */
 function screenPoint(p) {
   const rect = ui.canvas.getBoundingClientRect();
   return { x: rect.left + (p.x - cam.x0) * cam.scale, y: rect.top + p.y * cam.scale };
@@ -570,17 +708,17 @@ function bindInput() {
     const mote = s.motes.find((m) => Math.hypot(m.x - p.x, m.y - p.y) < MOTE_RADIUS);
     if (mote && s.phase === 'scene') return remember(mote.number);
     if (s.captionShown) return advanceCaption();
-    if (s.scene?.mode === 'garden') s.target = clamp(p);
+    if (s.scene && s.scene.mode !== 'campfire') s.target = clamp(p, bounds());
   });
   ui.captionNext.addEventListener('click', advanceCaption);
   ui.layers.addEventListener('click', toggleLayers);
+  ui.scrollButton.addEventListener('click', () => (ui.scroll.hidden ? openScroll() : closeScroll()));
   ui.sound.setAttribute('aria-pressed', String(!sound.muted));
   ui.sound.addEventListener('click', () => {
     sound.setMuted(!sound.muted);
     ui.sound.setAttribute('aria-pressed', String(!sound.muted));
     toast(sound.muted ? 'Sound off.' : 'Sound on.');
   });
-  ui.scrollButton.addEventListener('click', () => (ui.scroll.hidden ? openScroll() : closeScroll()));
   new ResizeObserver(resize).observe(ui.stage);
 }
 
@@ -589,27 +727,30 @@ function bindInput() {
 async function boot() {
   loadArt('assets/').then(setArt);
   await init();
-  s.game = WitnessGame.eden();
-  const opening = JSON.parse(s.game.start());
-  refreshView();
   bindInput();
   resize();
   requestAnimationFrame(frame(performance.now()));
-  $('begin').disabled = false;
-  $('begin').addEventListener('click', () => {
-    ui.intro.hidden = true;
-    // Started inside the tap, as browsers require; sounds join as they load.
-    sound.unlock().then(() => {
-      if (s.scene?.mode === 'garden') sound.loop('soft_ambient_garden', 0.45);
-    });
-    enterScene(opening);
-  });
+  const wanted = new URLSearchParams(location.search).get('chapter');
+  if (wanted && CHAPTERS.some((c) => c.id === wanted)) await openChapter(wanted);
+  else showPicker();
 }
 
 boot().catch((err) => {
   console.error(err);
-  ui.intro.querySelector('.intro-body').append(el('p', { class: 'error', text: `The game could not load: ${err.message}` }));
+  ui.picker.hidden = false;
+  ui.picker.append(el('p', { class: 'error', text: `The game could not load: ${err.message}` }));
 });
 
 // For tests: exposes state and the moves a player makes.
-window.__witness = { state: s, remember, advanceCaption, goOn, doTask, guess, target: () => targetPoint(next(), s.actors, REGIONS), screenPoint, soundsLoaded: () => sound.buffers.size, loops: () => [...sound.loops.keys()] };
+window.__witness = {
+  state: s,
+  remember,
+  advanceCaption,
+  goOn,
+  doTask,
+  guess,
+  openChapter,
+  target: () => targetPoint(s.set, next(), s.actors),
+  screenPoint,
+  soundsLoaded: () => sound.buffers.size,
+};

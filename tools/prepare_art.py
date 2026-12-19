@@ -51,6 +51,7 @@ BACKGROUNDS = {
 # Value: (asset name, width, colour kept, haze thinning) for warm_grade.
 CORNER_KEYED = {
     "heirloom_lamp.jpg": ("heirloom_lamp", 256, 0.6, 2.2),
+    **{f"flaming_sword_0{i + 1}.jpg": (f"sword_{i}", 160, 1.0, 1.0) for i in range(8)},
     **{f"vision_{n}.jpg": (f"vision_{n}", 512, 0.25, 1.0) for n in [
         "deep", "light", "firmament", "land", "plants", "lights", "creatures", "beasts", "people",
         "mist", "man", "garden", "two_trees", "rivers", "lion",
@@ -58,7 +59,6 @@ CORNER_KEYED = {
 }
 # Animated GIFs on magenta: frame index -> asset name.
 GIFS = {
-    "flaming_sword.gif": {"scale": 0.6, "frames": {i: f"sword_{i}" for i in range(8)}},
     "lion_extra.gif": {"scale": 0.55, "frames": {
         0: "lion_roar_0", 1: "lion_roar_1", 2: "lion_up_0", 3: "lion_up_1",
         4: "lion_down_0", 5: "lion_down_1", 6: "lion_down_2", 7: "lion_down_3",
@@ -292,7 +292,10 @@ def main(raw_dir: str) -> None:
                     save(icon_name, icon.resize((size, size), Image.LANCZOS))
     for file, (name, width, keep, haze) in CORNER_KEYED.items():
         if (raw / file).exists():
-            keyed = trim(warm_grade(corner_key(Image.open(raw / file)), keep, haze))
+            keyed = warm_grade(corner_key(Image.open(raw / file)), keep, haze)
+            # Turning frames keep their full square, so they share one centre.
+            if not name.startswith("sword_"):
+                keyed = trim(keyed)
             if name.startswith("vision_"):
                 keyed = feather(keyed)
             save(name, resize(keyed, width=width))

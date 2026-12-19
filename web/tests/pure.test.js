@@ -4,7 +4,8 @@ import { readFileSync } from 'node:fs';
 
 import { regionAt, clamp, stepToward, keyDirection, toWorld, rng, BOUNDS } from '../src/world.js';
 import { readable, lineIds, pages } from '../src/story.js';
-import { sceneState, isCampfire, visionLayer, VISION_LAYER_NAMES, SCENE_IDS, CUE_IDS } from '../src/cues.js';
+import { sceneState, isCampfire, visionLayer, VISION_LAYER_NAMES, SCENE_IDS, CUE_IDS, targetPoint, SPOTS } from '../src/cues.js';
+import { REGIONS } from '../src/world.js';
 
 const chapter = readFileSync(new URL('../../chapters/01-eden.toml', import.meta.url), 'utf8');
 
@@ -82,4 +83,30 @@ test('the firelight picture follows the newest part of the telling', () => {
   assert.equal(visionLayer(['people', 'rest']), 'vision_people');
   const manifest = JSON.parse(readFileSync(new URL('../assets/manifest.json', import.meta.url), 'utf8'));
   for (const name of VISION_LAYER_NAMES) assert.ok(manifest[name], `${name} in manifest`);
+});
+
+test('beats point the player at actors, spots and places', () => {
+  const actors = [{ id: 'man', x: 430, y: 250 }];
+  assert.deepEqual(targetPoint({ kind: 'near', target: 'man' }, actors), { x: 430, y: 250 });
+  assert.deepEqual(targetPoint({ kind: 'near', target: 'east' }, actors), SPOTS.east);
+  assert.deepEqual(targetPoint({ kind: 'go', target: 'middle' }, actors, REGIONS), { x: 520, y: 330 });
+  assert.equal(targetPoint({ kind: 'watch' }), null);
+  // Every `near` target in the chapter is an actor in some scene or a named spot.
+  for (const m of chapter.matchAll(/when = "near ([a-z-]+)"/g)) {
+    const t = m[1];
+    assert.ok(SPOTS[t] || chapter.includes(`id: '${t}'`) || ['man', 'woman'].includes(t), `near ${t}`);
+  }
+});
+
+test('every sound cue points at a chapter line and a real file', async () => {
+  const { existsSync } = await import('node:fs');
+  const { SOUND_FILES, LINE_SOUNDS, riverGain } = await import('../src/sounds.js');
+  for (const name of SOUND_FILES) {
+    assert.ok(existsSync(new URL(`../assets/sound/${name}.mp3`, import.meta.url)), `${name}.mp3`);
+  }
+  for (const [id, name] of Object.entries(LINE_SOUNDS)) {
+    assert.ok(chapter.includes(`id = "${id}"`), `line ${id}`);
+    assert.ok(SOUND_FILES.includes(name), `sound ${name}`);
+  }
+  assert.ok(riverGain(120) > riverGain(500));
 });

@@ -2,7 +2,7 @@
 
 use std::collections::{BTreeSet, HashSet};
 
-use crate::model::{Card, CardKind, Chapter, Layer, Line};
+use crate::model::{Card, CardKind, Chapter, Layer, Line, PickOption, Scene, Trigger};
 use crate::reference::{Reference, Verse, VerseSource};
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -67,6 +67,9 @@ pub fn validate(chapter: &Chapter, source: &dyn VerseSource) -> Report {
         check_line(at.line, source, &mut report);
     }
     check_marks(chapter, &mut report);
+    for scene in &chapter.scenes {
+        check_beats(chapter, scene, &mut report);
+    }
     for card in &chapter.retell.cards {
         check_card(chapter, card, &mut report);
     }
@@ -103,6 +106,7 @@ fn check_unique_ids(chapter: &Chapter, report: &mut Report) {
         ids.extend(scene.places.iter().map(|p| p.id.as_str()));
         ids.extend(scene.tasks.iter().map(|t| t.id.as_str()));
         ids.extend(scene.marks.iter().map(|m| m.id.as_str()));
+        ids.extend(scene.beats.iter().map(|b| b.id.as_str()));
     }
     ids.extend(chapter.retell.cards.iter().map(|c| c.id.as_str()));
     for id in ids {
@@ -205,29 +209,66 @@ fn check_marks(chapter: &Chapter, report: &mut Report) {
 
 fn check_card(chapter: &Chapter, card: &Card, report: &mut Report) {
     match &card.kind {
-        CardKind::Pick { options } => {
-            if options.len() < 2 {
-                report.error(&card.id, "a pick card needs at least two options");
-            }
-            let correct: Vec<_> = options.iter().filter(|o| o.correct).collect();
-            if correct.len() != 1 {
-                report.error(&card.id, "a pick card needs exactly one correct option");
-            }
-            for option in options {
-                match (&option.line, option.correct) {
-                    (Some(id), true) => check_answer_line(chapter, &card.id, id, report),
-                    (None, true) => report.error(&card.id, "the correct option must cite the line that proves it"),
-                    (Some(_), false) => report.error(&card.id, "a wrong option may not cite a line"),
-                    (None, false) => {}
-                }
-            }
-        }
+        CardKind::Pick { options } => check_options(chapter, &card.id, options, report),
         CardKind::Order { items } => {
             if items.len() < 3 {
                 report.error(&card.id, "an order card needs at least three items");
             }
             for item in items {
                 check_answer_line(chapter, &card.id, &item.line, report);
+            }
+        }
+    }
+}
+
+/// One correct option, citing the text; wrong options cite nothing.
+fn check_options(chapter: &Chapter, at: &str, options: &[PickOption], report: &mut Report) {
+    if options.len() < 2 {
+        report.error(at, "a choice needs at least two options");
+    }
+    if options.iter().filter(|o| o.correct).count() != 1 {
+        report.error(at, "a choice needs exactly one correct option");
+    }
+    for option in options {
+        match (&option.line, option.correct) {
+            (Some(id), true) => check_answer_line(chapter, at, id, report),
+            (None, true) => report.error(at, "the correct option must cite the line that proves it"),
+            (Some(_), false) => report.error(at, "a wrong option may not cite a line"),
+            (None, false) => {}
+        }
+    }
+}
+
+/// Beats must cover the scene's event exactly once, in order, with
+/// triggers the engine understands.
+fn check_beats(chapter: &Chapter, scene: &Scene, report: &mut Report) {
+    if scene.beats.is_empty() {
+        return;
+    }
+    let event: Vec<&str> = scene.event.iter().map(|l| l.id.as_str()).collect();
+    let beats: Vec<&str> = scene.beats.iter().flat_map(|b| b.lines.iter().map(String::as_str)).collect();
+    if event != beats {
+        report.error(&scene.id, "beats must list every event line exactly once, in the event's order");
+    }
+    for beat in &scene.beats {
+        if beat.lines.is_empty() {
+            report.error(&beat.id, "a beat needs at least one line");
+        }
+        match Trigger::parse(&beat.when) {
+            None => report.error(&beat.id, format!("unknown trigger `{}`", beat.when)),
+            Some(Trigger::Go(place)) if !scene.places.iter().any(|p| p.id == place) => {
+                report.error(&beat.id, format!("`go {place}` names no place in this scene"))
+            }
+            Some(Trigger::Ask) => match &beat.ask {
+                Some(ask) => check_options(chapter, &beat.id, &ask.options, report),
+                None => report.error(&beat.id, "an `ask` beat needs an ask"),
+            },
+            Some(_) if beat.ask.is_some() => report.error(&beat.id, "only `ask` beats may have an ask"),
+            Some(_) => {}
+        }
+        if let Some(hint) = &beat.hint {
+            if hint.contains(QUOTE_MARKS) {
+                report.error(&beat.id, "hints are instructions and may not contain quotation marks");
             }
         }
     }
@@ -387,6 +428,49 @@ options = [
         let report = check(&BASE.replace("Genesis 1:1-2\"]", "Genesis 1:1-2:1\"]"));
         assert!(report.is_ok());
         assert_eq!(report.uncovered().len(), 1);
+    }
+
+    const BEATS: &str = r#"
+[[scenes.beats]]
+id = "b1"
+when = "watch"
+lines = ["l1"]
+
+[[scenes.beats]]
+id = "b2"
+when = "ask"
+lines = ["l2"]
+ask = { prompt = "What next?", options = [{ text = "Empty", correct = true, line = "l2" }, { text = "Full" }] }
+"#;
+
+    fn with_beats(beats: &str) -> String {
+        BASE.replace("[[scenes.marks]]", &format!("{beats}\n[[scenes.marks]]"))
+    }
+
+    #[test]
+    fn beats_that_cover_the_event_pass() {
+        let report = check(&with_beats(BEATS));
+        assert!(report.is_ok(), "{:?}", messages(&report));
+    }
+
+    #[test]
+    fn beats_must_cover_the_event_in_order() {
+        let report = check(&with_beats(&BEATS.replace("lines = [\"l2\"]", "lines = [\"l1\"]")));
+        assert!(messages(&report).iter().any(|m| m.contains("exactly once")));
+    }
+
+    #[test]
+    fn unknown_triggers_and_places_fail() {
+        let report = check(&with_beats(&BEATS.replace("when = \"watch\"", "when = \"dance\"")));
+        assert!(messages(&report).iter().any(|m| m.contains("unknown trigger")));
+        let report = check(&with_beats(&BEATS.replace("when = \"watch\"", "when = \"go river\"")));
+        assert!(messages(&report).iter().any(|m| m.contains("names no place")));
+    }
+
+    #[test]
+    fn ask_answers_must_rest_on_the_text() {
+        let report = check(&with_beats(&BEATS.replace("correct = true, line = \"l2\"", "correct = true")));
+        assert!(messages(&report).iter().any(|m| m.contains("must cite")));
     }
 
     #[test]

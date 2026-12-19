@@ -19,31 +19,41 @@
     <span class="brand">The Witnesses</span>
     <span id="scene-title" class="scene-title"></span>
     <span id="progress" class="progress"></span>
+    <button id="scroll-button" class="btn small" type="button" title="Everything you have heard so far">Scroll</button>
+    <button id="sound" class="btn small" type="button" aria-pressed="true" title="Sound on or off">Sound</button>
     <button id="layers" class="btn small" type="button" aria-pressed="false" title="Label each line as scripture, retelling, or invented">Layers</button>
   </header>
 
-  <main class="stage">
-    <canvas id="world" aria-label="The garden, seen from above. Tap or use the arrow keys to move the lion."></canvas>
+  <main id="stage" class="stage">
+    <canvas id="world" aria-label="The scene. Tap or use the arrow keys to move the lion."></canvas>
 
+    <div id="banner" class="banner" aria-hidden="true"></div>
+    <div id="objective" class="objective" aria-live="polite" hidden></div>
+    <div id="toast" class="toast" aria-live="polite" hidden></div>
+
+    <section id="caption" class="caption" aria-live="polite" hidden>
+      <div id="caption-body"></div>
+      <button id="caption-next" class="btn primary small" type="button">Continue</button>
+    </section>
+
+    <nav id="dock" class="dock" aria-label="Actions"></nav>
+
+    <section id="ask" class="overlay ask" hidden aria-live="polite"></section>
     <section id="card" class="overlay card" hidden aria-live="polite"></section>
+    <section id="scroll" class="overlay scroll" hidden></section>
     <section id="codex" class="overlay codex" hidden></section>
 
     <section id="intro" class="overlay intro">
       <div class="intro-body">
         <p class="kicker">Chapter 1</p>
         <h1>The Garden</h1>
-        <p>You are a lion. You have no words of your own. You watch, you wander, and you remember.</p>
-        <p>Move with the arrow keys or WASD, or tap where you want to go. Tap <strong>Watch</strong> when you are ready to see what happens.</p>
-        <p class="small">Every scripture line is quoted from the King James Version and checked word for word. Tap <strong>Layers</strong> at any time to see which lines are quoted, which are retold from the text, and which are invented.</p>
+        <p>You are a lion. You have no words of your own. You wander, you watch, and you remember.</p>
+        <p>Move with the arrow keys or WASD, or tap where you want to go. A glowing marker shows where the story is waiting for you. Tap the small lights that appear to remember what you saw.</p>
+        <p class="small">Every scripture line is quoted from the King James Version and checked word for word. Open the <strong>Scroll</strong> to read everything you have heard, and tap <strong>Layers</strong> to see which lines are quoted, retold, or invented.</p>
         <button id="begin" class="btn primary" type="button" disabled>Begin</button>
       </div>
     </section>
   </main>
-
-  <section class="panel">
-    <div id="log" class="log" aria-live="polite"></div>
-    <div id="actions" class="actions"></div>
-  </section>
 
   <script type="module" src="src/main.js"></script>
 </body>

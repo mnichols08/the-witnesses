@@ -65,14 +65,40 @@ fn number_of(choices: &[(usize, String)], text: &str) -> usize {
     choices.iter().find(|(_, t)| t == text).unwrap_or_else(|| panic!("choice `{text}` not shown")).0
 }
 
+/// The command that sets off the scene's next beat, answering asks correctly.
+fn command_for(chapter: &Chapter, game: &Game) -> Option<String> {
+    let scene = game.view().scene?;
+    let next = scene.next?;
+    Some(match next.kind {
+        "watch" => "watch".into(),
+        "rest" => "rest".into(),
+        "near" => format!("near {}", next.target.unwrap()),
+        "go" => format!("go {}", next.target.unwrap()),
+        "ask" => {
+            let beat = chapter.scenes.iter().flat_map(|s| &s.beats).find(|b| b.id == next.id).unwrap();
+            let right = beat.ask.as_ref().unwrap().options.iter().find(|o| o.correct).unwrap();
+            let choices = next.ask.unwrap().choices;
+            (choices.iter().position(|c| c.text == right.text).unwrap() + 1).to_string()
+        }
+        other => panic!("unknown trigger {other}"),
+    })
+}
+
 #[test]
 fn every_chapter_plays_to_the_end() {
     for (path, chapter) in chapters() {
         let mut game = Game::new(&chapter);
         game.start();
         for _ in &chapter.scenes {
-            game.input("watch");
-            game.input("mark 1");
+            let mut guard = 0;
+            while let Some(command) = command_for(&chapter, &game) {
+                game.input(&command);
+                guard += 1;
+                assert!(guard < 100, "{}: a beat never played", path.display());
+            }
+            for mark in game.view().scene.unwrap().marks {
+                game.input(&format!("mark {}", mark.number));
+            }
             game.input("next");
         }
         // The last `next` opened the campfire and showed the first card.

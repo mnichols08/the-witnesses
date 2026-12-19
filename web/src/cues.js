@@ -161,3 +161,30 @@ export function visionLayer(sky) {
 }
 
 export const VISION_LAYER_NAMES = [...new Set(Object.values(VISION_LAYERS))];
+
+// Named spots a beat can ask the lion to walk to (`near <spot>`).
+export const SPOTS = {
+  east: { x: 880, y: 300 },
+};
+
+/**
+ * Where the next beat wants the player to go, if anywhere.
+ * `next` is the engine's view of the next beat; `actors` are the people on screen.
+ */
+export function targetPoint(next, actors = [], regions = []) {
+  if (!next?.target) return null;
+  if (next.kind === 'near') {
+    const actor = actors.find((a) => a.id === next.target);
+    if (actor) return { x: actor.x, y: actor.y };
+    return SPOTS[next.target] ?? null;
+  }
+  if (next.kind === 'go') {
+    const r = regions.find((g) => g.id === next.target);
+    if (!r) return null;
+    return r.shape === 'circle' ? { x: r.x, y: r.y } : { x: r.x + r.w / 2, y: r.y + r.h / 2 };
+  }
+  return null;
+}
+
+/** How close the lion must come for a `near` beat to play, in world units. */
+export const NEAR_DISTANCE = 70;

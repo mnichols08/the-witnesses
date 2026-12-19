@@ -78,9 +78,114 @@ pub struct Scene {
     /// The story event, shown when the player chooses to `watch`.
     #[serde(default)]
     pub event: Vec<Line>,
-    /// Details the player can `mark` after watching.
+    /// Splits `event` into moments the player sets off by acting. When
+    /// empty, the whole event plays on `watch`.
+    #[serde(default)]
+    pub beats: Vec<Beat>,
+    /// Details the player can `mark` once their line has been shown.
     #[serde(default)]
     pub marks: Vec<Mark>,
+}
+
+/// One moment of a scene's event, played when its trigger happens.
+#[derive(Debug, Clone, Deserialize, Serialize)]
+pub struct Beat {
+    pub id: String,
+    /// `watch`, `rest`, `ask`, `near <actor or spot>`, or `go <place id>`.
+    pub when: String,
+    /// What the player should do next, as an instruction. Not story text.
+    #[serde(default)]
+    pub hint: Option<String>,
+    /// Ids of event lines, in order. Together the beats cover the event once.
+    pub lines: Vec<String>,
+    /// For `ask` beats: a guess before the lines are shown.
+    #[serde(default)]
+    pub ask: Option<Ask>,
+}
+
+/// A question asked before a beat plays, so the player predicts what the
+/// text says next. Every answer leads on to the text.
+#[derive(Debug, Clone, Deserialize, Serialize)]
+pub struct Ask {
+    pub prompt: String,
+    pub options: Vec<PickOption>,
+}
+
+/// What sets off a beat.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Trigger<'a> {
+    Watch,
+    Rest,
+    Ask,
+    Near(&'a str),
+    Go(&'a str),
+}
+
+impl<'a> Trigger<'a> {
+    pub fn parse(when: &'a str) -> Option<Trigger<'a>> {
+        let mut words = when.split_whitespace();
+        let trigger = match (words.next()?, words.next()) {
+            ("watch", None) => Trigger::Watch,
+            ("rest", None) => Trigger::Rest,
+            ("ask", None) => Trigger::Ask,
+            ("near", Some(target)) => Trigger::Near(target),
+            ("go", Some(place)) => Trigger::Go(place),
+            _ => return None,
+        };
+        words.next().is_none().then_some(trigger)
+    }
+
+    /// The kind of trigger, for clients: `watch`, `rest`, `ask`, `near` or `go`.
+    pub fn kind(self) -> &'static str {
+        match self {
+            Trigger::Watch => "watch",
+            Trigger::Rest => "rest",
+            Trigger::Ask => "ask",
+            Trigger::Near(_) => "near",
+            Trigger::Go(_) => "go",
+        }
+    }
+
+    pub fn target(self) -> Option<&'a str> {
+        match self {
+            Trigger::Near(t) | Trigger::Go(t) => Some(t),
+            _ => None,
+        }
+    }
+}
+
+/// A beat resolved against its scene: the lines themselves, in order.
+#[derive(Debug, Clone)]
+pub struct Step<'a> {
+    pub id: &'a str,
+    pub trigger: Trigger<'a>,
+    pub hint: Option<&'a str>,
+    pub lines: Vec<&'a Line>,
+    pub ask: Option<&'a Ask>,
+}
+
+impl Scene {
+    /// The scene's moments in order. A scene without beats has one,
+    /// played on `watch`. Unknown line ids and triggers are skipped here;
+    /// the accuracy checks report them.
+    pub fn steps(&self) -> Vec<Step<'_>> {
+        if self.event.is_empty() {
+            return Vec::new();
+        }
+        if self.beats.is_empty() {
+            return vec![Step { id: &self.id, trigger: Trigger::Watch, hint: None, lines: self.event.iter().collect(), ask: None }];
+        }
+        self.beats
+            .iter()
+            .map(|b| Step {
+                id: &b.id,
+                trigger: Trigger::parse(&b.when).unwrap_or(Trigger::Watch),
+                hint: b.hint.as_deref(),
+                lines: b.lines.iter().filter_map(|id| self.event.iter().find(|l| &l.id == id)).collect(),
+                ask: b.ask.as_ref(),
+            })
+            .collect()
+    }
 }
 
 #[derive(Debug, Clone, Deserialize, Serialize)]
@@ -151,6 +256,9 @@ pub enum CardKind {
 #[derive(Debug, Clone, Deserialize, Serialize)]
 pub struct PickOption {
     pub text: String,
+    /// Optional art name for a picture of this option.
+    #[serde(default)]
+    pub picture: Option<String>,
     #[serde(default)]
     pub correct: bool,
     /// The line that proves a correct option. Wrong options have none.
@@ -162,6 +270,9 @@ pub struct PickOption {
 pub struct OrderItem {
     pub text: String,
     pub line: String,
+    /// Optional art name for a picture of this item.
+    #[serde(default)]
+    pub picture: Option<String>,
 }
 
 /// Where a line sits in the chapter, for error messages and replays.

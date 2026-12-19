@@ -6,9 +6,9 @@ mod output;
 mod view;
 
 pub use output::Out;
-pub use view::{CardView, MarkView, PlaceView, SceneView, View};
+pub use view::{AskView, CardView, ChoiceView, MarkView, NextView, PlaceView, SceneView, View};
 
-use witness_chapter::{Chapter, Layer, Line, Scene};
+use witness_chapter::{Chapter, Layer, Line, PickOption, Scene, Step, Trigger};
 use witness_retell::{CardRound, Feedback};
 
 pub(crate) enum Phase<'a> {
@@ -21,7 +21,10 @@ pub struct Game<'a> {
     pub(crate) chapter: &'a Chapter,
     pub(crate) scene: usize,
     pub(crate) place: Option<usize>,
-    pub(crate) watched: bool,
+    /// How many of the scene's steps have played.
+    pub(crate) beat: usize,
+    /// Ids of event lines shown so far in this scene.
+    pub(crate) shown: Vec<String>,
     pub(crate) marked: Vec<String>,
     pub(crate) show_layers: bool,
     pub(crate) phase: Phase<'a>,
@@ -33,7 +36,8 @@ impl<'a> Game<'a> {
             chapter,
             scene: 0,
             place: None,
-            watched: false,
+            beat: 0,
+            shown: Vec::new(),
             marked: Vec::new(),
             show_layers: false,
             phase: Phase::Scene,
@@ -75,6 +79,20 @@ impl<'a> Game<'a> {
         &self.chapter.scenes[self.scene]
     }
 
+    pub(crate) fn steps(&self) -> Vec<Step<'a>> {
+        self.current().steps()
+    }
+
+    /// The step waiting to be set off, if any.
+    pub(crate) fn next_step(&self) -> Option<Step<'a>> {
+        self.steps().into_iter().nth(self.beat)
+    }
+
+    /// True once every step of the scene has played.
+    pub(crate) fn watched(&self) -> bool {
+        self.beat >= self.steps().len()
+    }
+
     fn text(&self, line: &Line) -> Out {
         Out::text(line, self.show_layers)
     }
@@ -86,13 +104,15 @@ impl<'a> Game<'a> {
     fn enter_scene(&mut self) -> Vec<Out> {
         let scene = self.current();
         self.place = None;
-        self.watched = scene.event.is_empty();
+        self.beat = 0;
+        self.shown.clear();
         let mut out = vec![Out::Heading(scene.title.clone())];
         out.extend(self.texts(&scene.intro));
         out.extend(self.options());
         out
     }
 
+    /// What the player can do now, ending with what sets off the next moment.
     fn options(&self) -> Vec<Out> {
         let scene = self.current();
         let mut parts = Vec::new();
@@ -104,25 +124,99 @@ impl<'a> Game<'a> {
             let verbs: Vec<String> = scene.tasks.iter().map(|t| format!("`do {}`", t.verb)).collect();
             parts.push(format!("You can {}.", verbs.join(", ")));
         }
-        parts.push(if self.watched {
-            "Type `next` to move on.".to_string()
-        } else {
-            "Something is about to happen. Type `watch` when you are ready.".to_string()
-        });
-        vec![Out::System(parts.join(" "))]
+        let mut out = Vec::new();
+        match self.next_step() {
+            None => parts.push("Type `next` to move on.".to_string()),
+            Some(step) => {
+                let how = match step.trigger {
+                    Trigger::Watch => "Type `watch`.".to_string(),
+                    Trigger::Rest => "Type `rest`.".to_string(),
+                    Trigger::Near(t) => format!("Type `near {t}`."),
+                    Trigger::Go(p) => format!("Type `go {p}`."),
+                    Trigger::Ask => String::new(),
+                };
+                let hint = step.hint.unwrap_or("Something is about to happen.");
+                parts.push(format!("{hint} {how}").trim().to_string());
+                out.push(Out::System(parts.join(" ")));
+                out.extend(self.present_ask(&step));
+                return out;
+            }
+        }
+        out.push(Out::System(parts.join(" ")));
+        out
+    }
+
+    fn present_ask(&self, step: &Step<'a>) -> Vec<Out> {
+        let Some(ask) = step.ask else { return Vec::new() };
+        let mut out = vec![Out::Prompt(ask.prompt.clone())];
+        for (i, choice) in ask_choices(step).iter().enumerate() {
+            out.push(Out::System(format!("  {}. {}", i + 1, choice.text)));
+        }
+        out.push(Out::System("Type the number of your guess.".into()));
+        out
     }
 
     fn scene_command(&mut self, command: &str, rest: &str) -> Vec<Out> {
+        if let Some(step) = self.next_step() {
+            if step.trigger == Trigger::Ask && command.parse::<usize>().is_ok() {
+                return self.answer_ask(&step, command);
+            }
+        }
         match command {
             "look" | "l" => self.look(),
             "go" => self.go(rest),
+            "do" if rest == "rest" => self.rest(),
             "do" => self.do_task(rest),
+            "rest" => self.rest(),
+            "near" => self.near(rest),
             "watch" | "w" => self.watch(),
             "mark" | "m" => self.mark(rest),
             "notes" => self.notes(),
             "next" | "n" => self.next(),
             _ => vec![Out::System("Nothing happens. Type `help` for commands.".into())],
         }
+    }
+
+    /// Plays the next step if this action is the one it waits for.
+    fn trigger(&mut self, action: Trigger) -> Vec<Out> {
+        match self.next_step() {
+            Some(step) if step.trigger == action => self.play(&step),
+            _ => Vec::new(),
+        }
+    }
+
+    fn play(&mut self, step: &Step<'a>) -> Vec<Out> {
+        self.beat += 1;
+        let mut out: Vec<Out> = step.lines.iter().map(|l| self.text(l)).collect();
+        self.shown.extend(step.lines.iter().map(|l| l.id.clone()));
+        let scene = self.current();
+        let new_marks: Vec<String> = scene
+            .marks
+            .iter()
+            .enumerate()
+            .filter(|(_, m)| step.lines.iter().any(|l| l.id == m.line))
+            .map(|(i, m)| format!("  {}. {}", i + 1, m.label))
+            .collect();
+        if !new_marks.is_empty() {
+            out.push(Out::System("Details you could remember (`mark` and a number):".into()));
+            out.extend(new_marks.into_iter().map(Out::System));
+        }
+        out.extend(self.options());
+        out
+    }
+
+    fn answer_ask(&mut self, step: &Step<'a>, input: &str) -> Vec<Out> {
+        let choices = ask_choices(step);
+        let picked = witness_retell::parse_choices(input, choices.len()).filter(|p| p.len() == 1);
+        let Some(picked) = picked else { return self.present_ask(step) };
+        let right = choices[picked[0] - 1].correct;
+        let mut out = vec![Out::Feedback(if right {
+            "Yes. Listen.".to_string()
+        } else {
+            "Not quite. Listen to what comes next.".to_string()
+        })];
+        out.extend(self.play(step));
+        out
     }
 
     fn look(&self) -> Vec<Out> {
@@ -145,10 +239,29 @@ impl<'a> Game<'a> {
                 self.place = Some(i);
                 let mut out = vec![Out::Heading(scene.places[i].name.clone())];
                 out.extend(self.texts(&scene.places[i].lines));
+                out.extend(self.trigger(Trigger::Go(&scene.places[i].id)));
                 out
             }
             _ => vec![Out::System("You cannot go there. Type `look` to see the places.".into())],
         }
+    }
+
+    fn near(&mut self, target: &str) -> Vec<Out> {
+        let out = self.trigger(Trigger::Near(target));
+        if out.is_empty() {
+            vec![Out::System("Nothing happens there yet.".into())]
+        } else {
+            out
+        }
+    }
+
+    fn rest(&mut self) -> Vec<Out> {
+        let mut out = self.current().tasks.iter().find(|t| t.verb == "rest").map(|t| self.texts(&t.lines)).unwrap_or_default();
+        out.extend(self.trigger(Trigger::Rest));
+        if out.is_empty() {
+            out.push(Out::System("You lie down for a while.".into()));
+        }
+        out
     }
 
     fn do_task(&self, verb: &str) -> Vec<Out> {
@@ -159,31 +272,20 @@ impl<'a> Game<'a> {
     }
 
     fn watch(&mut self) -> Vec<Out> {
-        let scene = self.current();
-        if scene.event.is_empty() {
-            return vec![Out::System("Nothing more happens here. Type `next`.".into())];
+        match self.next_step() {
+            None => vec![Out::System("Nothing more happens here. Type `next`.".into())],
+            Some(step) if step.trigger == Trigger::Watch => self.play(&step),
+            Some(_) => self.options(),
         }
-        self.watched = true;
-        let mut out = self.texts(&scene.event);
-        if !scene.marks.is_empty() {
-            out.push(Out::System("Details you could remember:".into()));
-            for (i, mark) in scene.marks.iter().enumerate() {
-                out.push(Out::System(format!("  {}. {}", i + 1, mark.label)));
-            }
-            out.push(Out::System("Type `mark` and a number to remember one, or `next` to move on.".into()));
-        } else {
-            out.push(Out::System("Type `next` to move on.".into()));
-        }
-        out
     }
 
     fn mark(&mut self, which: &str) -> Vec<Out> {
         let scene = self.current();
-        if !self.watched {
-            return vec![Out::System("Watch first, then mark what you saw.".into())];
-        }
         let index = which.parse::<usize>().ok().and_then(|n| n.checked_sub(1));
         match index.and_then(|i| scene.marks.get(i)) {
+            Some(mark) if !self.shown.contains(&mark.line) => {
+                vec![Out::System("You have not seen that yet.".into())]
+            }
             Some(mark) if self.marked.contains(&mark.line) => {
                 vec![Out::Feedback(format!("You already remember: {}.", mark.label))]
             }
@@ -204,8 +306,8 @@ impl<'a> Game<'a> {
     }
 
     fn next(&mut self) -> Vec<Out> {
-        if !self.watched {
-            return vec![Out::System("Something is about to happen. Type `watch` first.".into())];
+        if !self.watched() {
+            return self.options();
         }
         if self.scene + 1 < self.chapter.scenes.len() {
             self.scene += 1;
@@ -315,6 +417,12 @@ impl<'a> Game<'a> {
         ];
         lines.iter().map(|l| Out::System(l.to_string())).collect()
     }
+}
+
+/// An ask's options in display order: a fixed shuffle seeded by the beat id.
+pub(crate) fn ask_choices<'a>(step: &Step<'a>) -> Vec<&'a PickOption> {
+    let Some(ask) = step.ask else { return Vec::new() };
+    witness_retell::display_order(step.id, ask.options.len()).into_iter().map(|i| &ask.options[i]).collect()
 }
 
 /// `The child` becomes `the child`, for use mid-sentence.

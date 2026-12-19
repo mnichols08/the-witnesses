@@ -553,7 +553,7 @@ function drawFlame(ctx, t, { x, y }) {
     ctx.fillRect(x - 34, y + dy - 34, 68, 68);
   }
   if (art.sword_0) {
-    blitCentered(ctx, `sword_${Math.floor(t * 10) % 8}`, x, y, fitHeight('sword_0', 96));
+    blitCentered(ctx, `sword_${Math.floor(t * 10) % 8}`, x, y, fit('sword_0', 120));
     return;
   }
   ctx.save();
@@ -843,5 +843,44 @@ function drawVisionAt(ctx, t, has, cx, cy, r) {
     ctx.fillStyle = 'rgba(255,230,180,0.12)';
     ctx.fillRect(cx - r, cy - r, r * 2, r * 2);
   }
+  ctx.restore();
+}
+
+/** A remembered detail waiting to be picked up: a small glowing light. */
+export function drawMote(ctx, mote, t) {
+  const y = mote.y + Math.sin(t * 2.4 + mote.number) * 4;
+  const pulse = 0.75 + Math.sin(t * 4 + mote.number) * 0.25;
+  const g = ctx.createRadialGradient(mote.x, y, 1, mote.x, y, 22);
+  g.addColorStop(0, `rgba(255, 244, 200, ${0.95 * pulse})`);
+  g.addColorStop(0.35, `rgba(255, 200, 90, ${0.55 * pulse})`);
+  g.addColorStop(1, 'rgba(255, 200, 90, 0)');
+  ctx.fillStyle = g;
+  ctx.fillRect(mote.x - 22, y - 22, 44, 44);
+  ctx.fillStyle = 'rgba(255, 255, 240, 0.95)';
+  ctx.beginPath();
+  ctx.arc(mote.x, y, 3.2, 0, TAU);
+  ctx.fill();
+}
+
+/** Marks where the next beat wants the player to go. */
+export function drawMarker(ctx, point, t) {
+  const r = 26 + Math.sin(t * 3) * 4;
+  ctx.save();
+  ctx.strokeStyle = 'rgba(255, 230, 160, 0.85)';
+  ctx.lineWidth = 2.5;
+  ctx.setLineDash([6, 6]);
+  ctx.lineDashOffset = -t * 20;
+  ctx.beginPath();
+  ctx.ellipse(point.x, point.y + 18, r, r * 0.45, 0, 0, TAU);
+  ctx.stroke();
+  ctx.setLineDash([]);
+  const bob = Math.sin(t * 4) * 4;
+  ctx.fillStyle = 'rgba(255, 230, 160, 0.95)';
+  ctx.beginPath();
+  ctx.moveTo(point.x, point.y - 34 + bob);
+  ctx.lineTo(point.x - 8, point.y - 48 + bob);
+  ctx.lineTo(point.x + 8, point.y - 48 + bob);
+  ctx.closePath();
+  ctx.fill();
   ctx.restore();
 }

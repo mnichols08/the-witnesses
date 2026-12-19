@@ -57,6 +57,100 @@ marks = [
 ]
 
 # ---------------------------------------------------------------------------
+
+[[scenes.beats]]
+id = "ft-open"
+when = "watch"
+hint = "Listen to the old woman."
+lines = ["ft-1-1", "ft-1-2"]
+
+[[scenes.beats]]
+id = "ft-day1"
+when = "ask"
+lines = ["ft-1-3", "ft-1-4"]
+ask = { prompt = "Darkness is upon the deep. What does God make first?", options = [
+  { text = "Light", correct = true, line = "ft-1-3", picture = "vision_light" },
+  { text = "The sun", picture = "vision_lights" },
+  { text = "Dry land", picture = "vision_land" },
+  { text = "Living creatures", picture = "vision_creatures" },
+] }
+
+[[scenes.beats]]
+id = "ft-day2"
+when = "ask"
+lines = ["ft-1-6"]
+ask = { prompt = "What comes on the second day?", options = [
+  { text = "A firmament dividing the waters", correct = true, line = "ft-1-6", picture = "vision_firmament" },
+  { text = "The stars", picture = "vision_lights" },
+  { text = "Fruit trees", picture = "vision_plants" },
+] }
+
+[[scenes.beats]]
+id = "ft-day3"
+when = "ask"
+lines = ["ft-1-9"]
+ask = { prompt = "What comes on the third day?", options = [
+  { text = "Dry land, grass, and fruit trees", correct = true, line = "ft-1-9", picture = "vision_plants" },
+  { text = "Birds of the air", picture = "vision_creatures" },
+  { text = "The moon", picture = "vision_lights" },
+] }
+
+[[scenes.beats]]
+id = "ft-day4"
+when = "ask"
+lines = ["ft-1-14"]
+ask = { prompt = "Light came on the first day. What comes on the fourth?", options = [
+  { text = "The greater and lesser lights, and the stars", correct = true, line = "ft-1-14", picture = "vision_lights" },
+  { text = "Cattle and beasts", picture = "vision_beasts" },
+  { text = "The firmament", picture = "vision_firmament" },
+] }
+
+[[scenes.beats]]
+id = "ft-day5"
+when = "ask"
+lines = ["ft-1-20"]
+ask = { prompt = "What comes on the fifth day?", options = [
+  { text = "Creatures of the waters, and birds", correct = true, line = "ft-1-20", picture = "vision_creatures" },
+  { text = "Cattle and beasts", picture = "vision_beasts" },
+  { text = "Grass and herbs", picture = "vision_plants" },
+] }
+
+[[scenes.beats]]
+id = "ft-day6"
+when = "ask"
+lines = ["ft-1-24"]
+ask = { prompt = "What comes on the sixth day?", options = [
+  { text = "Cattle, creeping things, and beasts of the earth", correct = true, line = "ft-1-24", picture = "vision_beasts" },
+  { text = "Fish and great whales", picture = "vision_creatures" },
+  { text = "The sun and the moon", picture = "vision_lights" },
+] }
+
+[[scenes.beats]]
+id = "ft-man"
+when = "watch"
+hint = "Listen."
+lines = ["ft-1-26", "ft-1-27", "ft-1-28"]
+
+[[scenes.beats]]
+id = "ft-food"
+when = "ask"
+lines = ["ft-1-30", "ft-1-31"]
+ask = { prompt = "What does God give every beast for food?", options = [
+  { text = "Every green herb", correct = true, line = "ft-1-30" },
+  { text = "Other beasts" },
+  { text = "The fish of the sea" },
+] }
+
+[[scenes.beats]]
+id = "ft-day7"
+when = "ask"
+lines = ["ft-2-1"]
+ask = { prompt = "What happens on the seventh day?", options = [
+  { text = "God rests from all his work", correct = true, line = "ft-2-1" },
+  { text = "God makes the moon" },
+  { text = "God makes the sea" },
+] }
+
 [[scenes]]
 id = "garden-planted"
 title = "The garden planted"
@@ -80,6 +174,45 @@ marks = [
 ]
 
 # ---------------------------------------------------------------------------
+
+[[scenes.beats]]
+id = "gp-open"
+when = "watch"
+hint = "Listen to the old woman."
+lines = ["gp-2-4"]
+
+[[scenes.beats]]
+id = "gp-dust"
+when = "ask"
+lines = ["gp-2-7"]
+ask = { prompt = "What does the LORD God form the man from?", options = [
+  { text = "The dust of the ground", correct = true, line = "gp-2-7" },
+  { text = "Clay from the riverbank" },
+  { text = "A branch of a tree" },
+] }
+
+[[scenes.beats]]
+id = "gp-garden"
+when = "watch"
+hint = "Listen."
+lines = ["gp-2-8", "gp-2-9"]
+
+[[scenes.beats]]
+id = "gp-rivers"
+when = "ask"
+lines = ["gp-2-10"]
+ask = { prompt = "A river goes out of Eden and parts. Into how many heads?", options = [
+  { text = "Four", correct = true, line = "gp-2-10", picture = "vision_rivers" },
+  { text = "Two" },
+  { text = "Seven" },
+] }
+
+[[scenes.beats]]
+id = "gp-command"
+when = "watch"
+hint = "Listen."
+lines = ["gp-2-15", "gp-2-16", "gp-turn"]
+
 [[scenes]]
 id = "naming"
 title = "The naming"
@@ -123,6 +256,19 @@ marks = [
 ]
 
 # ---------------------------------------------------------------------------
+
+[[scenes.beats]]
+id = "nm-near"
+when = "near man"
+hint = "Walk to the man."
+lines = ["nm-2-18", "nm-2-19"]
+
+[[scenes.beats]]
+id = "nm-names"
+when = "watch"
+hint = "Watch the beasts."
+lines = ["nm-walk", "nm-2-20"]
+
 [[scenes]]
 id = "deep-sleep"
 title = "The deep sleep"
@@ -145,6 +291,19 @@ marks = [
 ]
 
 # ---------------------------------------------------------------------------
+
+[[scenes.beats]]
+id = "ds-sleep"
+when = "rest"
+hint = "Lie down and rest."
+lines = ["ds-2-21", "ds-2-22"]
+
+[[scenes.beats]]
+id = "ds-wake"
+when = "watch"
+hint = "Watch."
+lines = ["ds-2-23", "ds-2-24", "ds-2-25"]
+
 [[scenes]]
 id = "serpent"
 title = "The serpent"
@@ -165,6 +324,19 @@ marks = [
 ]
 
 # ---------------------------------------------------------------------------
+
+[[scenes.beats]]
+id = "sp-near"
+when = "near woman"
+hint = "Creep closer to the woman."
+lines = ["sp-3-1", "sp-3-2", "sp-3-4"]
+
+[[scenes.beats]]
+id = "sp-ate"
+when = "watch"
+hint = "Watch."
+lines = ["sp-3-6", "sp-3-7"]
+
 [[scenes]]
 id = "cool-of-day"
 title = "The cool of the day"
@@ -192,6 +364,25 @@ marks = [
 ]
 
 # ---------------------------------------------------------------------------
+
+[[scenes.beats]]
+id = "cd-still"
+when = "rest"
+hint = "Lie still in the grass."
+lines = ["cd-3-8", "cd-3-9", "cd-3-10", "cd-3-11", "cd-3-12", "cd-3-13"]
+
+[[scenes.beats]]
+id = "cd-words"
+when = "watch"
+hint = "Keep listening."
+lines = ["cd-3-14", "cd-3-16", "cd-3-17"]
+
+[[scenes.beats]]
+id = "cd-skins"
+when = "watch"
+hint = "Keep listening."
+lines = ["cd-3-20", "cd-3-21"]
+
 [[scenes]]
 id = "gate"
 title = "The gate"
@@ -209,6 +400,18 @@ marks = [
   { id = "m-sword", label = "Cherubims and a flaming sword at the east", line = "gt-3-24" },
 ]
 
+[[scenes.beats]]
+id = "gt-follow"
+when = "near man"
+hint = "Follow the man."
+lines = ["gt-3-22", "gt-3-23", "gt-walk"]
+
+[[scenes.beats]]
+id = "gt-east"
+when = "near east"
+hint = "Walk to the east edge of the garden."
+lines = ["gt-3-24", "gt-night"]
+
 # ---------------------------------------------------------------------------
 [retell]
 teller = "The old woman"
@@ -223,12 +426,12 @@ kind = "order"
 prompt = "Put the days of making in order."
 hint = "What came on the very first day, before anything else could be seen?"
 items = [
-  { text = "Light, divided from darkness", line = "ft-1-3" },
-  { text = "A firmament dividing the waters", line = "ft-1-6" },
-  { text = "Dry land, grass, and fruit trees", line = "ft-1-9" },
-  { text = "The greater and lesser lights, and the stars", line = "ft-1-14" },
-  { text = "Creatures of the waters, and birds", line = "ft-1-20" },
-  { text = "Cattle, creeping things, and beasts of the earth", line = "ft-1-24" },
+  { text = "Light, divided from darkness", line = "ft-1-3" , picture = "vision_light" },
+  { text = "A firmament dividing the waters", line = "ft-1-6" , picture = "vision_firmament" },
+  { text = "Dry land, grass, and fruit trees", line = "ft-1-9" , picture = "vision_plants" },
+  { text = "The greater and lesser lights, and the stars", line = "ft-1-14" , picture = "vision_lights" },
+  { text = "Creatures of the waters, and birds", line = "ft-1-20" , picture = "vision_creatures" },
+  { text = "Cattle, creeping things, and beasts of the earth", line = "ft-1-24" , picture = "vision_beasts" },
 ]
 
 [[retell.cards]]

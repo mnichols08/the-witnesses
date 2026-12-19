@@ -7,7 +7,8 @@ mod reference;
 mod validate;
 
 pub use model::{
-    Card, CardKind, Chapter, Layer, Line, LineAt, Mark, OrderItem, PickOption, Place, Retell, Scene, Task, Word,
+    Ask, Beat, Card, CardKind, Chapter, Layer, Line, LineAt, Mark, OrderItem, PickOption, Place, Retell, Scene, Step,
+    Task, Trigger, Word,
 };
 pub use reference::{RefError, Reference, Verse, VerseSource};
 pub use validate::{validate, Finding, Report, Severity};

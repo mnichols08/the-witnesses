@@ -27,6 +27,22 @@ npm test                                   # the web client's own tests
 
 Every push to `main` runs the tests and accuracy checks, then deploys to GitHub Pages.
 
+## How it plays
+
+The scene takes the whole screen. Story lines appear one at a time as captions, and the full text is always in the **Scroll**. The story waits for the player: each scene's event is split into **beats**, and each beat has a trigger in the chapter file:
+
+| Trigger | The player |
+| --- | --- |
+| `watch` | taps Watch or Listen |
+| `rest` | lies down (Rest) |
+| `near <actor or spot>` | walks the lion close to someone or somewhere; a marker shows where |
+| `go <place>` | walks into a place in the garden |
+| `ask` | guesses what the text says next, from pictures, before hearing it |
+
+After each beat, small lights appear for details worth remembering; tapping one keeps it for the campfire. The checker makes sure beats cover every event line exactly once and in order, and that every guess's right answer cites the text.
+
+On a phone held upright, the camera follows the lion so the figures stay large.
+
 ## How accuracy is enforced
 
 Every line of a chapter is in one of three layers:
@@ -67,6 +83,8 @@ Every crate except `witness-cli` does no file or OS access, so they compile to w
 ## Art rules
 
 The browser client draws everything in code. It follows the design rules: God is never shown (the voice in the cool of the day is wind and light), cherubims are light, and people are faceless silhouettes seen from a distance. Visual cues live in `web/src/cues.js`, keyed by chapter line ids, so the words always come from the checked chapter file.
+
+Sound effects live in `web/assets/sound/`, prepared by `tools/prepare_sound.py` (even loudness, seamless loops); which story line plays which sound is in `web/src/sounds.js`. God's voice is never voiced: in the cool of the day it is only wind.
 
 Painted art lives in `web/assets/`, listed in `manifest.json`; any image that is missing falls back to shapes drawn in code. `tools/prepare_art.py` keys out the magenta background of generated sprites, slices sprite sheets into frames, and writes the manifest. The prompts used are in `art/PROMPTS.md`.
 

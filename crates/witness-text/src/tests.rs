@@ -61,12 +61,12 @@ fn plays_through_a_chapter() {
     assert!(system_text(&game.start()).contains("Warm grass."));
     assert!(system_text(&game.input("go river")).contains("Cold water."));
     assert!(system_text(&game.input("do drink")).contains("You drink."));
-    assert!(system_text(&game.input("next")).contains("watch` first"));
+    assert!(system_text(&game.input("next")).contains("Type `watch`"));
     assert!(system_text(&game.input("watch")).contains("In the beginning."));
     assert!(system_text(&game.input("mark 1")).contains("You will remember"));
     assert!(system_text(&game.input("next")).contains("The gate"));
     let out = game.input("next");
-    assert!(system_text(&out).contains("watch` first"));
+    assert!(system_text(&out).contains("Type `watch`"));
     game.input("watch");
     let out = game.input("next");
     assert!(system_text(&out).contains("What came first?"));
@@ -132,4 +132,88 @@ fn view_tracks_scene_marks_and_cards() {
     let card = v.card.unwrap();
     assert_eq!((card.number, card.count, card.order), (1, 1, false));
     assert_eq!(card.choices.len(), 2);
+}
+
+const BEATS: &str = r#"
+id = "b"
+number = 1
+title = "Beats"
+witness = "A lion"
+passages = ["Genesis 1:1"]
+translation = "TEST"
+
+[[scenes]]
+id = "s"
+title = "Scene"
+places = [{ id = "river", name = "The river", lines = [{ id = "p1", layer = "daily_life", text = "Water." }] }]
+tasks = [{ id = "t", verb = "rest", lines = [{ id = "t1", layer = "daily_life", text = "You lie down." }] }]
+event = [
+  { id = "e1", layer = "retelling", ref = "Genesis 1:1", text = "One." },
+  { id = "e2", layer = "retelling", ref = "Genesis 1:1", text = "Two." },
+  { id = "e3", layer = "retelling", ref = "Genesis 1:1", text = "Three." },
+  { id = "e4", layer = "retelling", ref = "Genesis 1:1", text = "Four." },
+]
+marks = [{ id = "m3", label = "Three", line = "e3" }]
+
+[[scenes.beats]]
+id = "b-near"
+when = "near man"
+hint = "Walk to the man."
+lines = ["e1"]
+
+[[scenes.beats]]
+id = "b-go"
+when = "go river"
+lines = ["e2"]
+
+[[scenes.beats]]
+id = "b-rest"
+when = "rest"
+lines = ["e3"]
+
+[[scenes.beats]]
+id = "b-ask"
+when = "ask"
+lines = ["e4"]
+ask = { prompt = "What comes next?", options = [{ text = "Four", correct = true, line = "e4" }, { text = "Five" }] }
+
+[retell]
+teller = "Old woman"
+listener = "Child"
+
+[[retell.cards]]
+id = "c1"
+prompt = "Q?"
+hint = "H."
+kind = "pick"
+options = [{ text = "One", correct = true, line = "e1" }, { text = "Zero" }]
+"#;
+
+#[test]
+fn beats_wait_for_their_triggers() {
+    let chapter = Chapter::from_toml(BEATS).unwrap();
+    let mut game = Game::new(&chapter);
+    assert!(system_text(&game.start()).contains("Walk to the man."));
+    let next = game.view().scene.unwrap().next.unwrap();
+    assert_eq!((next.kind, next.target.as_deref()), ("near", Some("man")));
+
+    // The wrong action does nothing; the right one plays the beat.
+    assert!(!system_text(&game.input("watch")).contains("One."));
+    assert!(system_text(&game.input("near woman")).contains("Nothing happens"));
+    assert!(system_text(&game.input("near man")).contains("One."));
+
+    assert!(system_text(&game.input("go river")).contains("Two."));
+    assert!(system_text(&game.input("mark 1")).contains("not seen"));
+    let out = system_text(&game.input("do rest"));
+    assert!(out.contains("You lie down.") && out.contains("Three."));
+    assert!(system_text(&game.input("mark 1")).contains("You will remember"));
+
+    let ask = game.view().scene.unwrap().next.unwrap().ask.unwrap();
+    assert_eq!(ask.choices.len(), 2);
+    let wrong = ask.choices.iter().position(|c| c.text == "Five").unwrap() + 1;
+    let out = system_text(&game.input(&wrong.to_string()));
+    assert!(out.contains("Not quite") && out.contains("Four."));
+    let scene = game.view().scene.unwrap();
+    assert!(scene.watched && scene.next.is_none());
+    assert!(system_text(&game.input("next")).contains("Q?"));
 }

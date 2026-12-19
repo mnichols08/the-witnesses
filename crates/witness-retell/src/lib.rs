@@ -39,6 +39,15 @@ impl<'a> CardRound<'a> {
         self.shown.iter().map(|&i| texts[i]).collect()
     }
 
+    /// Optional picture names, in the same order as `choices`.
+    pub fn pictures(&self) -> Vec<Option<&'a str>> {
+        let pics: Vec<Option<&str>> = match &self.card.kind {
+            CardKind::Pick { options } => options.iter().map(|o| o.picture.as_deref()).collect(),
+            CardKind::Order { items } => items.iter().map(|i| i.picture.as_deref()).collect(),
+        };
+        self.shown.iter().map(|&i| pics[i]).collect()
+    }
+
     pub fn is_order(&self) -> bool {
         matches!(self.card.kind, CardKind::Order { .. })
     }
@@ -130,6 +139,7 @@ mod tests {
             text: text.into(),
             correct,
             line: correct.then(|| "l-fig".to_string()),
+            picture: None,
         };
         Card {
             id: "what-sewn".into(),
@@ -140,7 +150,7 @@ mod tests {
     }
 
     fn order_card() -> Card {
-        let item = |t: &str| OrderItem { text: t.into(), line: format!("l-{t}") };
+        let item = |t: &str| OrderItem { text: t.into(), line: format!("l-{t}"), picture: None };
         Card {
             id: "events".into(),
             prompt: "Put these in order.".into(),

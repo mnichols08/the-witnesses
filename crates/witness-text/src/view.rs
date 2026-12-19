@@ -4,7 +4,7 @@
 
 use serde::Serialize;
 
-use crate::{Game, Phase};
+use crate::{ask_choices, Game, Phase};
 
 #[derive(Debug, Clone, PartialEq, Serialize)]
 pub struct View {
@@ -27,10 +27,36 @@ pub struct SceneView {
     pub places: Vec<PlaceView>,
     /// Verbs for `do`.
     pub tasks: Vec<String>,
-    /// True once the event has been watched, or when there is none.
+    /// True once every moment of the scene has played.
     pub watched: bool,
-    /// Shown only after watching.
+    /// What sets off the next moment, until the scene is watched.
+    pub next: Option<NextView>,
+    /// Details whose line has been shown, so they can be marked.
     pub marks: Vec<MarkView>,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize)]
+pub struct NextView {
+    pub id: String,
+    /// `watch`, `rest`, `ask`, `near` or `go`.
+    pub kind: &'static str,
+    /// For `near` and `go`: the actor, spot or place id.
+    pub target: Option<String>,
+    pub hint: Option<String>,
+    pub ask: Option<AskView>,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize)]
+pub struct AskView {
+    pub prompt: String,
+    /// In display order; answer with a 1-based number.
+    pub choices: Vec<ChoiceView>,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize)]
+pub struct ChoiceView {
+    pub text: String,
+    pub picture: Option<String>,
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize)]
@@ -56,6 +82,8 @@ pub struct CardView {
     pub prompt: String,
     /// In display order; answer with 1-based numbers.
     pub choices: Vec<String>,
+    /// Optional picture names, in the same order as `choices`.
+    pub pictures: Vec<Option<String>>,
     /// True when the answer is every number in order.
     pub order: bool,
 }
@@ -72,6 +100,7 @@ impl Game<'_> {
                     count: self.chapter.retell.cards.len(),
                     prompt: round.card.prompt.clone(),
                     choices: round.choices().iter().map(|c| c.to_string()).collect(),
+                    pictures: round.pictures().iter().map(|p| p.map(str::to_string)).collect(),
                     order: round.is_order(),
                 }),
             ),
@@ -83,16 +112,26 @@ impl Game<'_> {
 
     fn scene_view(&self) -> SceneView {
         let scene = &self.chapter.scenes[self.scene];
-        let marks = if self.watched {
-            scene
-                .marks
-                .iter()
-                .enumerate()
-                .map(|(i, m)| MarkView { number: i + 1, label: m.label.clone(), marked: self.marked.contains(&m.line) })
-                .collect()
-        } else {
-            Vec::new()
-        };
+        let marks = scene
+            .marks
+            .iter()
+            .enumerate()
+            .filter(|(_, m)| self.shown.contains(&m.line))
+            .map(|(i, m)| MarkView { number: i + 1, label: m.label.clone(), marked: self.marked.contains(&m.line) })
+            .collect();
+        let next = self.next_step().map(|step| NextView {
+            id: step.id.to_string(),
+            kind: step.trigger.kind(),
+            target: step.trigger.target().map(str::to_string),
+            hint: step.hint.map(str::to_string),
+            ask: step.ask.map(|ask| AskView {
+                prompt: ask.prompt.clone(),
+                choices: ask_choices(&step)
+                    .into_iter()
+                    .map(|o| ChoiceView { text: o.text.clone(), picture: o.picture.clone() })
+                    .collect(),
+            }),
+        });
         SceneView {
             id: scene.id.clone(),
             title: scene.title.clone(),
@@ -101,7 +140,8 @@ impl Game<'_> {
             place: self.place.map(|i| scene.places[i].id.clone()),
             places: scene.places.iter().map(|p| PlaceView { id: p.id.clone(), name: p.name.clone() }).collect(),
             tasks: scene.tasks.iter().map(|t| t.verb.clone()).collect(),
-            watched: self.watched,
+            watched: self.watched(),
+            next,
             marks,
         }
     }

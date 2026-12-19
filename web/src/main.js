@@ -97,10 +97,10 @@ function enterScene(outputs) {
 }
 
 function spawnAnimals(amount) {
-  const counts = { many: [5, 4, 6], few: [2, 2, 3] }[amount] ?? [0, 0, 0];
+  const counts = { many: [4, 3, 2, 2, 6], few: [2, 2, 1, 1, 3] }[amount] ?? [0, 0, 0, 0, 0];
   const rand = rng(42);
   s.animals = [];
-  const kinds = ['cow', 'lamb', 'bird'];
+  const kinds = ['cow', 'lamb', 'goat', 'deer', 'bird'];
   kinds.forEach((kind, k) => {
     for (let i = 0; i < counts[k]; i++) {
       const x = 640 + rand() * 280;
@@ -307,7 +307,12 @@ function update(dt, now) {
   if (now > lion.poseUntil) lion.pose = 'walk';
 
   checkRegion();
-  for (const a of s.actors) Object.assign(a, stepToward(a, a.goal, 60, dt));
+  for (const a of s.actors) {
+    const p = stepToward(a, a.goal, 60, dt);
+    a.moving = p.x !== a.x || p.y !== a.y;
+    if (p.x !== a.x) a.facing = Math.sign(p.x - a.x);
+    Object.assign(a, p);
+  }
   updateAnimals(dt);
 }
 
@@ -335,6 +340,7 @@ function updateAnimals(dt) {
         ? { x: 100 + r() * 760, y: 150 + r() * 300 }
         : { x: 660 + r() * 270, y: 400 + r() * 170 };
       a.wait = 3 + r() * 5;
+      a.rest = ['stand', 'graze', 'down'][Math.floor(r() * 3)];
     }
     const speed = a.kind === 'bird' ? 90 : 22;
     const p = stepToward(a, a.goal, speed, dt);

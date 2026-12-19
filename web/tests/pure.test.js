@@ -65,10 +65,11 @@ test('scene state follows the story', () => {
   assert.equal(sceneState('nope').mode, 'blank');
 });
 
-test('every art file the client loads exists', async () => {
-  const { existsSync } = await import('node:fs');
-  const { ART_NAMES } = await import('../src/assets.js');
-  for (const name of ART_NAMES) {
-    assert.ok(existsSync(new URL(`../assets/${name}.png`, import.meta.url)), `${name}.png`);
+test('every art file in the manifest exists', () => {
+  const dir = new URL('../assets/', import.meta.url);
+  const manifest = JSON.parse(readFileSync(new URL('manifest.json', dir), 'utf8'));
+  assert.ok(Object.keys(manifest).length > 0);
+  for (const file of Object.values(manifest)) {
+    assert.ok(readFileSync(new URL(file, dir)).length > 0, file);
   }
 });

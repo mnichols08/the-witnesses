@@ -29,6 +29,31 @@ const GROUND = {
   night: ['#33453a', '#1f2c26'],
 };
 
+/** Draws a named image standing on (x, y), scaled by k. Returns false if missing. */
+function blit(ctx, name, x, y, k, flip = false, alpha = 1) {
+  const img = art[name];
+  if (!img) return false;
+  const w = img.width * k;
+  const h = img.height * k;
+  ctx.save();
+  ctx.globalAlpha = alpha;
+  ctx.translate(x, y);
+  if (flip) ctx.scale(-1, 1);
+  ctx.drawImage(img, -w / 2, -h, w, h);
+  ctx.restore();
+  return true;
+}
+
+/** Scale that makes `name` the given width in world units. */
+function fit(name, width) {
+  return art[name] ? width / art[name].width : 0;
+}
+
+/** Scale that makes `name` the given height in world units. */
+function fitHeight(name, height) {
+  return art[name] ? height / art[name].height : 0;
+}
+
 // ---------------------------------------------------------------- garden
 
 export function drawGarden(ctx, t, state) {
@@ -43,19 +68,40 @@ export function drawGarden(ctx, t, state) {
   drawMeadow(ctx);
   drawRiver(ctx, t);
   drawClearing(ctx);
+  drawDetails(ctx);
 }
+
+const DETAILS = [
+  ['flowers_0', 700, 450, 30], ['flowers_1', 765, 545, 30], ['flowers_2', 875, 470, 30],
+  ['flowers_0', 905, 565, 28], ['flowers_2', 690, 570, 28], ['flowers_1', 410, 560, 26],
+  ['tuft_0', 385, 205, 26], ['tuft_1', 430, 470, 26], ['tuft_2', 605, 520, 26],
+  ['tuft_0', 255, 575, 24], ['tuft_2', 565, 190, 24], ['tuft_1', 830, 330, 26],
+  ['stones_0', 205, 116, 30], ['stones_1', 545, 120, 28], ['stones_0', 660, 114, 26],
+  ['reeds_small', 385, 110, 20], ['reeds_small', 255, 106, 18],
+];
+
+function drawDetails(ctx) {
+  for (const [name, x, y, w] of DETAILS) blit(ctx, name, x, y, fit(name, w));
+}
+
+const ORCHARD = [
+  { name: 'orchard_tree', w: 84 },
+  { name: 'orchard_fig', w: 88 },
+  { name: 'orchard_gold', w: 60 },
+];
 
 /** Trees and reeds, as sprites to sort with the creatures by depth. */
 export function scenery(state) {
   const items = [];
   for (let row = 0; row < 4; row++) {
     for (let col = 0; col < 3; col++) {
-      items.push({ kind: 'orchard_tree', x: 60 + col * 95 + (row % 2) * 40, y: 235 + row * 100, w: 84, flip: (row + col) % 2 === 1 });
+      const kind = ORCHARD[(row * 3 + col) % ORCHARD.length];
+      items.push({ kind: kind.name, x: 60 + col * 95 + (row % 2) * 40, y: 235 + row * 100, w: kind.w, flip: (row + col) % 2 === 1 });
     }
   }
   // The two trees in the midst of the garden (Genesis 2:9), apart from the rest.
   items.push({ kind: 'tree_of_life', x: 478, y: 350, w: 98 });
-  items.push({ kind: 'tree_of_knowledge', x: 566, y: 362, w: 92 });
+  items.push({ kind: 'tree_of_knowledge', x: 566, y: 362, w: 72 });
   for (const x of [120, 300, 470, 610]) items.push({ kind: 'reeds', x, y: 104, w: 26 });
   if (state.eastTrees) {
     for (const [x, y] of [[700, 205], [760, 225], [830, 215], [720, 295], [860, 285], [800, 345]]) {
@@ -72,6 +118,8 @@ export function drawScenery(ctx, item, t) {
     if (item.kind === 'reeds') return;
     const colors = {
       orchard_tree: ['#4f8a3c', '#d9534f'],
+      orchard_fig: ['#4f8a3c', '#6b4a6b'],
+      orchard_gold: ['#5a9447', '#e8b04b'],
       tree_of_life: ['#5f9e45', '#e8c45a'],
       tree_of_knowledge: ['#3f6b47', '#c9654a'],
       shade_tree: ['#4a7f3a', null],
@@ -215,6 +263,15 @@ export function drawLightOverlay(ctx, light) {
 /** The lion. `pose` is walk, rest, drink or roar. */
 export function drawLion(ctx, lion, t) {
   const { x, y, facing = 1, pose = 'walk', moving } = lion;
+  if (art.lion_idle) {
+    let frame = 'lion_idle';
+    if (pose === 'rest') frame = 'lion_rest';
+    else if (pose === 'drink') frame = `lion_drink_${Math.floor(t * 2) % 2}`;
+    else if (moving) frame = `lion_walk_${Math.floor(t * 12) % 10}`;
+    blit(ctx, frame, x, y + 14, fit('lion_idle', 56), facing < 0);
+    if (pose === 'roar') drawRoar(ctx, x, y, facing, t);
+    return;
+  }
   ctx.save();
   ctx.translate(x, y);
   ctx.scale(facing, 1);
@@ -263,18 +320,22 @@ export function drawLion(ctx, lion, t) {
   ctx.fill();
   ctx.restore();
 
-  if (pose === 'roar') {
-    ctx.strokeStyle = 'rgba(255,255,255,0.6)';
-    ctx.lineWidth = 2;
-    for (let i = 0; i < 3; i++) {
-      const r = 20 + ((t * 60 + i * 18) % 54);
-      ctx.globalAlpha = 1 - r / 74;
-      ctx.beginPath();
-      ctx.arc(x + facing * 26, y - 12, r, -0.6, 0.6);
-      ctx.stroke();
-    }
-    ctx.globalAlpha = 1;
+  if (pose === 'roar') drawRoar(ctx, x, y, facing, t);
+}
+
+function drawRoar(ctx, x, y, facing, t) {
+  ctx.save();
+  ctx.strokeStyle = 'rgba(255,255,255,0.6)';
+  ctx.lineWidth = 2;
+  for (let i = 0; i < 3; i++) {
+    const r = 20 + ((t * 60 + i * 18) % 54);
+    ctx.globalAlpha = 1 - r / 74;
+    ctx.beginPath();
+    if (facing < 0) ctx.arc(x - 26, y - 14, r, Math.PI - 0.6, Math.PI + 0.6);
+    else ctx.arc(x + 26, y - 14, r, -0.6, 0.6);
+    ctx.stroke();
   }
+  ctx.restore();
 }
 
 function drawLionHead(ctx, x, y) {
@@ -292,7 +353,24 @@ function drawLionHead(ctx, x, y) {
   ctx.fill();
 }
 
+// Width of each animal's standing frame, in world units.
+const ANIMAL_WIDTH = { cow: 56, lamb: 32, goat: 36, deer: 42, bird: 16 };
+const WALK_FRAMES = { cow: 2, lamb: 2, goat: 2, deer: 6 };
+
+function animalFrame(a, t) {
+  if (a.kind === 'bird') return a.moving ? `bird_fly_${Math.floor(t * 8 + a.seed) % 2}` : a.seed % 2 ? 'bird_peck' : 'bird_perch';
+  if (a.moving) return `${a.kind}_walk_${Math.floor(t * (a.kind === 'deer' ? 8 : 4) + a.seed) % WALK_FRAMES[a.kind]}`;
+  if (a.rest === 'down') return a.kind === 'lamb' ? 'lamb_lie' : a.kind === 'deer' ? 'deer_lie' : `${a.kind}_graze`;
+  return a.rest === 'graze' && a.kind !== 'lamb' ? `${a.kind}_graze` : `${a.kind}_stand`;
+}
+
 export function drawAnimal(ctx, a, t) {
+  const stand = a.kind === 'bird' ? 'bird_perch' : `${a.kind}_stand`;
+  if (art[stand]) {
+    blit(ctx, animalFrame(a, t), a.x, a.y + 10, fit(stand, ANIMAL_WIDTH[a.kind] ?? 30), (a.facing ?? 1) < 0);
+    return;
+  }
+  if (a.kind === 'deer' || a.kind === 'goat') a = { ...a, kind: 'lamb' };
   const bob = a.moving ? Math.sin(t * 9 + a.seed) * 1 : 0;
   ctx.save();
   ctx.translate(a.x, a.y);
@@ -335,6 +413,16 @@ export function drawAnimal(ctx, a, t) {
 
 /** A faceless figure seen from a distance. */
 export function drawPerson(ctx, p, t) {
+  const who = p.id === 'woman' ? 'woman' : 'man';
+  const dress = p.tint === 'fig' || p.tint === 'skins' ? p.tint : 'base';
+  const stand = `person_${who}_${dress}_stand`;
+  if (art[stand]) {
+    let pose = 'stand';
+    if (p.pose === 'lying') pose = 'lie';
+    else if (p.moving) pose = `walk_${Math.floor(t * 4) % 2}`;
+    blit(ctx, `person_${who}_${dress}_${pose}`, p.x, p.y + 22, fitHeight(stand, who === 'man' ? 50 : 46), (p.facing ?? 1) < 0, p.alpha ?? 1);
+    return;
+  }
   const alpha = p.alpha ?? 0.9;
   ctx.save();
   ctx.globalAlpha = alpha;
@@ -398,7 +486,13 @@ export function drawEffects(ctx, t, effects, actors) {
   if (effects.flame) drawFlame(ctx, t, effects.flame);
 }
 
+/** Genesis does not describe the serpent's form before 3:14, so only the grass moves. */
 function drawSerpent(ctx, t, { x, y }) {
+  const frame = `serpent_trail_${Math.floor(t * 4) % 4}`;
+  if (art[frame]) {
+    blit(ctx, frame, x - 20, y + 44, fit('serpent_trail_0', 64));
+    return;
+  }
   ctx.strokeStyle = '#5a6b2a';
   ctx.lineWidth = 5;
   ctx.lineCap = 'round';
@@ -462,6 +556,17 @@ const STARS = Array.from({ length: 70 }, (_, i) => ({
 }));
 
 export function drawCampfire(ctx, t, state) {
+  if (art.camp_background) {
+    ctx.drawImage(art.camp_background, 0, 0, WORLD.width, WORLD.height);
+    ctx.fillStyle = 'rgba(5, 8, 20, 0.25)';
+    ctx.fillRect(0, 0, WORLD.width, WORLD.height);
+    drawVision(ctx, t, state.sky ?? [], 480, 175, 140);
+    drawFireGlow(ctx, t, 480, 455);
+    blit(ctx, `fire_${Math.floor(t * 8) % 4}`, 480, 475, fit('fire_0', 92));
+    blit(ctx, 'old_woman', 380, 590, fitHeight('old_woman', 150));
+    blit(ctx, 'child', 590, 590, fitHeight('child', 104));
+    return;
+  }
   const sky = ctx.createLinearGradient(0, 0, 0, WORLD.height);
   sky.addColorStop(0, '#0c1224');
   sky.addColorStop(0.7, '#1c2238');
@@ -485,10 +590,19 @@ export function drawCampfire(ctx, t, state) {
     ctx.lineTo(x + w, 505);
     ctx.fill();
   }
-  drawVision(ctx, t, state.sky ?? []);
+  drawVision(ctx, t, state.sky ?? [], 480, 230, 175);
   drawFire(ctx, t, 480, 500);
   drawSitting(ctx, 395, 500, 1.0, true);
   drawSitting(ctx, 565, 505, 0.72, false);
+}
+
+function drawFireGlow(ctx, t, x, y) {
+  const r = 220 + Math.sin(t * 6) * 8;
+  const glow = ctx.createRadialGradient(x, y, 10, x, y, r);
+  glow.addColorStop(0, 'rgba(255,160,60,0.35)');
+  glow.addColorStop(1, 'rgba(255,160,60,0)');
+  ctx.fillStyle = glow;
+  ctx.fillRect(x - r, y - r, r * 2, r * 2);
 }
 
 function drawFire(ctx, t, x, y) {
@@ -532,12 +646,19 @@ function drawSitting(ctx, x, y, s, bent) {
 }
 
 /** The picture that forms in the smoke as the old woman speaks. */
-function drawVision(ctx, t, items) {
+function drawVision(ctx, t, items, cx, cy, r) {
   if (!items.length) return;
   const has = (k) => items.includes(k);
-  const cx = 480;
-  const cy = 230;
-  const r = 175;
+  const s = r / 175;
+  ctx.save();
+  ctx.translate(cx, cy);
+  ctx.scale(s, s);
+  ctx.translate(-480, -230);
+  drawVisionAt(ctx, t, has, 480, 230, 175);
+  ctx.restore();
+}
+
+function drawVisionAt(ctx, t, has, cx, cy, r) {
   ctx.save();
   ctx.beginPath();
   ctx.arc(cx, cy, r, 0, TAU);

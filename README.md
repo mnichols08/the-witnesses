@@ -68,9 +68,9 @@ Every crate except `witness-cli` does no file or OS access, so they compile to w
 
 The browser client draws everything in code. It follows the design rules: God is never shown (the voice in the cool of the day is wind and light), cherubims are light, and people are faceless silhouettes seen from a distance. Visual cues live in `web/src/cues.js`, keyed by chapter line ids, so the words always come from the checked chapter file.
 
-Painted art (terrain tiles and trees) lives in `web/assets/`; any image that is missing falls back to shapes drawn in code. `tools/prepare_art.py` keys out the magenta background of generated sprites and resizes them. Prompts for the remaining art are in `art/PROMPTS.md`.
+Painted art lives in `web/assets/`, listed in `manifest.json`; any image that is missing falls back to shapes drawn in code. `tools/prepare_art.py` keys out the magenta background of generated sprites, slices sprite sheets into frames, and writes the manifest. The prompts used are in `art/PROMPTS.md`.
 
-Known issue: the current tree of knowledge sprite has apple-like fruit, but Genesis never names the fruit. It should be regenerated with the prompt in `art/PROMPTS.md`.
+The art follows the text where the text is specific: the tree of knowledge has no apples (Genesis never names the fruit), the serpent is shown only as grass moving (its form before Genesis 3:14 is not described), and the man and woman are faceless silhouettes that change to fig-leaf aprons (3:7) and coats of skins (3:21).
 
 ## Status
 

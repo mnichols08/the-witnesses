@@ -1,0 +1,322 @@
+# Sinai. Written with tools/chapter_writer.py; checked by `witness check`.
+id = "20-sinai"
+number = 20
+title = "Sinai"
+witness = "A child at the foot of Sinai"
+passages = ["Exodus 19:1-25", "Exodus 20:1-21", "Exodus 24:3-8"]
+translation = "KJV"
+notes = [
+  "Jewish tradition counts the commandments a little differently from most Christian traditions, beginning with I am the LORD thy God. The Quran also gives a list of commands to Moses' people in Surah 17, verses 22 to 39, and speaks of the covenant at the mountain.",
+]
+words = [
+  { hebrew = "שׁוֹפָר", translit = "shofar", meaning = "trumpet; a ram's horn", ref = "Exodus 19:16" },
+  { hebrew = "שַׁבָּת", translit = "Shabbat", meaning = "sabbath; rest", ref = "Exodus 20:8" },
+  { hebrew = "בְּרִית", translit = "berit", meaning = "covenant", ref = "Exodus 24:7" },
+]
+
+[[scenes]]
+id = "sn-camp"
+title = "Before the mount"
+intro = [
+  { id = "sn-you", layer = "daily_life", text = "You are a child in the camp. In the third month out of Egypt the camp comes to a mountain and stops." },
+]
+tasks = [
+  { id = "t-sn-water", verb = "carry water", lines = [{ id = "t-sn-water-l", layer = "daily_life", text = "You carry water from the brook that runs down the mountain." }] },
+]
+event = [
+  { id = "sn-19-1", layer = "retelling", ref = "Exodus 19:1-2", text = "In the third month after the children of Israel were gone forth out of Egypt, they came into the wilderness of Sinai, and there Israel camped before the mount." },
+  { id = "sn-19-3", layer = "retelling", ref = "Exodus 19:3", text = "Moses went up unto God, and the LORD called unto him out of the mountain, to say to the house of Jacob and the children of Israel:" },
+  { id = "sn-19-4", layer = "scripture", ref = "Exodus 19:4", text = "Ye have seen what I did unto the Egyptians, and how I bare you on eagles’ wings, and brought you unto myself." },
+  { id = "sn-19-5", layer = "scripture", ref = "Exodus 19:5", text = "Now therefore, if ye will obey my voice indeed, and keep my covenant, then ye shall be a peculiar treasure unto me above all people: for all the earth is mine:" },
+  { id = "sn-19-6", layer = "retelling", ref = "Exodus 19:6-7", text = "They would be unto him a kingdom of priests, and an holy nation. Moses came and called the elders and laid before them all these words." },
+  { id = "sn-19-8", layer = "scripture", ref = "Exodus 19:8", text = "And all the people answered together, and said, All that the LORD hath spoken we will do. And Moses returned the words of the people unto the LORD." },
+  { id = "sn-19-9", layer = "retelling", ref = "Exodus 19:9", text = "The LORD said he would come in a thick cloud, that the people might hear when he spoke with Moses, and believe him for ever." },
+]
+marks = [
+  { id = "m-sn-19-4", label = "On eagles' wings", line = "sn-19-4" },
+  { id = "m-sn-19-5", label = "A peculiar treasure unto me", line = "sn-19-5" },
+  { id = "m-sn-19-8", label = "All that the LORD hath spoken we will do", line = "sn-19-8" },
+]
+
+[[scenes.beats]]
+id = "sn-arrive"
+when = "watch"
+hint = "Watch Moses climb."
+lines = ["sn-19-1", "sn-19-3"]
+
+[[scenes.beats]]
+id = "sn-eagle"
+when = "watch"
+hint = "Listen when Moses comes down to the elders."
+lines = ["sn-19-4", "sn-19-5", "sn-19-6"]
+
+[[scenes.beats]]
+id = "sn-answer"
+when = "ask"
+lines = ["sn-19-8", "sn-19-9"]
+ask = { prompt = "What did all the people answer together?", options = [
+  { text = "All that the LORD hath spoken we will do", correct = true, line = "sn-19-8" },
+  { text = "We will think on it" },
+  { text = "Let Moses go alone" },
+] }
+
+[[scenes]]
+id = "sn-bounds"
+title = "The boundary"
+intro = [
+  { id = "sn-prepare", layer = "daily_life", text = "For two days the camp washes. Clothes hang on every rope and bush." },
+]
+tasks = [
+  { id = "t-sn-wash", verb = "wash clothes", lines = [{ id = "t-sn-wash-l", layer = "daily_life", text = "You beat your tunic on a stone in the brook and spread it in the sun." }] },
+  { id = "t-sn-mark", verb = "mark boundary", lines = [{ id = "t-sn-mark-l", layer = "daily_life", text = "You set a stone on the line, and another, a pace apart." }] },
+]
+event = [
+  { id = "sn-19-10", layer = "retelling", ref = "Exodus 19:10-11", text = "Moses was told to sanctify the people today and tomorrow, and let them wash their clothes, and be ready against the third day, for the third day the LORD would come down in the sight of all the people upon mount Sinai." },
+  { id = "sn-19-12", layer = "scripture", ref = "Exodus 19:12", text = "And thou shalt set bounds unto the people round about, saying, Take heed to yourselves, that ye go not up into the mount, or touch the border of it: whosoever toucheth the mount shall be surely put to death:" },
+  { id = "sn-19-13", layer = "retelling", ref = "Exodus 19:13", text = "No hand was to touch it, whether man or beast. When the trumpet sounded long, they would come up to the mount." },
+  { id = "sn-19-14", layer = "retelling", ref = "Exodus 19:14-15", text = "Moses went down and sanctified the people, and they washed their clothes, and he told them to be ready against the third day." },
+]
+marks = [
+  { id = "m-sn-19-12", label = "Set bounds unto the people round about", line = "sn-19-12" },
+  { id = "m-sn-19-13", label = "When the trumpet soundeth long", line = "sn-19-13" },
+]
+
+[[scenes.beats]]
+id = "sn-sanctify"
+when = "watch"
+hint = "Listen to Moses."
+lines = ["sn-19-10"]
+
+[[scenes.beats]]
+id = "sn-line"
+when = "near boundary"
+hint = "Carry stones to mark the boundary."
+lines = ["sn-19-12", "sn-19-13"]
+
+[[scenes.beats]]
+id = "sn-ready"
+when = "rest"
+hint = "Rest and be ready for the third day."
+lines = ["sn-19-14"]
+
+[[scenes]]
+id = "sn-third"
+title = "The third day"
+intro = [
+  { id = "sn-dawn", layer = "daily_life", text = "Before light you wake to a sound like the whole sky cracking." },
+]
+event = [
+  { id = "sn-19-16", layer = "scripture", ref = "Exodus 19:16", text = "And it came to pass on the third day in the morning, that there were thunders and lightnings, and a thick cloud upon the mount, and the voice of the trumpet exceeding loud; so that all the people that was in the camp trembled." },
+  { id = "sn-19-17", layer = "scripture", ref = "Exodus 19:17", text = "And Moses brought forth the people out of the camp to meet with God; and they stood at the nether part of the mount." },
+  { id = "sn-19-18", layer = "scripture", ref = "Exodus 19:18", text = "And mount Sinai was altogether on a smoke, because the LORD descended upon it in fire: and the smoke thereof ascended as the smoke of a furnace, and the whole mount quaked greatly." },
+  { id = "sn-19-19", layer = "scripture", ref = "Exodus 19:19", text = "And when the voice of the trumpet sounded long, and waxed louder and louder, Moses spake, and God answered him by a voice." },
+  { id = "sn-19-20", layer = "retelling", ref = "Exodus 19:20-25", text = "The LORD came down upon the top of the mount and called Moses up. Moses was told to go down and charge the people not to break through unto the LORD to gaze, and to come up again with Aaron. So Moses went down unto the people and spake unto them." },
+]
+marks = [
+  { id = "m-sn-19-16", label = "The voice of the trumpet exceeding loud", line = "sn-19-16" },
+  { id = "m-sn-19-18", label = "As the smoke of a furnace", line = "sn-19-18" },
+  { id = "m-sn-19-19", label = "Louder and louder", line = "sn-19-19" },
+]
+
+[[scenes.beats]]
+id = "sn-thunder"
+when = "watch"
+hint = "Look at the mountain."
+lines = ["sn-19-16"]
+
+[[scenes.beats]]
+id = "sn-meet"
+when = "near boundary"
+hint = "Go with the people to the foot of the mount."
+lines = ["sn-19-17", "sn-19-18"]
+
+[[scenes.beats]]
+id = "sn-louder"
+when = "ask"
+lines = ["sn-19-19", "sn-19-20"]
+ask = { prompt = "As the trumpet sounds louder and louder, what is the mountain like?", options = [
+  { text = "Altogether on a smoke, quaking greatly", correct = true, line = "sn-19-18" },
+  { text = "Quiet and green" },
+  { text = "Covered in snow" },
+] }
+
+[[scenes]]
+id = "sn-words"
+title = "All these words"
+intro = [
+  { id = "sn-still", layer = "daily_life", text = "Everyone stands behind the line of stones. No one moves." },
+]
+event = [
+  { id = "sn-20-1", layer = "scripture", ref = "Exodus 20:1", text = "And God spake all these words, saying," },
+  { id = "sn-20-2", layer = "scripture", ref = "Exodus 20:2", text = "I am the LORD thy God, which have brought thee out of the land of Egypt, out of the house of bondage." },
+  { id = "sn-20-3", layer = "scripture", ref = "Exodus 20:3", text = "Thou shalt have no other gods before me." },
+  { id = "sn-20-4", layer = "scripture", ref = "Exodus 20:4-6", text = "Thou shalt not make unto thee any graven image, or any likeness of any thing that is in heaven above, or that is in the earth beneath, or that is in the water under the earth: Thou shalt not bow down thyself to them, nor serve them: for I the LORD thy God am a jealous God, visiting the iniquity of the fathers upon the children unto the third and fourth generation of them that hate me; And shewing mercy unto thousands of them that love me, and keep my commandments." },
+  { id = "sn-20-7", layer = "scripture", ref = "Exodus 20:7", text = "Thou shalt not take the name of the LORD thy God in vain; for the LORD will not hold him guiltless that taketh his name in vain." },
+  { id = "sn-20-8", layer = "scripture", ref = "Exodus 20:8", text = "Remember the sabbath day, to keep it holy." },
+  { id = "sn-20-9", layer = "scripture", ref = "Exodus 20:9-11", text = "Six days shalt thou labour, and do all thy work: But the seventh day is the sabbath of the LORD thy God: in it thou shalt not do any work, thou, nor thy son, nor thy daughter, thy manservant, nor thy maidservant, nor thy cattle, nor thy stranger that is within thy gates: For in six days the LORD made heaven and earth, the sea, and all that in them is, and rested the seventh day: wherefore the LORD blessed the sabbath day, and hallowed it." },
+  { id = "sn-20-12", layer = "scripture", ref = "Exodus 20:12", text = "Honour thy father and thy mother: that thy days may be long upon the land which the LORD thy God giveth thee." },
+  { id = "sn-20-13", layer = "scripture", ref = "Exodus 20:13", text = "Thou shalt not kill." },
+  { id = "sn-20-14", layer = "scripture", ref = "Exodus 20:14", text = "Thou shalt not commit adultery." },
+  { id = "sn-20-15", layer = "scripture", ref = "Exodus 20:15", text = "Thou shalt not steal." },
+  { id = "sn-20-16", layer = "scripture", ref = "Exodus 20:16", text = "Thou shalt not bear false witness against thy neighbour." },
+  { id = "sn-20-17", layer = "scripture", ref = "Exodus 20:17", text = "Thou shalt not covet thy neighbour’s house, thou shalt not covet thy neighbour’s wife, nor his manservant, nor his maidservant, nor his ox, nor his ass, nor any thing that is thy neighbour’s." },
+  { id = "sn-20-18", layer = "scripture", ref = "Exodus 20:18", text = "And all the people saw the thunderings, and the lightnings, and the noise of the trumpet, and the mountain smoking: and when the people saw it, they removed, and stood afar off." },
+  { id = "sn-20-19", layer = "scripture", ref = "Exodus 20:19", text = "And they said unto Moses, Speak thou with us, and we will hear: but let not God speak with us, lest we die." },
+  { id = "sn-20-20", layer = "scripture", ref = "Exodus 20:20", text = "And Moses said unto the people, Fear not: for God is come to prove you, and that his fear may be before your faces, that ye sin not." },
+  { id = "sn-20-21", layer = "scripture", ref = "Exodus 20:21", text = "And the people stood afar off, and Moses drew near unto the thick darkness where God was." },
+]
+marks = [
+  { id = "m-sn-20-2", label = "Out of the house of bondage", line = "sn-20-2" },
+  { id = "m-sn-20-3", label = "No other gods before me", line = "sn-20-3" },
+  { id = "m-sn-20-8", label = "Remember the sabbath day", line = "sn-20-8" },
+  { id = "m-sn-20-12", label = "Honour thy father and thy mother", line = "sn-20-12" },
+  { id = "m-sn-20-19", label = "Speak thou with us, and we will hear", line = "sn-20-19" },
+  { id = "m-sn-20-21", label = "The thick darkness where God was", line = "sn-20-21" },
+]
+
+[[scenes.beats]]
+id = "sn-first"
+when = "watch"
+hint = "Listen."
+lines = ["sn-20-1", "sn-20-2", "sn-20-3", "sn-20-4"]
+
+[[scenes.beats]]
+id = "sn-name"
+when = "watch"
+hint = "Listen."
+lines = ["sn-20-7"]
+
+[[scenes.beats]]
+id = "sn-sabbath"
+when = "ask"
+lines = ["sn-20-8", "sn-20-9"]
+ask = { prompt = "Which day is to be kept holy?", options = [
+  { text = "The sabbath day, the seventh", correct = true, line = "sn-20-8" },
+  { text = "The first day of each month" },
+  { text = "The day they left Egypt" },
+] }
+
+[[scenes.beats]]
+id = "sn-honour"
+when = "watch"
+hint = "Listen."
+lines = ["sn-20-12", "sn-20-13", "sn-20-14", "sn-20-15", "sn-20-16", "sn-20-17"]
+
+[[scenes.beats]]
+id = "sn-afar"
+when = "near camp"
+hint = "Step back with the people."
+lines = ["sn-20-18", "sn-20-19"]
+
+[[scenes.beats]]
+id = "sn-fear"
+when = "watch"
+hint = "Watch Moses."
+lines = ["sn-20-20", "sn-20-21"]
+
+[[scenes]]
+id = "sn-covenant"
+title = "The book of the covenant"
+intro = [
+  { id = "sn-altar", layer = "daily_life", text = "Early in the morning there is work again: stones to carry for an altar under the hill." },
+]
+tasks = [
+  { id = "t-sn-stones", verb = "carry stones", lines = [{ id = "t-sn-stones-l", layer = "daily_life", text = "You carry a stone for one of the twelve pillars." }] },
+]
+event = [
+  { id = "sn-24-3", layer = "scripture", ref = "Exodus 24:3", text = "And Moses came and told the people all the words of the LORD, and all the judgments: and all the people answered with one voice, and said, All the words which the LORD hath said will we do." },
+  { id = "sn-24-4", layer = "scripture", ref = "Exodus 24:4", text = "And Moses wrote all the words of the LORD, and rose up early in the morning, and builded an altar under the hill, and twelve pillars, according to the twelve tribes of Israel." },
+  { id = "sn-24-5", layer = "retelling", ref = "Exodus 24:5-6", text = "He sent young men of the children of Israel, who offered burnt offerings and peace offerings of oxen. Moses took half of the blood and put it in basons, and half he sprinkled on the altar." },
+  { id = "sn-24-7", layer = "scripture", ref = "Exodus 24:7", text = "And he took the book of the covenant, and read in the audience of the people: and they said, All that the LORD hath said will we do, and be obedient." },
+  { id = "sn-24-8", layer = "retelling", ref = "Exodus 24:8", text = "Moses took the blood and sprinkled it on the people, and said, behold the blood of the covenant, which the LORD hath made with you concerning all these words." },
+]
+marks = [
+  { id = "m-sn-24-4", label = "Twelve pillars, for the twelve tribes", line = "sn-24-4" },
+  { id = "m-sn-24-7", label = "The book of the covenant", line = "sn-24-7" },
+]
+
+[[scenes.beats]]
+id = "sn-told"
+when = "watch"
+hint = "Gather to hear Moses."
+lines = ["sn-24-3"]
+
+[[scenes.beats]]
+id = "sn-pillars"
+when = "near pillars"
+hint = "Carry your stone to the pillars."
+lines = ["sn-24-4", "sn-24-5"]
+
+[[scenes.beats]]
+id = "sn-book"
+when = "ask"
+lines = ["sn-24-7", "sn-24-8"]
+ask = { prompt = "Moses reads the book of the covenant. What do the people say?", options = [
+  { text = "All that the LORD hath said will we do, and be obedient", correct = true, line = "sn-24-7" },
+  { text = "It is too much" },
+  { text = "Read it again tomorrow" },
+] }
+
+[retell]
+teller = "The old one who stood at Sinai"
+listener = "A child"
+intro = [
+  { id = "rt-sn", layer = "daily_life", text = "One who stood behind the line of stones as a child tells it, and the listener tells it back." },
+]
+
+[[retell.cards]]
+id = "c-sn-wings"
+kind = "pick"
+prompt = "How did the LORD say he had brought them out of Egypt?"
+hint = "A great bird."
+options = [
+  { text = "On eagles' wings", correct = true, line = "sn-19-4" },
+  { text = "In chariots" },
+  { text = "On the backs of camels" },
+]
+
+[[retell.cards]]
+id = "c-sn-mount"
+kind = "pick"
+prompt = "What was mount Sinai like on the third day?"
+hint = "Smoke and trembling."
+options = [
+  { text = "Altogether on a smoke, and the whole mount quaked", correct = true, line = "sn-19-18" },
+  { text = "Lit by the sun and silent" },
+  { text = "Flooded with water" },
+]
+
+[[retell.cards]]
+id = "c-sn-order"
+kind = "order"
+prompt = "Put these commandments in order."
+hint = "As they were spoken."
+items = [
+  { text = "No other gods before me", line = "sn-20-3" },
+  { text = "Not take the name of the LORD in vain", line = "sn-20-7" },
+  { text = "Remember the sabbath day", line = "sn-20-8" },
+  { text = "Honour thy father and thy mother", line = "sn-20-12" },
+  { text = "Thou shalt not kill", line = "sn-20-13" },
+]
+
+[[retell.cards]]
+id = "c-sn-afraid"
+kind = "pick"
+prompt = "When the people saw the thunderings and the smoke, what did they ask Moses?"
+hint = "They stood afar off."
+options = [
+  { text = "Speak thou with us, and we will hear", correct = true, line = "sn-20-19" },
+  { text = "Take us back to Egypt" },
+  { text = "Let us climb up too" },
+]
+
+[[retell.cards]]
+id = "c-sn-answer"
+kind = "pick"
+prompt = "What did the people say twice, at Sinai?"
+hint = "They answered with one voice."
+options = [
+  { text = "All the words which the LORD hath said will we do", correct = true, line = "sn-24-3" },
+  { text = "We have heard enough" },
+  { text = "Moses is our king" },
+]

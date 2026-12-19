@@ -220,6 +220,14 @@ export function offerings(ctx, p) {
   box(ctx, p.x + 8, p.y - 28, 22, 10, '#a83a3a', 3);
 }
 
+/** A pool of standing water. `bitter` gives it a dull green cast (Exodus 15:23). */
+export function pool(ctx, p, t) {
+  const r = p.r ?? 70;
+  oval(ctx, p.x, p.y, r + 8, (r + 8) * 0.4, '#8c9a5a');
+  oval(ctx, p.x, p.y, r, r * 0.4, p.bitter ? '#6f8a6a' : '#5b9bd5');
+  oval(ctx, p.x - r * 0.3 + Math.sin(t) * 4, p.y - r * 0.08, r * 0.3, r * 0.06, 'rgba(255,255,255,0.35)');
+}
+
 /** A throne on a raised step. */
 export function throne(ctx, p) {
   box(ctx, p.x - 40, p.y - 14, 80, 14, '#9d8b6e');
@@ -229,5 +237,5 @@ export function throne(ctx, p) {
 
 export const OBJECTS = {
   palm, rock, bush, thicket, cart, arkchest, jars, lamp, table, sheaves, grainheap, ship, chariot,
-  fleece, bones, desk, hearth, wheel, loom, offerings, throne,
+  fleece, bones, desk, hearth, wheel, loom, offerings, throne, pool,
 };

@@ -167,6 +167,10 @@ function updateSceneState() {
   if (!id) return;
   s.scene = sceneState(s.set, id, s.seen);
   syncActors();
+  // A cue can change the herd (quails at evening): spawn it again then.
+  const herd = JSON.stringify(s.scene.herd ?? s.scene.animals ?? null);
+  if (s.herdKey !== undefined && herd !== s.herdKey) spawnAnimals(s.scene.herd ?? s.scene.animals);
+  s.herdKey = herd;
   if (s.scene.lionTo && !s.lionToApplied) {
     s.target = { ...s.scene.lionTo };
     s.lionToApplied = true;
@@ -189,9 +193,11 @@ function enterScene(outputs) {
   s.motes = [];
   s.target = null;
   s.region = null;
+  s.herdKey = undefined;
   updateSceneState();
   const start = s.scene?.player ?? s.scene?.lion;
   if (start) Object.assign(s.lion, start, { pose: 'walk', moving: false });
+  s.lion.rider = Boolean(s.scene?.rider);
   spawnAnimals(s.scene?.herd ?? s.scene?.animals);
   startLoops();
   show(outputs);

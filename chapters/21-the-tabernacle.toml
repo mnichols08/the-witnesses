@@ -1,0 +1,273 @@
+# The Tabernacle. Written with tools/chapter_writer.py; checked by `witness check`.
+id = "21-the-tabernacle"
+number = 21
+title = "The Tabernacle"
+witness = "A helper to the craftsmen"
+passages = ["Exodus 25:1-9", "Exodus 31:1-6", "Exodus 32:1-8", "Exodus 32:15-20", "Exodus 34:1-4", "Exodus 35:20-29", "Exodus 36:5-7", "Exodus 40:33-38"]
+translation = "KJV"
+notes = [
+  "The book of Leviticus, which follows, sets out the offerings, the priesthood, the clean and the unclean, and the Day of Atonement, when the high priest went into the holiest place once a year. Jewish tradition keeps that day as Yom Kippur.",
+]
+words = [
+  { hebrew = "מִשְׁכָּן", translit = "mishkan", meaning = "tabernacle; a dwelling place", ref = "Exodus 25:9" },
+  { hebrew = "עֵגֶל", translit = "egel", meaning = "calf", ref = "Exodus 32:4" },
+  { hebrew = "כָּבוֹד", translit = "kavod", meaning = "glory; weight, honor", ref = "Exodus 40:34" },
+]
+
+[[scenes]]
+id = "tn-calf"
+title = "Forty days"
+intro = [
+  { id = "tn-you", layer = "daily_life", text = "You help the metalworkers in the camp: you work the bellows, sort scraps, and run errands. Moses has been up the mount a long time." },
+]
+tasks = [
+  { id = "t-tn-sort", verb = "sort metals", lines = [{ id = "t-tn-sort-l", layer = "daily_life", text = "You sort the scraps: gold in one bowl, silver in another, brass on the cloth." }] },
+]
+event = [
+  { id = "tn-32-1", layer = "scripture", ref = "Exodus 32:1", text = "And when the people saw that Moses delayed to come down out of the mount, the people gathered themselves together unto Aaron, and said unto him, Up, make us gods, which shall go before us; for as for this Moses, the man that brought us up out of the land of Egypt, we wot not what is become of him." },
+  { id = "tn-32-2", layer = "retelling", ref = "Exodus 32:2-4", text = "Aaron told them to break off the golden earrings of their wives, sons and daughters and bring them. He received them, fashioned it with a graving tool after he had made it a molten calf, and they said, these be thy gods, O Israel, which brought thee up out of the land of Egypt." },
+  { id = "tn-bellows", layer = "daily_life", text = "You work the bellows until the gold runs. You do not like the shape it takes." },
+  { id = "tn-32-5", layer = "retelling", ref = "Exodus 32:5-6", text = "Aaron built an altar before it and proclaimed a feast to the LORD for tomorrow. They rose up early, offered burnt offerings, and the people sat down to eat and to drink, and rose up to play." },
+  { id = "tn-32-7", layer = "retelling", ref = "Exodus 32:7-8", text = "The LORD told Moses to go down, for his people had corrupted themselves, turned aside quickly out of the way, made a molten calf, worshipped it, and sacrificed to it." },
+  { id = "tn-32-15", layer = "retelling", ref = "Exodus 32:15", text = "Moses turned and went down from the mount with the two tables of the testimony in his hand, written on both their sides." },
+  { id = "tn-32-16", layer = "scripture", ref = "Exodus 32:16", text = "And the tables were the work of God, and the writing was the writing of God, graven upon the tables." },
+  { id = "tn-32-17", layer = "retelling", ref = "Exodus 32:17-18", text = "Joshua heard the noise of the people as they shouted and said there was a noise of war in the camp. Moses said it was not the voice of them that shout for mastery, but the noise of them that sing." },
+  { id = "tn-32-19", layer = "scripture", ref = "Exodus 32:19", text = "And it came to pass, as soon as he came nigh unto the camp, that he saw the calf, and the dancing: and Moses’ anger waxed hot, and he cast the tables out of his hands, and brake them beneath the mount." },
+  { id = "tn-32-20", layer = "retelling", ref = "Exodus 32:20", text = "He took the calf they had made, burnt it in the fire, ground it to powder, strawed it upon the water, and made the children of Israel drink of it." },
+]
+marks = [
+  { id = "m-tn-32-1", label = "Moses delayed to come down", line = "tn-32-1" },
+  { id = "m-tn-32-2", label = "A molten calf", line = "tn-32-2" },
+  { id = "m-tn-32-16", label = "The writing was the writing of God", line = "tn-32-16" },
+  { id = "m-tn-32-19", label = "Brake them beneath the mount", line = "tn-32-19" },
+]
+
+[[scenes.beats]]
+id = "tn-delay"
+when = "watch"
+hint = "Watch the crowd at Aaron's tent."
+lines = ["tn-32-1", "tn-32-2"]
+
+[[scenes.beats]]
+id = "tn-fire"
+when = "near furnace"
+hint = "Go to the fire."
+lines = ["tn-bellows"]
+
+[[scenes.beats]]
+id = "tn-feast"
+when = "watch"
+hint = "Watch the feast."
+lines = ["tn-32-5", "tn-32-7"]
+
+[[scenes.beats]]
+id = "tn-down"
+when = "near path"
+hint = "Go to the foot of the mount path."
+lines = ["tn-32-15", "tn-32-16", "tn-32-17"]
+
+[[scenes.beats]]
+id = "tn-broke"
+when = "ask"
+lines = ["tn-32-19", "tn-32-20"]
+ask = { prompt = "Moses sees the calf and the dancing. What does he do with the tables?", options = [
+  { text = "Casts them out of his hands and breaks them", correct = true, line = "tn-32-19" },
+  { text = "Gives them to Aaron" },
+  { text = "Sets them on the altar" },
+] }
+
+[[scenes]]
+id = "tn-again"
+title = "Two tables like the first"
+intro = [
+  { id = "tn-quiet", layer = "daily_life", text = "The camp is very quiet for many days." },
+]
+tasks = [
+  { id = "t-tn-chips", verb = "sweep chips", lines = [{ id = "t-tn-chips-l", layer = "daily_life", text = "You sweep up stone chips where Moses has been hewing." }] },
+]
+event = [
+  { id = "tn-34-1", layer = "retelling", ref = "Exodus 34:1", text = "The LORD told Moses to hew two tables of stone like unto the first, and he would write on them the words that were in the first tables, which he brake." },
+  { id = "tn-34-2", layer = "retelling", ref = "Exodus 34:2-3", text = "He was to be ready in the morning and come up to the top of mount Sinai alone, and no man nor flock nor herd was to feed before that mount." },
+  { id = "tn-34-4", layer = "scripture", ref = "Exodus 34:4", text = "And he hewed two tables of stone like unto the first; and Moses rose up early in the morning, and went up unto mount Sinai, as the LORD had commanded him, and took in his hand the two tables of stone." },
+]
+marks = [
+  { id = "m-tn-34-1", label = "Hew thee two tables of stone like unto the first", line = "tn-34-1" },
+  { id = "m-tn-34-4", label = "Rose up early in the morning", line = "tn-34-4" },
+]
+
+[[scenes.beats]]
+id = "tn-hew"
+when = "near moses"
+hint = "Go to where Moses hews the stone."
+lines = ["tn-34-1", "tn-34-2"]
+
+[[scenes.beats]]
+id = "tn-up"
+when = "ask"
+lines = ["tn-34-4"]
+ask = { prompt = "What does Moses carry up the mountain this time?", options = [
+  { text = "Two tables of stone he hewed himself", correct = true, line = "tn-34-4" },
+  { text = "The broken pieces of the first tables" },
+  { text = "The golden calf" },
+] }
+
+[[scenes]]
+id = "tn-work"
+title = "Willing hearts"
+intro = [
+  { id = "tn-plan", layer = "daily_life", text = "Moses comes down and tells the whole camp what he was shown on the mount." },
+]
+tasks = [
+  { id = "t-tn-weave", verb = "weave", lines = [{ id = "t-tn-weave-l", layer = "daily_life", text = "You pass the shuttle through blue and purple threads, the way the women showed you." }] },
+  { id = "t-tn-timber", verb = "carry timber", lines = [{ id = "t-tn-timber-l", layer = "daily_life", text = "You carry a plank of shittim wood to Bezaleel's bench." }] },
+]
+event = [
+  { id = "tn-25-1", layer = "retelling", ref = "Exodus 25:1-7", text = "The LORD told Moses to take an offering from every man that giveth it willingly with his heart: gold, silver and brass, blue, purple and scarlet, fine linen, goats' hair, rams' skins dyed red, badgers' skins, shittim wood, oil for the light, spices, onyx stones and stones to be set." },
+  { id = "tn-25-8", layer = "scripture", ref = "Exodus 25:8", text = "And let them make me a sanctuary; that I may dwell among them." },
+  { id = "tn-25-9", layer = "retelling", ref = "Exodus 25:9", text = "It was to be made after the pattern of the tabernacle that was shewed him, and all its instruments." },
+  { id = "tn-31-1", layer = "retelling", ref = "Exodus 31:1-6", text = "The LORD had called by name Bezaleel the son of Uri of the tribe of Judah, and filled him with the spirit of God, in wisdom and understanding and knowledge, to devise cunning works in gold, silver and brass, in cutting stones, and in carving timber. With him was Aholiab of the tribe of Dan." },
+  { id = "tn-35-20", layer = "retelling", ref = "Exodus 35:20-24", text = "All the congregation went out, and every one whose heart stirred him up and whose spirit made him willing brought the LORD's offering: bracelets, earrings, rings and tablets of gold, blue and purple and scarlet, fine linen, goats' hair, red skins of rams, badgers' skins, silver, brass and shittim wood." },
+  { id = "tn-35-25", layer = "scripture", ref = "Exodus 35:25", text = "And all the women that were wise hearted did spin with their hands, and brought that which they had spun, both of blue, and of purple, and of scarlet, and of fine linen." },
+  { id = "tn-35-26", layer = "retelling", ref = "Exodus 35:26-29", text = "The women whose heart stirred them up in wisdom spun goats' hair. The rulers brought onyx stones and stones for the ephod and breastplate, and spice and oil. The children of Israel brought a willing offering, every man and woman whose heart made them willing." },
+  { id = "tn-36-5", layer = "scripture", ref = "Exodus 36:5", text = "And they spake unto Moses, saying, The people bring much more than enough for the service of the work, which the LORD commanded to make." },
+  { id = "tn-36-6", layer = "retelling", ref = "Exodus 36:6", text = "Moses gave commandment, and they caused it to be proclaimed throughout the camp, saying, let neither man nor woman make any more work for the offering. So the people were restrained from bringing." },
+  { id = "tn-36-7", layer = "scripture", ref = "Exodus 36:7", text = "For the stuff they had was sufficient for all the work to make it, and too much." },
+]
+marks = [
+  { id = "m-tn-25-8", label = "That I may dwell among them", line = "tn-25-8" },
+  { id = "m-tn-31-1", label = "Bezaleel and Aholiab", line = "tn-31-1" },
+  { id = "m-tn-35-25", label = "The women that were wise hearted did spin", line = "tn-35-25" },
+  { id = "m-tn-36-5", label = "Much more than enough", line = "tn-36-5" },
+]
+
+[[scenes.beats]]
+id = "tn-told"
+when = "watch"
+hint = "Listen to Moses."
+lines = ["tn-25-1", "tn-25-8", "tn-25-9"]
+
+[[scenes.beats]]
+id = "tn-called"
+when = "near bezaleel"
+hint = "Go to Bezaleel's bench."
+lines = ["tn-31-1"]
+
+[[scenes.beats]]
+id = "tn-bring"
+when = "watch"
+hint = "Watch the people bring their offerings."
+lines = ["tn-35-20", "tn-35-25", "tn-35-26"]
+
+[[scenes.beats]]
+id = "tn-enough"
+when = "ask"
+lines = ["tn-36-5", "tn-36-6", "tn-36-7"]
+ask = { prompt = "Why did Moses tell the people to stop bringing?", options = [
+  { text = "They had brought much more than enough", correct = true, line = "tn-36-5" },
+  { text = "The gold was false" },
+  { text = "The work was cancelled" },
+] }
+
+[[scenes]]
+id = "tn-glory"
+title = "The cloud on the tent"
+intro = [
+  { id = "tn-done", layer = "daily_life", text = "The last hanging goes up. Everyone stands back to look." },
+]
+event = [
+  { id = "tn-40-33", layer = "retelling", ref = "Exodus 40:33", text = "He reared up the court round about the tabernacle and the altar, and set up the hanging of the court gate. So Moses finished the work." },
+  { id = "tn-40-34", layer = "scripture", ref = "Exodus 40:34", text = "Then a cloud covered the tent of the congregation, and the glory of the LORD filled the tabernacle." },
+  { id = "tn-40-35", layer = "scripture", ref = "Exodus 40:35", text = "And Moses was not able to enter into the tent of the congregation, because the cloud abode thereon, and the glory of the LORD filled the tabernacle." },
+  { id = "tn-40-36", layer = "retelling", ref = "Exodus 40:36-38", text = "When the cloud was taken up from over the tabernacle, the children of Israel went onward in all their journeys, but if it was not taken up, they journeyed not. The cloud was on the tabernacle by day, and fire was on it by night, in the sight of all the house of Israel." },
+]
+marks = [
+  { id = "m-tn-40-33", label = "So Moses finished the work", line = "tn-40-33" },
+  { id = "m-tn-40-34", label = "The glory of the LORD filled the tabernacle", line = "tn-40-34" },
+  { id = "m-tn-40-36", label = "Cloud by day, fire by night", line = "tn-40-36" },
+]
+
+[[scenes.beats]]
+id = "tn-finished"
+when = "near court"
+hint = "Carry the last pole to the court gate."
+lines = ["tn-40-33"]
+
+[[scenes.beats]]
+id = "tn-filled"
+when = "watch"
+hint = "Step back and look."
+lines = ["tn-40-34"]
+
+[[scenes.beats]]
+id = "tn-moses"
+when = "ask"
+lines = ["tn-40-35", "tn-40-36"]
+ask = { prompt = "Why could Moses not enter the tent of the congregation?", options = [
+  { text = "The cloud abode on it, and the glory of the LORD filled it", correct = true, line = "tn-40-35" },
+  { text = "The door was locked" },
+  { text = "Aaron was inside" },
+] }
+
+[retell]
+teller = "The old craftsman"
+listener = "A child"
+intro = [
+  { id = "rt-tn", layer = "daily_life", text = "The old craftsman, who once worked Bezaleel's bellows, tells it, and the child tells it back." },
+]
+
+[[retell.cards]]
+id = "c-tn-calf"
+kind = "pick"
+prompt = "What did the people make while Moses was on the mount?"
+hint = "Out of earrings."
+options = [
+  { text = "A molten calf of gold", correct = true, line = "tn-32-2" },
+  { text = "A golden tent" },
+  { text = "A tower" },
+]
+
+[[retell.cards]]
+id = "c-tn-broke"
+kind = "pick"
+prompt = "What did Moses break at the foot of the mount?"
+hint = "Written by God."
+options = [
+  { text = "The two tables of stone", correct = true, line = "tn-32-19" },
+  { text = "The altar" },
+  { text = "His rod" },
+]
+
+[[retell.cards]]
+id = "c-tn-why"
+kind = "pick"
+prompt = "Why was the sanctuary to be made?"
+hint = "Dwell."
+options = [
+  { text = "That I may dwell among them", correct = true, line = "tn-25-8" },
+  { text = "To store the gold" },
+  { text = "To be a fortress" },
+]
+
+[[retell.cards]]
+id = "c-tn-order"
+kind = "order"
+prompt = "Put these in order."
+hint = "From the calf to the glory."
+items = [
+  { text = "Aaron makes a molten calf", line = "tn-32-2" },
+  { text = "Moses breaks the tables", line = "tn-32-19" },
+  { text = "He hews two new tables", line = "tn-34-4" },
+  { text = "The people bring much more than enough", line = "tn-36-5" },
+  { text = "The glory of the LORD fills the tabernacle", line = "tn-40-34" },
+]
+
+[[retell.cards]]
+id = "c-tn-craft"
+kind = "pick"
+prompt = "Who was filled with wisdom to make the works?"
+hint = "Of the tribe of Judah."
+options = [
+  { text = "Bezaleel, with Aholiab", correct = true, line = "tn-31-1" },
+  { text = "Aaron, with Hur" },
+  { text = "Joshua, with Caleb" },
+]

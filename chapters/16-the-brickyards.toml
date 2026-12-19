@@ -1,0 +1,284 @@
+# The Brickyards. Written with tools/chapter_writer.py; checked by `witness check`.
+id = "16-the-brickyards"
+number = 16
+title = "The Brickyards"
+witness = "A child in the brickyards of Goshen"
+passages = ["Exodus 1:8-14", "Exodus 1:22", "Exodus 2:1-10", "Exodus 2:23-25", "Exodus 3:1-14", "Exodus 4:29-31"]
+translation = "KJV"
+words = [
+  { hebrew = "מֹשֶׁה", translit = "Moshe", meaning = "Moses; the text ties it to drawing out of the water", ref = "Exodus 2:10" },
+  { hebrew = "סְנֶה", translit = "seneh", meaning = "bush; a thorn bush", ref = "Exodus 3:2" },
+  { hebrew = "אֶהְיֶה אֲשֶׁר אֶהְיֶה", translit = "Ehyeh asher ehyeh", meaning = "I AM THAT I AM; also read as I will be what I will be", ref = "Exodus 3:14" },
+]
+
+[[scenes]]
+id = "bk-yards"
+title = "Brick and mortar"
+intro = [
+  { id = "bk-you", layer = "daily_life", text = "You are a Hebrew child in Goshen. Before the sun is high your hands are gray with clay." },
+]
+tasks = [
+  { id = "t-bk-mix", verb = "mix clay", lines = [{ id = "t-bk-mix-l", layer = "daily_life", text = "You tread straw into wet clay until your legs ache." }] },
+  { id = "t-bk-carry", verb = "carry bricks", lines = [{ id = "t-bk-carry-l", layer = "daily_life", text = "You carry two bricks at a time to the stack. A taskmaster counts." }] },
+]
+event = [
+  { id = "bk-1-8", layer = "scripture", ref = "Exodus 1:8", text = "Now there arose up a new king over Egypt, which knew not Joseph." },
+  { id = "bk-1-9", layer = "retelling", ref = "Exodus 1:9-10", text = "He said to his people that the children of Israel were more and mightier than they, and that they should deal wisely with them, lest they multiply and join their enemies in a war." },
+  { id = "bk-1-11", layer = "scripture", ref = "Exodus 1:11", text = "Therefore they did set over them taskmasters to afflict them with their burdens. And they built for Pharaoh treasure cities, Pithom and Raamses." },
+  { id = "bk-1-12", layer = "retelling", ref = "Exodus 1:12", text = "But the more they afflicted them, the more they multiplied and grew, and the Egyptians were grieved because of the children of Israel." },
+  { id = "bk-1-13", layer = "scripture", ref = "Exodus 1:13", text = "And the Egyptians made the children of Israel to serve with rigour:" },
+  { id = "bk-1-14", layer = "scripture", ref = "Exodus 1:14", text = "And they made their lives bitter with hard bondage, in morter, and in brick, and in all manner of service in the field: all their service, wherein they made them serve, was with rigour." },
+]
+marks = [
+  { id = "m-bk-1-8", label = "A new king, which knew not Joseph", line = "bk-1-8" },
+  { id = "m-bk-1-11", label = "Treasure cities, Pithom and Raamses", line = "bk-1-11" },
+  { id = "m-bk-1-14", label = "Their lives bitter with hard bondage", line = "bk-1-14" },
+]
+
+[[scenes.beats]]
+id = "bk-king"
+when = "watch"
+hint = "Watch the overseers at the edge of the yard."
+lines = ["bk-1-8", "bk-1-9"]
+
+[[scenes.beats]]
+id = "bk-stack"
+when = "near stack"
+hint = "Carry bricks to the stack."
+lines = ["bk-1-11", "bk-1-12"]
+
+[[scenes.beats]]
+id = "bk-hard"
+when = "ask"
+lines = ["bk-1-13", "bk-1-14"]
+ask = { prompt = "What did the Egyptians make the work like?", options = [
+  { text = "Bitter, with hard bondage, in mortar and brick", correct = true, line = "bk-1-14" },
+  { text = "Light, with rest each noon" },
+  { text = "Paid in silver" },
+] }
+
+[[scenes]]
+id = "bk-river"
+title = "A basket in the flags"
+intro = [
+  { id = "bk-order", layer = "daily_life", text = "Word goes through the houses in a whisper. No one says it out loud near the Egyptians." },
+]
+tasks = [
+  { id = "t-bk-reeds", verb = "cut reeds", lines = [{ id = "t-bk-reeds-l", layer = "daily_life", text = "You cut reeds at the water's edge and bundle them for roofs." }] },
+]
+event = [
+  { id = "bk-1-22", layer = "scripture", ref = "Exodus 1:22", text = "And Pharaoh charged all his people, saying, Every son that is born ye shall cast into the river, and every daughter ye shall save alive." },
+  { id = "bk-2-1", layer = "retelling", ref = "Exodus 2:1-2", text = "A man of the house of Levi took a daughter of Levi to wife. She bare a son, saw that he was a goodly child, and hid him three months." },
+  { id = "bk-2-3", layer = "scripture", ref = "Exodus 2:3", text = "And when she could not longer hide him, she took for him an ark of bulrushes, and daubed it with slime and with pitch, and put the child therein; and she laid it in the flags by the river’s brink." },
+  { id = "bk-2-4", layer = "scripture", ref = "Exodus 2:4", text = "And his sister stood afar off, to wit what would be done to him." },
+  { id = "bk-hide", layer = "daily_life", text = "You crouch in the reeds a little way off. You are not the only one watching the basket." },
+  { id = "bk-2-5", layer = "scripture", ref = "Exodus 2:5", text = "And the daughter of Pharaoh came down to wash herself at the river; and her maidens walked along by the river’s side; and when she saw the ark among the flags, she sent her maid to fetch it." },
+  { id = "bk-2-6", layer = "scripture", ref = "Exodus 2:6", text = "And when she had opened it, she saw the child: and, behold, the babe wept. And she had compassion on him, and said, This is one of the Hebrews’ children." },
+  { id = "bk-2-7", layer = "retelling", ref = "Exodus 2:7-9", text = "His sister asked Pharaoh's daughter if she should call a nurse of the Hebrew women. Go, she said. The maid went and called the child's mother, and Pharaoh's daughter told her to nurse the child, and she would give her wages." },
+  { id = "bk-2-10", layer = "scripture", ref = "Exodus 2:10", text = "And the child grew, and she brought him unto Pharaoh’s daughter, and he became her son. And she called his name Moses: and she said, Because I drew him out of the water." },
+]
+marks = [
+  { id = "m-bk-2-3", label = "An ark of bulrushes", line = "bk-2-3" },
+  { id = "m-bk-2-4", label = "His sister stood afar off", line = "bk-2-4" },
+  { id = "m-bk-2-6", label = "The babe wept", line = "bk-2-6" },
+  { id = "m-bk-2-10", label = "I drew him out of the water", line = "bk-2-10" },
+]
+
+[[scenes.beats]]
+id = "bk-command"
+when = "watch"
+hint = "Watch the houses of Goshen."
+lines = ["bk-1-22", "bk-2-1"]
+
+[[scenes.beats]]
+id = "bk-ark"
+when = "near reeds"
+hint = "Go down to the reeds by the river."
+lines = ["bk-2-3", "bk-2-4"]
+
+[[scenes.beats]]
+id = "bk-crouch"
+when = "rest"
+hint = "Keep still in the reeds."
+lines = ["bk-hide"]
+
+[[scenes.beats]]
+id = "bk-found"
+when = "watch"
+hint = "Watch the women coming to wash."
+lines = ["bk-2-5", "bk-2-6"]
+
+[[scenes.beats]]
+id = "bk-nurse"
+when = "ask"
+lines = ["bk-2-7", "bk-2-10"]
+ask = { prompt = "Who is called to nurse the child?", options = [
+  { text = "The child's own mother", correct = true, line = "bk-2-7" },
+  { text = "An Egyptian maid" },
+  { text = "Pharaoh's wife" },
+] }
+
+[[scenes]]
+id = "bk-cry"
+title = "The cry"
+intro = [
+  { id = "bk-grown", layer = "daily_life", text = "Years go by. You are grown, and your own children mix the clay now." },
+]
+tasks = [
+  { id = "t-bk-work", verb = "work", lines = [{ id = "t-bk-work-l", layer = "daily_life", text = "You shape bricks in a frame, row after row, until the light goes." }] },
+]
+event = [
+  { id = "bk-2-23", layer = "retelling", ref = "Exodus 2:23", text = "In process of time the king of Egypt died. The children of Israel sighed by reason of the bondage, and they cried, and their cry came up unto God." },
+  { id = "bk-2-24", layer = "scripture", ref = "Exodus 2:24", text = "And God heard their groaning, and God remembered his covenant with Abraham, with Isaac, and with Jacob." },
+  { id = "bk-2-25", layer = "scripture", ref = "Exodus 2:25", text = "And God looked upon the children of Israel, and God had respect unto them." },
+]
+marks = [
+  { id = "m-bk-2-23", label = "Their cry came up unto God", line = "bk-2-23" },
+  { id = "m-bk-2-24", label = "God remembered his covenant", line = "bk-2-24" },
+]
+
+[[scenes.beats]]
+id = "bk-sigh"
+when = "rest"
+hint = "Rest at the end of the day."
+lines = ["bk-2-23"]
+
+[[scenes.beats]]
+id = "bk-heard"
+when = "ask"
+lines = ["bk-2-24", "bk-2-25"]
+ask = { prompt = "Their cry came up. What did God remember?", options = [
+  { text = "His covenant with Abraham, Isaac and Jacob", correct = true, line = "bk-2-24" },
+  { text = "The bricks of Pithom" },
+  { text = "The basket in the river" },
+] }
+
+[[scenes]]
+id = "bk-elders"
+title = "What was seen in Midian"
+intro = [
+  { id = "bk-strangers", layer = "daily_life", text = "Two men come to Goshen and call the elders together. One is an old Hebrew, Aaron. The other has lived far away." },
+]
+event = [
+  { id = "bk-4-29", layer = "retelling", ref = "Exodus 4:29-30", text = "Moses and Aaron gathered together all the elders of the children of Israel. Aaron spake all the words which the LORD had spoken unto Moses, and did the signs in the sight of the people." },
+  { id = "bk-tell", layer = "daily_life", text = "You stand at the back. This is what Aaron tells." },
+  { id = "bk-3-1", layer = "scripture", ref = "Exodus 3:1", text = "Now Moses kept the flock of Jethro his father in law, the priest of Midian: and he led the flock to the backside of the desert, and came to the mountain of God, even to Horeb." },
+  { id = "bk-3-2", layer = "scripture", ref = "Exodus 3:2", text = "And the angel of the LORD appeared unto him in a flame of fire out of the midst of a bush: and he looked, and, behold, the bush burned with fire, and the bush was not consumed." },
+  { id = "bk-3-3", layer = "retelling", ref = "Exodus 3:3-4", text = "Moses said he would turn aside and see this great sight, why the bush was not burnt. When the LORD saw that he turned aside to see, God called to him out of the midst of the bush, Moses, Moses. And he said, here am I." },
+  { id = "bk-3-5", layer = "scripture", ref = "Exodus 3:5", text = "And he said, Draw not nigh hither: put off thy shoes from off thy feet, for the place whereon thou standest is holy ground." },
+  { id = "bk-3-6", layer = "retelling", ref = "Exodus 3:6", text = "He said, I am the God of thy father, the God of Abraham, the God of Isaac, and the God of Jacob. And Moses hid his face, for he was afraid to look upon God." },
+  { id = "bk-3-7", layer = "retelling", ref = "Exodus 3:7-10", text = "The LORD said he had seen the affliction of his people in Egypt and heard their cry by reason of their taskmasters, and was come down to deliver them and bring them to a good land and a large, a land flowing with milk and honey. He would send Moses to Pharaoh, to bring forth his people out of Egypt." },
+  { id = "bk-3-11", layer = "scripture", ref = "Exodus 3:11", text = "And Moses said unto God, Who am I, that I should go unto Pharaoh, and that I should bring forth the children of Israel out of Egypt?" },
+  { id = "bk-3-12", layer = "retelling", ref = "Exodus 3:12-13", text = "He said, certainly I will be with thee, and when thou hast brought forth the people, ye shall serve God upon this mountain. Moses asked what he should say when the people asked the name of the God of their fathers." },
+  { id = "bk-3-14", layer = "scripture", ref = "Exodus 3:14", text = "And God said unto Moses, I AM THAT I AM: and he said, Thus shalt thou say unto the children of Israel, I AM hath sent me unto you." },
+  { id = "bk-4-31", layer = "scripture", ref = "Exodus 4:31", text = "And the people believed: and when they heard that the LORD had visited the children of Israel, and that he had looked upon their affliction, then they bowed their heads and worshipped." },
+]
+marks = [
+  { id = "m-bk-3-2", label = "The bush was not consumed", line = "bk-3-2" },
+  { id = "m-bk-3-5", label = "Holy ground", line = "bk-3-5" },
+  { id = "m-bk-3-11", label = "Who am I, that I should go unto Pharaoh?", line = "bk-3-11" },
+  { id = "m-bk-3-14", label = "I AM THAT I AM", line = "bk-3-14" },
+  { id = "m-bk-4-31", label = "They bowed their heads and worshipped", line = "bk-4-31" },
+]
+
+[[scenes.beats]]
+id = "bk-gather"
+when = "near elders"
+hint = "Go to where the elders gather."
+lines = ["bk-4-29"]
+
+[[scenes.beats]]
+id = "bk-bush"
+when = "watch"
+hint = "Listen to Aaron."
+lines = ["bk-tell", "bk-3-1", "bk-3-2"]
+
+[[scenes.beats]]
+id = "bk-ground"
+when = "ask"
+lines = ["bk-3-3", "bk-3-5"]
+ask = { prompt = "Why must Moses take off his shoes?", options = [
+  { text = "The place whereon he stood was holy ground", correct = true, line = "bk-3-5" },
+  { text = "The fire would burn them" },
+  { text = "He was going to wade the river" },
+] }
+
+[[scenes.beats]]
+id = "bk-sent"
+when = "watch"
+hint = "Keep listening."
+lines = ["bk-3-6", "bk-3-7", "bk-3-11", "bk-3-12"]
+
+[[scenes.beats]]
+id = "bk-name"
+when = "ask"
+lines = ["bk-3-14", "bk-4-31"]
+ask = { prompt = "What name was Moses given to tell the people?", options = [
+  { text = "I AM THAT I AM", correct = true, line = "bk-3-14" },
+  { text = "The Lord of the Mountain" },
+  { text = "The God of Egypt" },
+] }
+
+[retell]
+teller = "The old brickmaker"
+listener = "A child"
+intro = [
+  { id = "rt-bk", layer = "daily_life", text = "The old brickmaker shows the child the clay still in the lines of her hands, and tells the story. The child tells it back." },
+]
+
+[[retell.cards]]
+id = "c-bk-cities"
+kind = "pick"
+prompt = "What cities did the Hebrews build for Pharaoh?"
+hint = "Two treasure cities."
+options = [
+  { text = "Pithom and Raamses", correct = true, line = "bk-1-11" },
+  { text = "Babel and Nineveh" },
+  { text = "Sodom and Gomorrah" },
+]
+
+[[retell.cards]]
+id = "c-bk-ark"
+kind = "pick"
+prompt = "What was the baby's basket made of?"
+hint = "Daubed with slime and pitch."
+options = [
+  { text = "Bulrushes", correct = true, line = "bk-2-3" },
+  { text = "Cedar wood" },
+  { text = "Woven wool" },
+]
+
+[[retell.cards]]
+id = "c-bk-name"
+kind = "pick"
+prompt = "Why was he called Moses?"
+hint = "Pharaoh's daughter said it."
+options = [
+  { text = "Because I drew him out of the water", correct = true, line = "bk-2-10" },
+  { text = "Because he was born in a brickyard" },
+  { text = "Because he was a prince" },
+]
+
+[[retell.cards]]
+id = "c-bk-order"
+kind = "order"
+prompt = "Put these in order."
+hint = "From the new king to the elders bowing."
+items = [
+  { text = "A new king who knew not Joseph", line = "bk-1-8" },
+  { text = "A basket among the flags", line = "bk-2-3" },
+  { text = "Their cry came up unto God", line = "bk-2-23" },
+  { text = "A bush burns and is not consumed", line = "bk-3-2" },
+  { text = "The people believe and bow their heads", line = "bk-4-31" },
+]
+
+[[retell.cards]]
+id = "c-bk-bush"
+kind = "pick"
+prompt = "What was strange about the bush?"
+hint = "It burned."
+options = [
+  { text = "It burned with fire and was not consumed", correct = true, line = "bk-3-2" },
+  { text = "It spoke in Egyptian" },
+  { text = "It grew in a night" },
+]

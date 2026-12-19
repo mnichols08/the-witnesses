@@ -8,6 +8,10 @@ export const ACTS = [
   {
     "number": 2,
     "title": "Patriarchs"
+  },
+  {
+    "number": 3,
+    "title": "Exodus and the wilderness"
   }
 ];
 
@@ -131,5 +135,77 @@ export const CHAPTERS = [
     "title": "The Grain",
     "witness": "A grain-house worker",
     "passages": "Genesis 42–50"
+  },
+  {
+    "id": "16-the-brickyards",
+    "act": 3,
+    "number": 16,
+    "title": "The Brickyards",
+    "witness": "A child in the brickyards of Goshen",
+    "passages": "Exodus 1–4"
+  },
+  {
+    "id": "17-the-plagues",
+    "act": 3,
+    "number": 17,
+    "title": "The Plagues",
+    "witness": "A Hebrew child in Goshen",
+    "passages": "Exodus 5–12"
+  },
+  {
+    "id": "18-the-sea",
+    "act": 3,
+    "number": 18,
+    "title": "The Sea",
+    "witness": "A child in the crowd",
+    "passages": "Exodus 13–15"
+  },
+  {
+    "id": "19-manna",
+    "act": 3,
+    "number": 19,
+    "title": "Manna",
+    "witness": "A child in the camp",
+    "passages": "Exodus 15–17"
+  },
+  {
+    "id": "20-sinai",
+    "act": 3,
+    "number": 20,
+    "title": "Sinai",
+    "witness": "A child at the foot of Sinai",
+    "passages": "Exodus 19–24"
+  },
+  {
+    "id": "21-the-tabernacle",
+    "act": 3,
+    "number": 21,
+    "title": "The Tabernacle",
+    "witness": "A helper to the craftsmen",
+    "passages": "Exodus 25–40"
+  },
+  {
+    "id": "22-the-spies",
+    "act": 3,
+    "number": 22,
+    "title": "The Spies",
+    "witness": "A child who grows up in the desert",
+    "passages": "Numbers 13–14"
+  },
+  {
+    "id": "23-the-donkey",
+    "act": 3,
+    "number": 23,
+    "title": "The Donkey",
+    "witness": "Balaam's donkey",
+    "passages": "Numbers 22–24"
+  },
+  {
+    "id": "24-nebo",
+    "act": 3,
+    "number": 24,
+    "title": "Nebo",
+    "witness": "A young guide at the edge of the land",
+    "passages": "Deuteronomy 31–34"
   }
 ];

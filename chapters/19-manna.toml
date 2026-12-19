@@ -1,0 +1,273 @@
+# Manna. Written with tools/chapter_writer.py; checked by `witness check`.
+id = "19-manna"
+number = 19
+title = "Manna"
+witness = "A child in the camp"
+passages = ["Exodus 15:22-25", "Exodus 16:2-4", "Exodus 16:13-21", "Exodus 16:31", "Exodus 16:35", "Exodus 17:1-13"]
+translation = "KJV"
+words = [
+  { hebrew = "מָרָה", translit = "Marah", meaning = "bitter", ref = "Exodus 15:23" },
+  { hebrew = "מָן", translit = "man", meaning = "manna; the Hebrew sounds like asking, what is it?", ref = "Exodus 16:15" },
+  { hebrew = "מְרִיבָה", translit = "Merivah", meaning = "Meribah; striving, or quarrel", ref = "Exodus 17:7" },
+]
+
+[[scenes]]
+id = "mn-marah"
+title = "Bitter water"
+intro = [
+  { id = "mn-thirst", layer = "daily_life", text = "Three days into the wilderness of Shur. Your water skin is flat and dry." },
+]
+tasks = [
+  { id = "t-mn-carry", verb = "carry water skin", lines = [{ id = "t-mn-carry-l", layer = "daily_life", text = "You carry the empty skin anyway, in case." }] },
+]
+event = [
+  { id = "mn-15-22", layer = "retelling", ref = "Exodus 15:22", text = "Moses brought Israel from the Red sea into the wilderness of Shur, and they went three days in the wilderness and found no water." },
+  { id = "mn-15-23", layer = "scripture", ref = "Exodus 15:23", text = "And when they came to Marah, they could not drink of the waters of Marah, for they were bitter: therefore the name of it was called Marah." },
+  { id = "mn-15-24", layer = "scripture", ref = "Exodus 15:24", text = "And the people murmured against Moses, saying, What shall we drink?" },
+  { id = "mn-15-25", layer = "retelling", ref = "Exodus 15:25", text = "Moses cried unto the LORD, and the LORD shewed him a tree, which when he had cast into the waters, the waters were made sweet. There he made for them a statute and an ordinance, and there he proved them." },
+]
+marks = [
+  { id = "m-mn-15-23", label = "They could not drink of the waters of Marah", line = "mn-15-23" },
+  { id = "m-mn-15-25", label = "The waters were made sweet", line = "mn-15-25" },
+]
+
+[[scenes.beats]]
+id = "mn-shur"
+when = "watch"
+hint = "Walk with the camp."
+lines = ["mn-15-22"]
+
+[[scenes.beats]]
+id = "mn-pool"
+when = "near pool"
+hint = "Run ahead to the water."
+lines = ["mn-15-23", "mn-15-24"]
+
+[[scenes.beats]]
+id = "mn-sweet"
+when = "ask"
+lines = ["mn-15-25"]
+ask = { prompt = "How were the waters made sweet?", options = [
+  { text = "Moses cast a tree into the waters", correct = true, line = "mn-15-25" },
+  { text = "It rained all night" },
+  { text = "They dug a new well" },
+] }
+
+[[scenes]]
+id = "mn-morning"
+title = "What is it?"
+intro = [
+  { id = "mn-hungry", layer = "daily_life", text = "In the wilderness of Sin there is no bread. The grown ups talk about the meat pots of Egypt." },
+]
+tasks = [
+  { id = "t-mn-gather", verb = "gather manna", lines = [{ id = "t-mn-gather-l", layer = "daily_life", text = "You scoop the small white rounds into a bowl. They melt if you are slow." }] },
+]
+event = [
+  { id = "mn-16-2", layer = "retelling", ref = "Exodus 16:2-3", text = "The whole congregation murmured against Moses and Aaron, saying it would have been better to die in Egypt, when they sat by the flesh pots and did eat bread to the full." },
+  { id = "mn-16-4", layer = "scripture", ref = "Exodus 16:4", text = "Then said the LORD unto Moses, Behold, I will rain bread from heaven for you; and the people shall go out and gather a certain rate every day, that I may prove them, whether they will walk in my law, or no." },
+  { id = "mn-16-13", layer = "scripture", ref = "Exodus 16:13", text = "And it came to pass, that at even the quails came up, and covered the camp: and in the morning the dew lay round about the host." },
+  { id = "mn-16-14", layer = "scripture", ref = "Exodus 16:14", text = "And when the dew that lay was gone up, behold, upon the face of the wilderness there lay a small round thing, as small as the hoar frost on the ground." },
+  { id = "mn-16-15", layer = "scripture", ref = "Exodus 16:15", text = "And when the children of Israel saw it, they said one to another, It is manna: for they wist not what it was. And Moses said unto them, This is the bread which the LORD hath given you to eat." },
+  { id = "mn-16-16", layer = "retelling", ref = "Exodus 16:16-18", text = "Every man was to gather an omer for each person in his tent. Some gathered more, some less, but when they measured it, he that gathered much had nothing over, and he that gathered little had no lack." },
+  { id = "mn-16-19", layer = "retelling", ref = "Exodus 16:19-20", text = "Moses said, let no man leave of it till the morning. Some left of it until the morning, and it bred worms and stank, and Moses was wroth with them." },
+  { id = "mn-16-21", layer = "scripture", ref = "Exodus 16:21", text = "And they gathered it every morning, every man according to his eating: and when the sun waxed hot, it melted." },
+  { id = "mn-16-31", layer = "scripture", ref = "Exodus 16:31", text = "And the house of Israel called the name thereof Manna: and it was like coriander seed, white; and the taste of it was like wafers made with honey." },
+  { id = "mn-16-35", layer = "scripture", ref = "Exodus 16:35", text = "And the children of Israel did eat manna forty years, until they came to a land inhabited; they did eat manna, until they came unto the borders of the land of Canaan." },
+]
+marks = [
+  { id = "m-mn-16-4", label = "I will rain bread from heaven for you", line = "mn-16-4" },
+  { id = "m-mn-16-13", label = "At even the quails came up", line = "mn-16-13" },
+  { id = "m-mn-16-15", label = "This is the bread which the LORD hath given you", line = "mn-16-15" },
+  { id = "m-mn-16-31", label = "Like coriander seed, white; like wafers made with honey", line = "mn-16-31" },
+  { id = "m-mn-16-35", label = "Forty years", line = "mn-16-35" },
+]
+
+[[scenes.beats]]
+id = "mn-murmur"
+when = "watch"
+hint = "Listen to the camp."
+lines = ["mn-16-2", "mn-16-4"]
+
+[[scenes.beats]]
+id = "mn-quail"
+when = "rest"
+hint = "Sleep until morning."
+lines = ["mn-16-13"]
+
+[[scenes.beats]]
+id = "mn-dew"
+when = "watch"
+hint = "Look at the ground at dawn."
+lines = ["mn-16-14"]
+
+[[scenes.beats]]
+id = "mn-what"
+when = "ask"
+lines = ["mn-16-15"]
+ask = { prompt = "What do the people say when they see it?", options = [
+  { text = "It is manna, for they wist not what it was", correct = true, line = "mn-16-15" },
+  { text = "It is snow" },
+  { text = "It is salt from the sea" },
+] }
+
+[[scenes.beats]]
+id = "mn-omer"
+when = "near tent"
+hint = "Carry your bowl back to the tent."
+lines = ["mn-16-16", "mn-16-19"]
+
+[[scenes.beats]]
+id = "mn-melt"
+when = "watch"
+hint = "Watch the sun rise higher."
+lines = ["mn-16-21", "mn-16-31", "mn-16-35"]
+
+[[scenes]]
+id = "mn-rock"
+title = "Water from the rock"
+intro = [
+  { id = "mn-rephidim", layer = "daily_life", text = "At Rephidim there is no water at all. Your little brother cries without tears." },
+]
+tasks = [
+  { id = "t-mn-jar", verb = "fetch jar", lines = [{ id = "t-mn-jar-l", layer = "daily_life", text = "You carry the family jar and stand close to the front." }] },
+]
+event = [
+  { id = "mn-17-1", layer = "retelling", ref = "Exodus 17:1-3", text = "The congregation journeyed from the wilderness of Sin and pitched in Rephidim, and there was no water for the people to drink. They chode with Moses, saying, give us water, wherefore is this that thou hast brought us up out of Egypt, to kill us and our children and our cattle with thirst?" },
+  { id = "mn-17-4", layer = "retelling", ref = "Exodus 17:4-5", text = "Moses cried unto the LORD, what shall I do unto this people? They be almost ready to stone me. He was told to go on before the people with the elders, and to take his rod in his hand." },
+  { id = "mn-17-6", layer = "scripture", ref = "Exodus 17:6", text = "Behold, I will stand before thee there upon the rock in Horeb; and thou shalt smite the rock, and there shall come water out of it, that the people may drink. And Moses did so in the sight of the elders of Israel." },
+  { id = "mn-17-7", layer = "retelling", ref = "Exodus 17:7", text = "He called the name of the place Massah, and Meribah, because of the chiding of the children of Israel, and because they tempted the LORD, saying, is the LORD among us, or not?" },
+]
+marks = [
+  { id = "m-mn-17-1", label = "No water for the people to drink", line = "mn-17-1" },
+  { id = "m-mn-17-6", label = "Thou shalt smite the rock", line = "mn-17-6" },
+  { id = "m-mn-17-7", label = "Massah, and Meribah", line = "mn-17-7" },
+]
+
+[[scenes.beats]]
+id = "mn-chide"
+when = "watch"
+hint = "Watch the crowd at Moses' tent."
+lines = ["mn-17-1", "mn-17-4"]
+
+[[scenes.beats]]
+id = "mn-horeb"
+when = "near rock"
+hint = "Follow the elders to the rock."
+lines = ["mn-17-6"]
+
+[[scenes.beats]]
+id = "mn-named"
+when = "ask"
+lines = ["mn-17-7"]
+ask = { prompt = "What did the people ask that gave the place its name?", options = [
+  { text = "Is the LORD among us, or not?", correct = true, line = "mn-17-7" },
+  { text = "Where is Pharaoh now?" },
+  { text = "When will we reach the land?" },
+] }
+
+[[scenes]]
+id = "mn-hill"
+title = "Hands held up"
+intro = [
+  { id = "mn-amalek", layer = "daily_life", text = "Men run into camp shouting. Amalek has come to fight." },
+]
+tasks = [
+  { id = "t-mn-stone", verb = "bring stone", lines = [{ id = "t-mn-stone-l", layer = "daily_life", text = "You roll a flat stone up the slope, a little at a time." }] },
+]
+event = [
+  { id = "mn-17-8", layer = "retelling", ref = "Exodus 17:8-9", text = "Then came Amalek and fought with Israel in Rephidim. Moses told Joshua to choose men and go out to fight, and said that tomorrow he would stand on the top of the hill with the rod of God in his hand." },
+  { id = "mn-17-10", layer = "retelling", ref = "Exodus 17:10", text = "Joshua did as Moses had said and fought with Amalek, and Moses, Aaron and Hur went up to the top of the hill." },
+  { id = "mn-17-11", layer = "scripture", ref = "Exodus 17:11", text = "And it came to pass, when Moses held up his hand, that Israel prevailed: and when he let down his hand, Amalek prevailed." },
+  { id = "mn-17-12", layer = "scripture", ref = "Exodus 17:12", text = "But Moses’ hands were heavy; and they took a stone, and put it under him, and he sat thereon; and Aaron and Hur stayed up his hands, the one on the one side, and the other on the other side; and his hands were steady until the going down of the sun." },
+  { id = "mn-17-13", layer = "retelling", ref = "Exodus 17:13", text = "Joshua discomfited Amalek and his people with the edge of the sword." },
+]
+marks = [
+  { id = "m-mn-17-11", label = "When Moses held up his hand, Israel prevailed", line = "mn-17-11" },
+  { id = "m-mn-17-12", label = "His hands were steady until the going down of the sun", line = "mn-17-12" },
+]
+
+[[scenes.beats]]
+id = "mn-fight"
+when = "watch"
+hint = "Watch the men go out."
+lines = ["mn-17-8", "mn-17-10"]
+
+[[scenes.beats]]
+id = "mn-up"
+when = "near moses"
+hint = "Climb up the hill behind Moses."
+lines = ["mn-17-11"]
+
+[[scenes.beats]]
+id = "mn-held"
+when = "ask"
+lines = ["mn-17-12", "mn-17-13"]
+ask = { prompt = "Moses' hands grow heavy. What do Aaron and Hur do?", options = [
+  { text = "Sit him on a stone and hold up his hands until sunset", correct = true, line = "mn-17-12" },
+  { text = "Take the rod from him" },
+  { text = "Carry him down the hill" },
+] }
+
+[retell]
+teller = "The old one from the camp"
+listener = "A child"
+intro = [
+  { id = "rt-mn", layer = "daily_life", text = "One who gathered manna every morning for forty years tells it, and the child tells it back." },
+]
+
+[[retell.cards]]
+id = "c-mn-marah"
+kind = "pick"
+prompt = "What made the waters of Marah sweet?"
+hint = "Something Moses was shown."
+options = [
+  { text = "A tree cast into the waters", correct = true, line = "mn-15-25" },
+  { text = "A stone from Egypt" },
+  { text = "Honey from the rock" },
+]
+
+[[retell.cards]]
+id = "c-mn-rule"
+kind = "pick"
+prompt = "What happened to manna kept until morning?"
+hint = "Except before the sabbath."
+options = [
+  { text = "It bred worms and stank", correct = true, line = "mn-16-19" },
+  { text = "It turned to gold" },
+  { text = "It doubled" },
+]
+
+[[retell.cards]]
+id = "c-mn-taste"
+kind = "pick"
+prompt = "What did manna taste like?"
+hint = "Wafers."
+options = [
+  { text = "Like wafers made with honey", correct = true, line = "mn-16-31" },
+  { text = "Like salt fish" },
+  { text = "Like bitter herbs" },
+]
+
+[[retell.cards]]
+id = "c-mn-order"
+kind = "order"
+prompt = "Put these in order."
+hint = "From Shur to Rephidim."
+items = [
+  { text = "Bitter water at Marah", line = "mn-15-23" },
+  { text = "Quails at evening", line = "mn-16-13" },
+  { text = "Manna in the morning", line = "mn-16-14" },
+  { text = "Water from the rock in Horeb", line = "mn-17-6" },
+  { text = "Moses' hands held up until sunset", line = "mn-17-12" },
+]
+
+[[retell.cards]]
+id = "c-mn-hands"
+kind = "pick"
+prompt = "What happened when Moses let down his hand?"
+hint = "The battle turned."
+options = [
+  { text = "Amalek prevailed", correct = true, line = "mn-17-11" },
+  { text = "The sun stood still" },
+  { text = "The rock gave water" },
+]

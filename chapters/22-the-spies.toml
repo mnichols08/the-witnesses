@@ -1,0 +1,264 @@
+# The Spies. Written with tools/chapter_writer.py; checked by `witness check`.
+id = "22-the-spies"
+number = 22
+title = "The Spies"
+witness = "A child who grows up in the desert"
+passages = ["Numbers 13:1-2", "Numbers 13:17-33", "Numbers 14:1-10", "Numbers 14:26-34"]
+translation = "KJV"
+words = [
+  { hebrew = "אֶשְׁכֹּל", translit = "eshkol", meaning = "a cluster of grapes; the brook Eshcol is named for it", ref = "Numbers 13:24" },
+  { hebrew = "נְפִילִים", translit = "nefilim", meaning = "giants", ref = "Numbers 13:33" },
+  { hebrew = "חֲגָבִים", translit = "chagavim", meaning = "grasshoppers", ref = "Numbers 13:33" },
+]
+
+[[scenes]]
+id = "sp-sent"
+title = "Twelve men"
+intro = [
+  { id = "sp-you", layer = "daily_life", text = "You are a small child in the camp in the wilderness of Paran. You have never seen a field or a vineyard." },
+]
+tasks = [
+  { id = "t-sp-herd", verb = "herd", lines = [{ id = "t-sp-herd-l", layer = "daily_life", text = "You walk the goats out to the scrub and back." }] },
+]
+event = [
+  { id = "sp-13-1", layer = "retelling", ref = "Numbers 13:1-2", text = "The LORD told Moses to send men to search the land of Canaan, which he would give to the children of Israel: of every tribe one man, every one a ruler among them." },
+  { id = "sp-13-17", layer = "retelling", ref = "Numbers 13:17-20", text = "Moses sent them to go up southward into the mountain and see the land, what it was, and the people, whether strong or weak, few or many, and the cities, whether tents or strong holds, and whether the land was fat or lean, and to be of good courage and bring of the fruit of the land. It was the time of the firstripe grapes." },
+  { id = "sp-13-21", layer = "retelling", ref = "Numbers 13:21-22", text = "They went up and searched the land from the wilderness of Zin unto Rehob, and came by the south to Hebron, where the children of Anak were." },
+]
+marks = [
+  { id = "m-sp-13-1", label = "Of every tribe one man", line = "sp-13-1" },
+  { id = "m-sp-13-17", label = "Bring of the fruit of the land", line = "sp-13-17" },
+]
+
+[[scenes.beats]]
+id = "sp-choose"
+when = "watch"
+hint = "Watch the twelve men gather at Moses' tent."
+lines = ["sp-13-1"]
+
+[[scenes.beats]]
+id = "sp-go"
+when = "near road"
+hint = "Walk with them to the edge of the camp."
+lines = ["sp-13-17", "sp-13-21"]
+
+[[scenes]]
+id = "sp-back"
+title = "Forty days"
+intro = [
+  { id = "sp-wait", layer = "daily_life", text = "Forty days. You count them on a stick, one notch each morning." },
+]
+tasks = [
+  { id = "t-sp-notch", verb = "notch", lines = [{ id = "t-sp-notch-l", layer = "daily_life", text = "You cut another notch in your stick and count them again." }] },
+]
+event = [
+  { id = "sp-13-23", layer = "scripture", ref = "Numbers 13:23", text = "And they came unto the brook of Eshcol, and cut down from thence a branch with one cluster of grapes, and they bare it between two upon a staff; and they brought of the pomegranates, and of the figs." },
+  { id = "sp-13-24", layer = "retelling", ref = "Numbers 13:24", text = "The place was called the brook Eshcol, because of the cluster of grapes which the children of Israel cut down from thence." },
+  { id = "sp-13-25", layer = "scripture", ref = "Numbers 13:25", text = "And they returned from searching of the land after forty days." },
+  { id = "sp-13-26", layer = "retelling", ref = "Numbers 13:26", text = "They came to Moses and Aaron and all the congregation in the wilderness of Paran, to Kadesh, and brought back word and shewed them the fruit of the land." },
+  { id = "sp-13-27", layer = "scripture", ref = "Numbers 13:27", text = "And they told him, and said, We came unto the land whither thou sentest us, and surely it floweth with milk and honey; and this is the fruit of it." },
+  { id = "sp-13-28", layer = "retelling", ref = "Numbers 13:28-29", text = "But the people that dwelt in the land were strong, the cities walled and very great, and they saw the children of Anak there. Amalek dwelt in the south, and the Hittites, Jebusites and Amorites in the mountains, and the Canaanites by the sea and by Jordan." },
+  { id = "sp-13-30", layer = "scripture", ref = "Numbers 13:30", text = "And Caleb stilled the people before Moses, and said, Let us go up at once, and possess it; for we are well able to overcome it." },
+  { id = "sp-13-31", layer = "scripture", ref = "Numbers 13:31", text = "But the men that went up with him said, We be not able to go up against the people; for they are stronger than we." },
+  { id = "sp-13-32", layer = "retelling", ref = "Numbers 13:32", text = "They brought up an evil report of the land, saying it was a land that eateth up the inhabitants, and all the people they saw were men of great stature." },
+  { id = "sp-13-33", layer = "scripture", ref = "Numbers 13:33", text = "And there we saw the giants, the sons of Anak, which come of the giants: and we were in our own sight as grasshoppers, and so we were in their sight." },
+]
+marks = [
+  { id = "m-sp-13-23", label = "One cluster, borne between two upon a staff", line = "sp-13-23" },
+  { id = "m-sp-13-27", label = "It floweth with milk and honey", line = "sp-13-27" },
+  { id = "m-sp-13-30", label = "We are well able to overcome it", line = "sp-13-30" },
+  { id = "m-sp-13-33", label = "In our own sight as grasshoppers", line = "sp-13-33" },
+]
+
+[[scenes.beats]]
+id = "sp-return"
+when = "rest"
+hint = "Wait the forty days."
+lines = ["sp-13-23", "sp-13-24", "sp-13-25"]
+
+[[scenes.beats]]
+id = "sp-fruit"
+when = "near grapes"
+hint = "Run to see what they carry."
+lines = ["sp-13-26", "sp-13-27"]
+
+[[scenes.beats]]
+id = "sp-but"
+when = "watch"
+hint = "Listen to the report."
+lines = ["sp-13-28"]
+
+[[scenes.beats]]
+id = "sp-caleb"
+when = "ask"
+lines = ["sp-13-30", "sp-13-31"]
+ask = { prompt = "Who stilled the people and said, let us go up at once?", options = [
+  { text = "Caleb", correct = true, line = "sp-13-30" },
+  { text = "Aaron" },
+  { text = "Korah" },
+] }
+
+[[scenes.beats]]
+id = "sp-grasshoppers"
+when = "ask"
+lines = ["sp-13-32", "sp-13-33"]
+ask = { prompt = "The other spies say they seemed like what, next to the giants?", options = [
+  { text = "Grasshoppers", correct = true, line = "sp-13-33" },
+  { text = "Lambs" },
+  { text = "Children" },
+] }
+
+[[scenes]]
+id = "sp-night"
+title = "The night of weeping"
+intro = [
+  { id = "sp-cry", layer = "daily_life", text = "That night the whole camp weeps. You hide under the tent flap and listen." },
+]
+event = [
+  { id = "sp-14-1", layer = "retelling", ref = "Numbers 14:1-4", text = "All the congregation lifted up their voice and cried, and the people wept that night. They murmured against Moses and Aaron, wishing they had died in Egypt or in the wilderness, and said one to another, let us make a captain, and let us return into Egypt." },
+  { id = "sp-14-5", layer = "retelling", ref = "Numbers 14:5", text = "Moses and Aaron fell on their faces before all the assembly." },
+  { id = "sp-14-6", layer = "retelling", ref = "Numbers 14:6-7", text = "Joshua the son of Nun and Caleb the son of Jephunneh, which were of them that searched the land, rent their clothes and said, the land which we passed through to search it is an exceeding good land." },
+  { id = "sp-14-8", layer = "scripture", ref = "Numbers 14:8", text = "If the LORD delight in us, then he will bring us into this land, and give it us; a land which floweth with milk and honey." },
+  { id = "sp-14-9", layer = "scripture", ref = "Numbers 14:9", text = "Only rebel not ye against the LORD, neither fear ye the people of the land; for they are bread for us: their defence is departed from them, and the LORD is with us: fear them not." },
+  { id = "sp-14-10", layer = "retelling", ref = "Numbers 14:10", text = "All the congregation bade stone them with stones, and the glory of the LORD appeared in the tabernacle of the congregation before all the children of Israel." },
+]
+marks = [
+  { id = "m-sp-14-1", label = "The people wept that night", line = "sp-14-1" },
+  { id = "m-sp-14-6", label = "An exceeding good land", line = "sp-14-6" },
+  { id = "m-sp-14-9", label = "The LORD is with us: fear them not", line = "sp-14-9" },
+]
+
+[[scenes.beats]]
+id = "sp-wept"
+when = "rest"
+hint = "Stay under the tent flap."
+lines = ["sp-14-1", "sp-14-5"]
+
+[[scenes.beats]]
+id = "sp-two"
+when = "near joshua"
+hint = "Creep closer to the two who rent their clothes."
+lines = ["sp-14-6", "sp-14-8"]
+
+[[scenes.beats]]
+id = "sp-fear-not"
+when = "ask"
+lines = ["sp-14-9", "sp-14-10"]
+ask = { prompt = "What do Joshua and Caleb tell the people?", options = [
+  { text = "Rebel not, neither fear ye the people of the land", correct = true, line = "sp-14-9" },
+  { text = "Go back to Egypt" },
+  { text = "Wait for another forty days" },
+] }
+
+[[scenes]]
+id = "sp-forty"
+title = "Your little ones"
+intro = [
+  { id = "sp-morning", layer = "daily_life", text = "In the morning Moses speaks to all the people. You stand with the other children at the front." },
+]
+tasks = [
+  { id = "t-sp-grow", verb = "herd", lines = [{ id = "t-sp-grow-l", layer = "daily_life", text = "You take the goats out again. You will do this a great many times." }] },
+]
+event = [
+  { id = "sp-14-26", layer = "retelling", ref = "Numbers 14:26-30", text = "The LORD told Moses and Aaron that as the people had spoken in his ears, so would he do: their carcases would fall in this wilderness, all that were numbered from twenty years old and upward that murmured, and none of them would come into the land, save Caleb and Joshua." },
+  { id = "sp-14-31", layer = "scripture", ref = "Numbers 14:31", text = "But your little ones, which ye said should be a prey, them will I bring in, and they shall know the land which ye have despised." },
+  { id = "sp-14-32", layer = "retelling", ref = "Numbers 14:32-34", text = "Their children would wander in the wilderness forty years. After the number of the days in which they searched the land, forty days, each day for a year, they would bear their iniquities, forty years." },
+  { id = "sp-grow", layer = "daily_life", text = "Years go by. Your stick has no room for notches. Your legs grow long, and you can carry a full jar without spilling." },
+]
+marks = [
+  { id = "m-sp-14-26", label = "Save Caleb and Joshua", line = "sp-14-26" },
+  { id = "m-sp-14-31", label = "Your little ones, them will I bring in", line = "sp-14-31" },
+  { id = "m-sp-14-32", label = "Each day for a year, forty years", line = "sp-14-32" },
+]
+
+[[scenes.beats]]
+id = "sp-sentence"
+when = "watch"
+hint = "Listen to Moses."
+lines = ["sp-14-26"]
+
+[[scenes.beats]]
+id = "sp-little"
+when = "ask"
+lines = ["sp-14-31"]
+ask = { prompt = "Who will be brought into the land?", options = [
+  { text = "Your little ones", correct = true, line = "sp-14-31" },
+  { text = "All who are over twenty" },
+  { text = "Only the twelve spies" },
+] }
+
+[[scenes.beats]]
+id = "sp-years"
+when = "watch"
+hint = "Listen."
+lines = ["sp-14-32"]
+
+[[scenes.beats]]
+id = "sp-older"
+when = "near herd"
+hint = "Take the goats out, year after year."
+lines = ["sp-grow"]
+
+[retell]
+teller = "The one who grew up in the desert"
+listener = "A child"
+intro = [
+  { id = "rt-sp", layer = "daily_life", text = "At the edge of the land at last, the one who was a little child at Kadesh tells it, and the listener tells it back." },
+]
+
+[[retell.cards]]
+id = "c-sp-twelve"
+kind = "pick"
+prompt = "How many men were sent to search the land?"
+hint = "One from every tribe."
+options = [
+  { text = "Twelve", correct = true, line = "sp-13-1" },
+  { text = "Two" },
+  { text = "Seventy" },
+]
+
+[[retell.cards]]
+id = "c-sp-fruit"
+kind = "pick"
+prompt = "What did they carry back between two men on a staff?"
+hint = "From the brook Eshcol."
+options = [
+  { text = "One cluster of grapes", correct = true, line = "sp-13-23" },
+  { text = "A sack of gold" },
+  { text = "A lamb" },
+]
+
+[[retell.cards]]
+id = "c-sp-two"
+kind = "pick"
+prompt = "Which two said the land was an exceeding good land?"
+hint = "They rent their clothes."
+options = [
+  { text = "Joshua and Caleb", correct = true, line = "sp-14-6" },
+  { text = "Moses and Aaron" },
+  { text = "Nadab and Abihu" },
+]
+
+[[retell.cards]]
+id = "c-sp-order"
+kind = "order"
+prompt = "Put these in order."
+hint = "From Paran and back again."
+items = [
+  { text = "Twelve men are sent", line = "sp-13-1" },
+  { text = "They cut a cluster at Eshcol", line = "sp-13-23" },
+  { text = "They return after forty days", line = "sp-13-25" },
+  { text = "The people weep all night", line = "sp-14-1" },
+  { text = "Forty years in the wilderness", line = "sp-14-32" },
+]
+
+[[retell.cards]]
+id = "c-sp-years"
+kind = "pick"
+prompt = "Why forty years?"
+hint = "Count the days of searching."
+options = [
+  { text = "Each day of the forty days for a year", correct = true, line = "sp-14-32" },
+  { text = "Forty was the age of Moses" },
+  { text = "Forty tribes had to gather" },
+]

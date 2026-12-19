@@ -1,0 +1,260 @@
+# The Sea. Written with tools/chapter_writer.py; checked by `witness check`.
+id = "18-the-sea"
+number = 18
+title = "The Sea"
+witness = "A child in the crowd"
+passages = ["Exodus 13:17-22", "Exodus 14:5-31", "Exodus 15:1-2", "Exodus 15:20-21"]
+translation = "KJV"
+words = [
+  { hebrew = "יַם־סוּף", translit = "Yam Suf", meaning = "the Red sea; word for word, sea of reeds", ref = "Exodus 13:18" },
+  { hebrew = "עַמּוּד עָנָן", translit = "amud anan", meaning = "pillar of cloud", ref = "Exodus 13:21" },
+  { hebrew = "תֹּף", translit = "tof", meaning = "timbrel; a hand drum", ref = "Exodus 15:20" },
+]
+
+[[scenes]]
+id = "se-way"
+title = "The way of the wilderness"
+intro = [
+  { id = "se-you", layer = "daily_life", text = "You are a child in the great crowd out of Egypt. You hold a goat's rope in one hand and your little brother's hand in the other." },
+]
+tasks = [
+  { id = "t-se-herd", verb = "herd", lines = [{ id = "t-se-herd-l", layer = "daily_life", text = "You pull the goat back into line. It wants every bush it sees." }] },
+]
+event = [
+  { id = "se-13-17", layer = "retelling", ref = "Exodus 13:17-18", text = "God did not lead them by the way of the land of the Philistines, though that was near, lest the people repent when they saw war, but led them about through the way of the wilderness of the Red sea. They went up harnessed out of Egypt." },
+  { id = "se-13-19", layer = "scripture", ref = "Exodus 13:19", text = "And Moses took the bones of Joseph with him: for he had straitly sworn the children of Israel, saying, God will surely visit you; and ye shall carry up my bones away hence with you." },
+  { id = "se-13-20", layer = "retelling", ref = "Exodus 13:20", text = "They took their journey from Succoth and encamped in Etham, in the edge of the wilderness." },
+  { id = "se-13-21", layer = "scripture", ref = "Exodus 13:21", text = "And the LORD went before them by day in a pillar of a cloud, to lead them the way; and by night in a pillar of fire, to give them light; to go by day and night:" },
+  { id = "se-13-22", layer = "scripture", ref = "Exodus 13:22", text = "He took not away the pillar of the cloud by day, nor the pillar of fire by night, from before the people." },
+]
+marks = [
+  { id = "m-se-13-19", label = "Moses took the bones of Joseph", line = "se-13-19" },
+  { id = "m-se-13-21", label = "A pillar of a cloud, a pillar of fire", line = "se-13-21" },
+]
+
+[[scenes.beats]]
+id = "se-lead"
+when = "watch"
+hint = "Walk with the crowd."
+lines = ["se-13-17"]
+
+[[scenes.beats]]
+id = "se-bones"
+when = "near coffin"
+hint = "Walk beside the men carrying a heavy chest."
+lines = ["se-13-19"]
+
+[[scenes.beats]]
+id = "se-etham"
+when = "watch"
+hint = "Watch the camp go up at Etham."
+lines = ["se-13-20"]
+
+[[scenes.beats]]
+id = "se-pillar"
+when = "ask"
+lines = ["se-13-21", "se-13-22"]
+ask = { prompt = "What goes before the people by day and by night?", options = [
+  { text = "A pillar of cloud by day, a pillar of fire by night", correct = true, line = "se-13-21" },
+  { text = "A star" },
+  { text = "Moses with a torch" },
+] }
+
+[[scenes]]
+id = "se-chase"
+title = "Chariots"
+intro = [
+  { id = "se-camp", layer = "daily_life", text = "The camp is set by the sea. Then someone on the rise shouts and points back the way you came." },
+]
+tasks = [
+  { id = "t-se-stay", verb = "stay with family", lines = [{ id = "t-se-stay-l", layer = "daily_life", text = "You keep hold of your brother's hand and stand close to your mother." }] },
+]
+event = [
+  { id = "se-14-5", layer = "retelling", ref = "Exodus 14:5-9", text = "It was told the king of Egypt that the people fled, and his heart was turned against them. He made ready his chariot and took six hundred chosen chariots and all the chariots of Egypt, and pursued the children of Israel, and overtook them encamping by the sea." },
+  { id = "se-14-10", layer = "scripture", ref = "Exodus 14:10", text = "And when Pharaoh drew nigh, the children of Israel lifted up their eyes, and, behold, the Egyptians marched after them; and they were sore afraid: and the children of Israel cried out unto the LORD." },
+  { id = "se-14-11", layer = "retelling", ref = "Exodus 14:11-12", text = "They said to Moses, because there were no graves in Egypt, hast thou taken us away to die in the wilderness? It had been better for us to serve the Egyptians." },
+  { id = "se-14-13", layer = "scripture", ref = "Exodus 14:13", text = "And Moses said unto the people, Fear ye not, stand still, and see the salvation of the LORD, which he will shew to you to day: for the Egyptians whom ye have seen to day, ye shall see them again no more for ever." },
+  { id = "se-14-14", layer = "scripture", ref = "Exodus 14:14", text = "The LORD shall fight for you, and ye shall hold your peace." },
+]
+marks = [
+  { id = "m-se-14-5", label = "Six hundred chosen chariots", line = "se-14-5" },
+  { id = "m-se-14-13", label = "Stand still, and see the salvation of the LORD", line = "se-14-13" },
+  { id = "m-se-14-14", label = "The LORD shall fight for you", line = "se-14-14" },
+]
+
+[[scenes.beats]]
+id = "se-pursue"
+when = "near rise"
+hint = "Go up to the rise and look back."
+lines = ["se-14-5", "se-14-10"]
+
+[[scenes.beats]]
+id = "se-cry"
+when = "watch"
+hint = "Watch the crowd."
+lines = ["se-14-11"]
+
+[[scenes.beats]]
+id = "se-stand"
+when = "ask"
+lines = ["se-14-13", "se-14-14"]
+ask = { prompt = "What does Moses tell the frightened people?", options = [
+  { text = "Fear ye not, stand still, and see the salvation of the LORD", correct = true, line = "se-14-13" },
+  { text = "Run to the mountains" },
+  { text = "Go back to Egypt" },
+] }
+
+[[scenes]]
+id = "se-cross"
+title = "Through the midst of the sea"
+intro = [
+  { id = "se-night", layer = "daily_life", text = "Night comes. The cloud has moved behind the camp, between you and the chariots." },
+]
+event = [
+  { id = "se-14-15", layer = "retelling", ref = "Exodus 14:15-18", text = "The LORD told Moses to speak to the children of Israel that they go forward, and to lift up his rod and stretch his hand over the sea and divide it, that they might go on dry ground through the midst of the sea." },
+  { id = "se-14-19", layer = "retelling", ref = "Exodus 14:19-20", text = "The angel of God which went before the camp removed and went behind them, and the pillar of the cloud went from before their face and stood behind them. It was a cloud and darkness to the Egyptians, but gave light by night to Israel, so that the one came not near the other all the night." },
+  { id = "se-14-21", layer = "scripture", ref = "Exodus 14:21", text = "And Moses stretched out his hand over the sea; and the LORD caused the sea to go back by a strong east wind all that night, and made the sea dry land, and the waters were divided." },
+  { id = "se-14-22", layer = "scripture", ref = "Exodus 14:22", text = "And the children of Israel went into the midst of the sea upon the dry ground: and the waters were a wall unto them on their right hand, and on their left." },
+  { id = "se-walk", layer = "daily_life", text = "You walk down onto the sea floor. It is firm under your feet. On both sides the water stands higher than a house." },
+  { id = "se-14-23", layer = "retelling", ref = "Exodus 14:23-25", text = "The Egyptians pursued and went in after them into the midst of the sea. In the morning watch the LORD troubled the host of the Egyptians and took off their chariot wheels, and they said, let us flee from the face of Israel." },
+  { id = "se-14-26", layer = "retelling", ref = "Exodus 14:26-28", text = "Moses stretched forth his hand over the sea, and the sea returned to his strength when the morning appeared. The waters covered the chariots and the horsemen and all the host of Pharaoh that came into the sea after them." },
+  { id = "se-14-29", layer = "scripture", ref = "Exodus 14:29", text = "But the children of Israel walked upon dry land in the midst of the sea; and the waters were a wall unto them on their right hand, and on their left." },
+]
+marks = [
+  { id = "m-se-14-19", label = "The pillar of the cloud stood behind them", line = "se-14-19" },
+  { id = "m-se-14-21", label = "A strong east wind all that night", line = "se-14-21" },
+  { id = "m-se-14-22", label = "A wall unto them on their right hand, and on their left", line = "se-14-22" },
+  { id = "m-se-14-29", label = "Upon dry land in the midst of the sea", line = "se-14-29" },
+]
+
+[[scenes.beats]]
+id = "se-forward"
+when = "watch"
+hint = "Watch the cloud move behind the camp."
+lines = ["se-14-15", "se-14-19"]
+
+[[scenes.beats]]
+id = "se-wind"
+when = "watch"
+hint = "Watch Moses at the water's edge."
+lines = ["se-14-21", "se-14-22"]
+
+[[scenes.beats]]
+id = "se-floor"
+when = "near far-shore"
+hint = "Walk through the sea to the far shore."
+lines = ["se-walk"]
+
+[[scenes.beats]]
+id = "se-wheels"
+when = "watch"
+hint = "Look back from the far shore."
+lines = ["se-14-23", "se-14-26", "se-14-29"]
+
+[[scenes]]
+id = "se-song"
+title = "The song"
+intro = [
+  { id = "se-morning", layer = "daily_life", text = "On the far shore people are laughing and weeping at once. Someone is beating a drum." },
+]
+tasks = [
+  { id = "t-se-dance", verb = "dance", lines = [{ id = "t-se-dance-l", layer = "daily_life", text = "You stamp and turn with the other children until you are dizzy." }] },
+]
+event = [
+  { id = "se-14-30", layer = "retelling", ref = "Exodus 14:30-31", text = "Thus the LORD saved Israel that day out of the hand of the Egyptians, and the people feared the LORD, and believed the LORD and his servant Moses." },
+  { id = "se-15-1", layer = "scripture", ref = "Exodus 15:1", text = "Then sang Moses and the children of Israel this song unto the LORD, and spake, saying, I will sing unto the LORD, for he hath triumphed gloriously: the horse and his rider hath he thrown into the sea." },
+  { id = "se-15-2", layer = "scripture", ref = "Exodus 15:2", text = "The LORD is my strength and song, and he is become my salvation: he is my God, and I will prepare him an habitation; my father’s God, and I will exalt him." },
+  { id = "se-15-20", layer = "scripture", ref = "Exodus 15:20", text = "And Miriam the prophetess, the sister of Aaron, took a timbrel in her hand; and all the women went out after her with timbrels and with dances." },
+  { id = "se-15-21", layer = "scripture", ref = "Exodus 15:21", text = "And Miriam answered them, Sing ye to the LORD, for he hath triumphed gloriously; the horse and his rider hath he thrown into the sea." },
+]
+marks = [
+  { id = "m-se-15-1", label = "Then sang Moses", line = "se-15-1" },
+  { id = "m-se-15-2", label = "The LORD is my strength and song", line = "se-15-2" },
+  { id = "m-se-15-20", label = "With timbrels and with dances", line = "se-15-20" },
+]
+
+[[scenes.beats]]
+id = "se-saved"
+when = "watch"
+hint = "Listen to Moses and the people sing."
+lines = ["se-14-30", "se-15-1", "se-15-2"]
+
+[[scenes.beats]]
+id = "se-miriam"
+when = "near miriam"
+hint = "Go to the women with timbrels."
+lines = ["se-15-20"]
+
+[[scenes.beats]]
+id = "se-sang"
+when = "ask"
+lines = ["se-15-21"]
+ask = { prompt = "Who leads the women with a timbrel?", options = [
+  { text = "Miriam the prophetess, the sister of Aaron", correct = true, line = "se-15-20" },
+  { text = "Pharaoh's daughter" },
+  { text = "Sarah" },
+] }
+
+[retell]
+teller = "The old one who crossed"
+listener = "A child"
+intro = [
+  { id = "rt-se", layer = "daily_life", text = "Years later, one who crossed the sea as a child tells it, and the listener tells it back." },
+]
+
+[[retell.cards]]
+id = "c-se-bones"
+kind = "pick"
+prompt = "What did Moses carry out of Egypt, as Joseph had asked?"
+hint = "From the end of Genesis."
+options = [
+  { text = "The bones of Joseph", correct = true, line = "se-13-19" },
+  { text = "Pharaoh's crown" },
+  { text = "The cup of Joseph" },
+]
+
+[[retell.cards]]
+id = "c-se-pillar"
+kind = "pick"
+prompt = "What led them by night?"
+hint = "By day it was a cloud."
+options = [
+  { text = "A pillar of fire", correct = true, line = "se-13-21" },
+  { text = "The moon" },
+  { text = "A great star" },
+]
+
+[[retell.cards]]
+id = "c-se-order"
+kind = "order"
+prompt = "Put these in order."
+hint = "From Etham to the song."
+items = [
+  { text = "They camp at Etham", line = "se-13-20" },
+  { text = "Pharaoh's chariots draw near", line = "se-14-10" },
+  { text = "A strong east wind divides the sea", line = "se-14-21" },
+  { text = "Israel walks on dry land in the midst of the sea", line = "se-14-29" },
+  { text = "Miriam takes a timbrel", line = "se-15-20" },
+]
+
+[[retell.cards]]
+id = "c-se-walls"
+kind = "pick"
+prompt = "How did the waters stand as they crossed?"
+hint = "Right and left."
+options = [
+  { text = "As a wall on the right hand and on the left", correct = true, line = "se-14-22" },
+  { text = "Frozen like ice" },
+  { text = "Low, up to their knees" },
+]
+
+[[retell.cards]]
+id = "c-se-song"
+kind = "pick"
+prompt = "What did Miriam sing?"
+hint = "She answered them."
+options = [
+  { text = "Sing ye to the LORD, for he hath triumphed gloriously", correct = true, line = "se-15-21" },
+  { text = "We are home at last" },
+  { text = "Pharaoh is king no more" },
+]

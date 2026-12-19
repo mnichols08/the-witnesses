@@ -1,0 +1,262 @@
+# Nebo. Written with tools/chapter_writer.py; checked by `witness check`.
+id = "24-nebo"
+number = 24
+title = "Nebo"
+witness = "A young guide at the edge of the land"
+passages = ["Deuteronomy 6:4-7", "Deuteronomy 31:1-8", "Deuteronomy 31:24-26", "Deuteronomy 32:1-4", "Deuteronomy 34:1-12"]
+translation = "KJV"
+notes = [
+  "The words of Deuteronomy 6:4, Hear, O Israel, in Hebrew the Shema, are said morning and evening in Jewish prayer.",
+  "The Quran names Moses, Musa, more often than any other prophet.",
+]
+words = [
+  { hebrew = "שְׁמַע", translit = "shema", meaning = "hear; listen and obey", ref = "Deuteronomy 6:4" },
+  { hebrew = "אֶחָד", translit = "echad", meaning = "one", ref = "Deuteronomy 6:4" },
+  { hebrew = "צוּר", translit = "tzur", meaning = "rock", ref = "Deuteronomy 32:4" },
+]
+
+[[scenes]]
+id = "nb-hear"
+title = "Hear, O Israel"
+intro = [
+  { id = "nb-you", layer = "daily_life", text = "You were a little child at Kadesh. Now you are grown, on the plains of Moab across from Jericho, and the forty years are almost done." },
+  { id = "nb-old", layer = "daily_life", text = "Moses is speaking to all the people, day after day. You lead the old ones who cannot see to where they can hear." },
+]
+tasks = [
+  { id = "t-nb-lead", verb = "lead", lines = [{ id = "t-nb-lead-l", layer = "daily_life", text = "You take an old woman's hand and walk her slowly to a place near the front." }] },
+  { id = "t-nb-water", verb = "carry water", lines = [{ id = "t-nb-water-l", layer = "daily_life", text = "You carry water along the rows of listeners." }] },
+]
+event = [
+  { id = "nb-6-4", layer = "scripture", ref = "Deuteronomy 6:4", text = "Hear, O Israel: The LORD our God is one LORD:" },
+  { id = "nb-6-5", layer = "scripture", ref = "Deuteronomy 6:5", text = "And thou shalt love the LORD thy God with all thine heart, and with all thy soul, and with all thy might." },
+  { id = "nb-6-6", layer = "scripture", ref = "Deuteronomy 6:6", text = "And these words, which I command thee this day, shall be in thine heart:" },
+  { id = "nb-6-7", layer = "scripture", ref = "Deuteronomy 6:7", text = "And thou shalt teach them diligently unto thy children, and shalt talk of them when thou sittest in thine house, and when thou walkest by the way, and when thou liest down, and when thou risest up." },
+]
+marks = [
+  { id = "m-nb-6-4", label = "The LORD our God is one LORD", line = "nb-6-4" },
+  { id = "m-nb-6-5", label = "All thine heart, all thy soul, all thy might", line = "nb-6-5" },
+  { id = "m-nb-6-7", label = "Teach them diligently unto thy children", line = "nb-6-7" },
+]
+
+[[scenes.beats]]
+id = "nb-lead-old"
+when = "near elder"
+hint = "Lead the old man to the front to hear."
+lines = ["nb-6-4"]
+
+[[scenes.beats]]
+id = "nb-love"
+when = "ask"
+lines = ["nb-6-5"]
+ask = { prompt = "With what are they to love the LORD their God?", options = [
+  { text = "With all thine heart, soul and might", correct = true, line = "nb-6-5" },
+  { text = "With gold and offerings" },
+  { text = "With the sword" },
+] }
+
+[[scenes.beats]]
+id = "nb-teach"
+when = "watch"
+hint = "Listen."
+lines = ["nb-6-6", "nb-6-7"]
+
+[[scenes]]
+id = "nb-joshua"
+title = "Be strong"
+intro = [
+  { id = "nb-day", layer = "daily_life", text = "One morning Moses calls Joshua out before everyone." },
+]
+event = [
+  { id = "nb-31-1", layer = "retelling", ref = "Deuteronomy 31:1-3", text = "Moses spoke these words to all Israel: he was an hundred and twenty years old that day, and could no more go out and come in, and the LORD had said he would not go over this Jordan. The LORD would go over before them, and Joshua would go over before them." },
+  { id = "nb-31-4", layer = "retelling", ref = "Deuteronomy 31:4-5", text = "The LORD would do to the nations as he did to Sihon and Og, and they were to do according to all the commandments." },
+  { id = "nb-31-6", layer = "scripture", ref = "Deuteronomy 31:6", text = "Be strong and of a good courage, fear not, nor be afraid of them: for the LORD thy God, he it is that doth go with thee; he will not fail thee, nor forsake thee." },
+  { id = "nb-31-7", layer = "retelling", ref = "Deuteronomy 31:7", text = "Moses called unto Joshua and said to him in the sight of all Israel, be strong and of a good courage, for thou must go with this people unto the land, and thou shalt cause them to inherit it." },
+  { id = "nb-31-8", layer = "scripture", ref = "Deuteronomy 31:8", text = "And the LORD, he it is that doth go before thee; he will be with thee, he will not fail thee, neither forsake thee: fear not, neither be dismayed." },
+]
+marks = [
+  { id = "m-nb-31-1", label = "Thou shalt not go over this Jordan", line = "nb-31-1" },
+  { id = "m-nb-31-6", label = "Be strong and of a good courage", line = "nb-31-6" },
+  { id = "m-nb-31-8", label = "He will not fail thee, neither forsake thee", line = "nb-31-8" },
+]
+
+[[scenes.beats]]
+id = "nb-120"
+when = "ask"
+lines = ["nb-31-1"]
+ask = { prompt = "How old is Moses on that day?", options = [
+  { text = "An hundred and twenty years", correct = true, line = "nb-31-1" },
+  { text = "Eighty years" },
+  { text = "Forty years" },
+] }
+
+[[scenes.beats]]
+id = "nb-nations"
+when = "watch"
+hint = "Listen."
+lines = ["nb-31-4", "nb-31-6"]
+
+[[scenes.beats]]
+id = "nb-charge"
+when = "near joshua"
+hint = "Go closer to where Joshua stands."
+lines = ["nb-31-7", "nb-31-8"]
+
+[[scenes]]
+id = "nb-book"
+title = "The book and the song"
+intro = [
+  { id = "nb-scroll", layer = "daily_life", text = "Moses has written everything down. The Levites gather by the ark." },
+]
+tasks = [
+  { id = "t-nb-carry", verb = "carry water", lines = [{ id = "t-nb-carry-l", layer = "daily_life", text = "You carry water to the Levites standing in the sun." }] },
+]
+event = [
+  { id = "nb-31-24", layer = "retelling", ref = "Deuteronomy 31:24-26", text = "When Moses had made an end of writing the words of this law in a book, he commanded the Levites which bare the ark of the covenant to take this book of the law and put it in the side of the ark, that it might be there for a witness." },
+  { id = "nb-32-1", layer = "scripture", ref = "Deuteronomy 32:1", text = "Give ear, O ye heavens, and I will speak; and hear, O earth, the words of my mouth." },
+  { id = "nb-32-2", layer = "scripture", ref = "Deuteronomy 32:2", text = "My doctrine shall drop as the rain, my speech shall distil as the dew, as the small rain upon the tender herb, and as the showers upon the grass:" },
+  { id = "nb-32-3", layer = "retelling", ref = "Deuteronomy 32:3", text = "Because I will publish the name of the LORD: ascribe ye greatness unto our God." },
+  { id = "nb-32-4", layer = "scripture", ref = "Deuteronomy 32:4", text = "He is the Rock, his work is perfect: for all his ways are judgment: a God of truth and without iniquity, just and right is he." },
+]
+marks = [
+  { id = "m-nb-31-24", label = "In the side of the ark, for a witness", line = "nb-31-24" },
+  { id = "m-nb-32-2", label = "My doctrine shall drop as the rain", line = "nb-32-2" },
+  { id = "m-nb-32-4", label = "He is the Rock, his work is perfect", line = "nb-32-4" },
+]
+
+[[scenes.beats]]
+id = "nb-ark"
+when = "near ark"
+hint = "Take water to the Levites at the ark."
+lines = ["nb-31-24"]
+
+[[scenes.beats]]
+id = "nb-song"
+when = "watch"
+hint = "Listen to the song."
+lines = ["nb-32-1", "nb-32-2", "nb-32-3"]
+
+[[scenes.beats]]
+id = "nb-rock"
+when = "ask"
+lines = ["nb-32-4"]
+ask = { prompt = "In the song, what is the LORD called?", options = [
+  { text = "The Rock, whose work is perfect", correct = true, line = "nb-32-4" },
+  { text = "The River" },
+  { text = "The King of Moab" },
+] }
+
+[[scenes]]
+id = "nb-view"
+title = "The top of Pisgah"
+intro = [
+  { id = "nb-climb", layer = "daily_life", text = "Moses walks out of the camp toward the mountain alone. No one follows." },
+]
+event = [
+  { id = "nb-34-1", layer = "retelling", ref = "Deuteronomy 34:1-3", text = "Moses went up from the plains of Moab unto the mountain of Nebo, to the top of Pisgah, over against Jericho, and the LORD shewed him all the land: Gilead unto Dan, all Naphtali, Ephraim and Manasseh, all Judah unto the utmost sea, the south, and the plain of the valley of Jericho, the city of palm trees, unto Zoar." },
+  { id = "nb-34-4", layer = "scripture", ref = "Deuteronomy 34:4", text = "And the LORD said unto him, This is the land which I sware unto Abraham, unto Isaac, and unto Jacob, saying, I will give it unto thy seed: I have caused thee to see it with thine eyes, but thou shalt not go over thither." },
+  { id = "nb-34-5", layer = "scripture", ref = "Deuteronomy 34:5", text = "So Moses the servant of the LORD died there in the land of Moab, according to the word of the LORD." },
+  { id = "nb-34-6", layer = "scripture", ref = "Deuteronomy 34:6", text = "And he buried him in a valley in the land of Moab, over against Bethpeor: but no man knoweth of his sepulchre unto this day." },
+  { id = "nb-34-7", layer = "scripture", ref = "Deuteronomy 34:7", text = "And Moses was an hundred and twenty years old when he died: his eye was not dim, nor his natural force abated." },
+  { id = "nb-34-8", layer = "retelling", ref = "Deuteronomy 34:8", text = "The children of Israel wept for Moses in the plains of Moab thirty days." },
+  { id = "nb-34-9", layer = "retelling", ref = "Deuteronomy 34:9", text = "Joshua the son of Nun was full of the spirit of wisdom, for Moses had laid his hands upon him, and the children of Israel hearkened unto him." },
+  { id = "nb-34-10", layer = "scripture", ref = "Deuteronomy 34:10", text = "And there arose not a prophet since in Israel like unto Moses, whom the LORD knew face to face," },
+  { id = "nb-34-11", layer = "retelling", ref = "Deuteronomy 34:11-12", text = "None like him in all the signs and wonders which the LORD sent him to do in Egypt, and in all that mighty hand and great terror which Moses shewed in the sight of all Israel." },
+]
+marks = [
+  { id = "m-nb-34-4", label = "Thou shalt not go over thither", line = "nb-34-4" },
+  { id = "m-nb-34-6", label = "No man knoweth of his sepulchre", line = "nb-34-6" },
+  { id = "m-nb-34-7", label = "His eye was not dim", line = "nb-34-7" },
+  { id = "m-nb-34-10", label = "Whom the LORD knew face to face", line = "nb-34-10" },
+]
+
+[[scenes.beats]]
+id = "nb-up"
+when = "near foot"
+hint = "Walk as far as the foot of the mountain."
+lines = ["nb-34-1", "nb-34-4"]
+
+[[scenes.beats]]
+id = "nb-died"
+when = "watch"
+hint = "Wait at the foot of Nebo."
+lines = ["nb-34-5", "nb-34-6", "nb-34-7"]
+
+[[scenes.beats]]
+id = "nb-mourn"
+when = "rest"
+hint = "Mourn with the camp."
+lines = ["nb-34-8", "nb-34-9"]
+
+[[scenes.beats]]
+id = "nb-face"
+when = "ask"
+lines = ["nb-34-10", "nb-34-11"]
+ask = { prompt = "How did the LORD know Moses, the text says?", options = [
+  { text = "Face to face", correct = true, line = "nb-34-10" },
+  { text = "Only in dreams" },
+  { text = "Through Aaron" },
+] }
+
+[retell]
+teller = "The guide"
+listener = "A child born in the wilderness"
+intro = [
+  { id = "rt-nb", layer = "daily_life", text = "The guide sits by a fire on the plains of Moab and tells a child born in the wilderness, as Moses told them all. The child tells it back." },
+]
+
+[[retell.cards]]
+id = "c-nb-shema"
+kind = "pick"
+prompt = "What are the first words of the Shema?"
+hint = "Hear."
+options = [
+  { text = "Hear, O Israel: The LORD our God is one LORD", correct = true, line = "nb-6-4" },
+  { text = "In the beginning God created" },
+  { text = "Let my people go" },
+]
+
+[[retell.cards]]
+id = "c-nb-teach"
+kind = "pick"
+prompt = "Where are these words to be taught?"
+hint = "Every part of the day."
+options = [
+  { text = "In thine house, by the way, lying down and rising up", correct = true, line = "nb-6-7" },
+  { text = "Only in the tabernacle" },
+  { text = "Only on the sabbath" },
+]
+
+[[retell.cards]]
+id = "c-nb-courage"
+kind = "pick"
+prompt = "What did Moses say to Joshua before all Israel?"
+hint = "Twice in the chapter."
+options = [
+  { text = "Be strong and of a good courage", correct = true, line = "nb-31-7" },
+  { text = "Go back to Egypt" },
+  { text = "Wait for another forty years" },
+]
+
+[[retell.cards]]
+id = "c-nb-order"
+kind = "order"
+prompt = "Put these in order."
+hint = "From the plains of Moab to the mourning."
+items = [
+  { text = "Hear, O Israel", line = "nb-6-4" },
+  { text = "Moses charges Joshua", line = "nb-31-7" },
+  { text = "The book is put in the side of the ark", line = "nb-31-24" },
+  { text = "Moses sees the land from Pisgah", line = "nb-34-1" },
+  { text = "Israel weeps for Moses thirty days", line = "nb-34-8" },
+]
+
+[[retell.cards]]
+id = "c-nb-grave"
+kind = "pick"
+prompt = "What is known of where Moses was buried?"
+hint = "In a valley in Moab."
+options = [
+  { text = "No man knoweth of his sepulchre unto this day", correct = true, line = "nb-34-6" },
+  { text = "He lies in the cave of Machpelah" },
+  { text = "He was buried at Sinai" },
+]

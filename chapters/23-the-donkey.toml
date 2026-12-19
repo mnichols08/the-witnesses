@@ -1,0 +1,241 @@
+# The Donkey. Written with tools/chapter_writer.py; checked by `witness check`.
+id = "23-the-donkey"
+number = 23
+title = "The Donkey"
+witness = "Balaam's donkey"
+passages = ["Numbers 22:2-6", "Numbers 22:21-35", "Numbers 23:7-12", "Numbers 24:5-6", "Numbers 24:10"]
+translation = "KJV"
+notes = [
+  "The words How goodly are thy tents, O Jacob (Numbers 24:5), in Hebrew Ma tovu, open the morning prayers in many synagogues to this day.",
+]
+words = [
+  { hebrew = "אָתוֹן", translit = "aton", meaning = "a she ass", ref = "Numbers 22:23" },
+  { hebrew = "בָּרֵךְ", translit = "barekh", meaning = "bless", ref = "Numbers 23:11" },
+  { hebrew = "מַה־טֹּבוּ", translit = "ma tovu", meaning = "how goodly", ref = "Numbers 24:5" },
+]
+
+[[scenes]]
+id = "dk-sent"
+title = "Princes from Moab"
+intro = [
+  { id = "dk-you", layer = "daily_life", text = "You are a she ass. You have carried the same man for as long as you remember. You know his weight and his moods." },
+]
+tasks = [
+  { id = "t-dk-graze", verb = "graze", lines = [{ id = "t-dk-graze-l", layer = "daily_life", text = "You crop the dry grass by the wall." }] },
+  { id = "t-dk-bray", verb = "bray", lines = [{ id = "t-dk-bray-l", layer = "daily_life", text = "You bray at the strangers' horses. They stamp." }] },
+]
+event = [
+  { id = "dk-22-2", layer = "retelling", ref = "Numbers 22:2-4", text = "Balak the son of Zippor, king of Moab, saw all that Israel had done to the Amorites, and Moab was sore afraid of the people, because they were many." },
+  { id = "dk-22-5", layer = "retelling", ref = "Numbers 22:5-6", text = "He sent messengers to Balaam the son of Beor at Pethor, by the river, to say that a people had come out of Egypt and covered the face of the earth, and to ask him to come and curse them, for he knew that he whom Balaam blessed was blessed, and he whom he cursed was cursed." },
+]
+marks = [
+  { id = "m-dk-22-5", label = "Come, curse me this people", line = "dk-22-5" },
+]
+
+[[scenes.beats]]
+id = "dk-messengers"
+when = "watch"
+hint = "Watch the strangers at your master's door."
+lines = ["dk-22-2", "dk-22-5"]
+
+[[scenes]]
+id = "dk-road"
+title = "Three times"
+intro = [
+  { id = "dk-saddle", layer = "daily_life", text = "Early in the morning a saddle goes on your back, and Balaam's weight after it." },
+]
+event = [
+  { id = "dk-22-21", layer = "scripture", ref = "Numbers 22:21", text = "And Balaam rose up in the morning, and saddled his ass, and went with the princes of Moab." },
+  { id = "dk-22-22", layer = "retelling", ref = "Numbers 22:22", text = "God's anger was kindled because he went, and the angel of the LORD stood in the way for an adversary against him. He was riding upon his ass, and his two servants were with him." },
+  { id = "dk-light", layer = "daily_life", text = "Ahead in the road there is a light standing, and something in it like a drawn sword. Balaam does not see it. You do." },
+  { id = "dk-22-23", layer = "scripture", ref = "Numbers 22:23", text = "And the ass saw the angel of the LORD standing in the way, and his sword drawn in his hand: and the ass turned aside out of the way, and went into the field: and Balaam smote the ass, to turn her into the way." },
+  { id = "dk-22-24", layer = "scripture", ref = "Numbers 22:24", text = "But the angel of the LORD stood in a path of the vineyards, a wall being on this side, and a wall on that side." },
+  { id = "dk-22-25", layer = "scripture", ref = "Numbers 22:25", text = "And when the ass saw the angel of the LORD, she thrust herself unto the wall, and crushed Balaam’s foot against the wall: and he smote her again." },
+  { id = "dk-22-26", layer = "scripture", ref = "Numbers 22:26", text = "And the angel of the LORD went further, and stood in a narrow place, where was no way to turn either to the right hand or to the left." },
+  { id = "dk-22-27", layer = "scripture", ref = "Numbers 22:27", text = "And when the ass saw the angel of the LORD, she fell down under Balaam: and Balaam’s anger was kindled, and he smote the ass with a staff." },
+]
+marks = [
+  { id = "m-dk-22-23", label = "The ass saw the angel standing in the way", line = "dk-22-23" },
+  { id = "m-dk-22-25", label = "Crushed Balaam's foot against the wall", line = "dk-22-25" },
+  { id = "m-dk-22-27", label = "She fell down under Balaam", line = "dk-22-27" },
+]
+
+[[scenes.beats]]
+id = "dk-out"
+when = "watch"
+hint = "Carry Balaam down the road."
+lines = ["dk-22-21", "dk-22-22"]
+
+[[scenes.beats]]
+id = "dk-see"
+when = "watch"
+hint = "Look at the road ahead."
+lines = ["dk-light"]
+
+[[scenes.beats]]
+id = "dk-field"
+when = "near field"
+hint = "Turn aside out of the way, into the field."
+lines = ["dk-22-23"]
+
+[[scenes.beats]]
+id = "dk-wall"
+when = "near wall"
+hint = "Go on, between the vineyard walls."
+lines = ["dk-22-24", "dk-22-25"]
+
+[[scenes.beats]]
+id = "dk-narrow"
+when = "rest"
+hint = "There is no way to turn. Lie down."
+lines = ["dk-22-26", "dk-22-27"]
+
+[[scenes]]
+id = "dk-speaks"
+title = "What have I done?"
+intro = [
+  { id = "dk-down", layer = "daily_life", text = "You lie in the narrow place with the stick coming down on you." },
+]
+event = [
+  { id = "dk-22-28", layer = "scripture", ref = "Numbers 22:28", text = "And the LORD opened the mouth of the ass, and she said unto Balaam, What have I done unto thee, that thou hast smitten me these three times?" },
+  { id = "dk-22-29", layer = "scripture", ref = "Numbers 22:29", text = "And Balaam said unto the ass, Because thou hast mocked me: I would there were a sword in mine hand, for now would I kill thee." },
+  { id = "dk-22-30", layer = "scripture", ref = "Numbers 22:30", text = "And the ass said unto Balaam, Am not I thine ass, upon which thou hast ridden ever since I was thine unto this day? was I ever wont to do so unto thee? And he said, Nay." },
+  { id = "dk-22-31", layer = "scripture", ref = "Numbers 22:31", text = "Then the LORD opened the eyes of Balaam, and he saw the angel of the LORD standing in the way, and his sword drawn in his hand: and he bowed down his head, and fell flat on his face." },
+  { id = "dk-22-32", layer = "retelling", ref = "Numbers 22:32-33", text = "The angel asked why he had smitten his ass these three times, and said he had gone out to withstand him, because his way was perverse. The ass saw him and turned from him these three times, and unless she had turned, surely he had slain Balaam and saved her alive." },
+  { id = "dk-22-34", layer = "retelling", ref = "Numbers 22:34-35", text = "Balaam said, I have sinned, for I knew not that thou stoodest in the way, and if it displease thee I will get me back again. The angel told him to go with the men, but only the word that he spoke to him, that he should speak. So Balaam went with the princes of Balak." },
+]
+marks = [
+  { id = "m-dk-22-28", label = "The LORD opened the mouth of the ass", line = "dk-22-28" },
+  { id = "m-dk-22-30", label = "Am not I thine ass, upon which thou hast ridden?", line = "dk-22-30" },
+  { id = "m-dk-22-31", label = "The LORD opened the eyes of Balaam", line = "dk-22-31" },
+]
+
+[[scenes.beats]]
+id = "dk-mouth"
+when = "watch"
+hint = "Lie still."
+lines = ["dk-22-28", "dk-22-29"]
+
+[[scenes.beats]]
+id = "dk-asks"
+when = "ask"
+lines = ["dk-22-30"]
+ask = { prompt = "The ass asks Balaam a question. What is it about?", options = [
+  { text = "Whether she was ever wont to do so unto him", correct = true, line = "dk-22-30" },
+  { text = "Why he goes to Moab" },
+  { text = "Where the water is" },
+] }
+
+[[scenes.beats]]
+id = "dk-eyes"
+when = "watch"
+hint = "Watch your master."
+lines = ["dk-22-31", "dk-22-32", "dk-22-34"]
+
+[[scenes]]
+id = "dk-heights"
+title = "From the top of the rocks"
+intro = [
+  { id = "dk-tied", layer = "daily_life", text = "On a high place in Moab you are tied to a post. Below you, in the plain, the tents of Israel go on and on." },
+]
+tasks = [
+  { id = "t-dk-wait", verb = "graze", lines = [{ id = "t-dk-wait-l", layer = "daily_life", text = "You find a little grass between the stones and eat it slowly." }] },
+]
+event = [
+  { id = "dk-23-7", layer = "retelling", ref = "Numbers 23:7", text = "Balaam took up his parable and said that Balak had brought him from Aram, out of the mountains of the east, saying, come, curse me Jacob, and come, defy Israel." },
+  { id = "dk-23-8", layer = "scripture", ref = "Numbers 23:8", text = "How shall I curse, whom God hath not cursed? or how shall I defy, whom the LORD hath not defied?" },
+  { id = "dk-23-9", layer = "retelling", ref = "Numbers 23:9-10", text = "From the top of the rocks I see him, and from the hills I behold him: lo, the people shall dwell alone. Who can count the dust of Jacob? Let me die the death of the righteous." },
+  { id = "dk-23-11", layer = "retelling", ref = "Numbers 23:11-12", text = "Balak said, I took thee to curse mine enemies, and behold, thou hast blessed them altogether. Balaam said, must I not take heed to speak that which the LORD hath put in my mouth?" },
+  { id = "dk-24-5", layer = "scripture", ref = "Numbers 24:5", text = "How goodly are thy tents, O Jacob, and thy tabernacles, O Israel!" },
+  { id = "dk-24-6", layer = "scripture", ref = "Numbers 24:6", text = "As the valleys are they spread forth, as gardens by the river’s side, as the trees of lign aloes which the LORD hath planted, and as cedar trees beside the waters." },
+  { id = "dk-24-10", layer = "retelling", ref = "Numbers 24:10", text = "Balak's anger was kindled against Balaam, and he smote his hands together, and said, I called thee to curse mine enemies, and behold, thou hast altogether blessed them these three times." },
+]
+marks = [
+  { id = "m-dk-23-8", label = "How shall I curse, whom God hath not cursed?", line = "dk-23-8" },
+  { id = "m-dk-23-9", label = "The people shall dwell alone", line = "dk-23-9" },
+  { id = "m-dk-24-5", label = "How goodly are thy tents, O Jacob", line = "dk-24-5" },
+]
+
+[[scenes.beats]]
+id = "dk-parable"
+when = "near post"
+hint = "Stand by your post on the height."
+lines = ["dk-23-7", "dk-23-8"]
+
+[[scenes.beats]]
+id = "dk-blessed"
+when = "ask"
+lines = ["dk-23-9", "dk-23-11"]
+ask = { prompt = "Balak wanted a curse. What did Balaam give?", options = [
+  { text = "A blessing", correct = true, line = "dk-23-11" },
+  { text = "A curse" },
+  { text = "Nothing at all" },
+] }
+
+[[scenes.beats]]
+id = "dk-tents"
+when = "watch"
+hint = "Look down at the tents in the plain."
+lines = ["dk-24-5", "dk-24-6", "dk-24-10"]
+
+[retell]
+teller = "A shepherd of Moab"
+listener = "A child"
+intro = [
+  { id = "rt-dk", layer = "daily_life", text = "A shepherd of Moab who was there that day tells of the ass that saw, and the child tells it back." },
+]
+
+[[retell.cards]]
+id = "c-dk-saw"
+kind = "pick"
+prompt = "What did the ass see that Balaam did not?"
+hint = "In the way, with a sword."
+options = [
+  { text = "The angel of the LORD standing in the way", correct = true, line = "dk-22-23" },
+  { text = "A lion in the field" },
+  { text = "Israel's camp" },
+]
+
+[[retell.cards]]
+id = "c-dk-order"
+kind = "order"
+prompt = "Put the three turnings in order."
+hint = "Each place was narrower."
+items = [
+  { text = "She turned aside into the field", line = "dk-22-23" },
+  { text = "She crushed his foot against the wall", line = "dk-22-25" },
+  { text = "She fell down under Balaam", line = "dk-22-27" },
+]
+
+[[retell.cards]]
+id = "c-dk-ask"
+kind = "pick"
+prompt = "What did the ass say first when her mouth was opened?"
+hint = "Three times."
+options = [
+  { text = "What have I done unto thee, that thou hast smitten me these three times?", correct = true, line = "dk-22-28" },
+  { text = "Turn back to Pethor" },
+  { text = "I am tired" },
+]
+
+[[retell.cards]]
+id = "c-dk-curse"
+kind = "pick"
+prompt = "What did Balaam say about cursing Israel?"
+hint = "God had not cursed them."
+options = [
+  { text = "How shall I curse, whom God hath not cursed?", correct = true, line = "dk-23-8" },
+  { text = "I will curse them tomorrow" },
+  { text = "Pay me more" },
+]
+
+[[retell.cards]]
+id = "c-dk-tents"
+kind = "pick"
+prompt = "What did Balaam say of the tents of Jacob?"
+hint = "Ma tovu."
+options = [
+  { text = "How goodly are thy tents", correct = true, line = "dk-24-5" },
+  { text = "How few are thy tents" },
+  { text = "Thy tents shall fall" },
+]

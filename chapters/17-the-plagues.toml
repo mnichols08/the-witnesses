@@ -1,0 +1,315 @@
+# The Plagues. Written with tools/chapter_writer.py; checked by `witness check`.
+id = "17-the-plagues"
+number = 17
+title = "The Plagues"
+witness = "A Hebrew child in Goshen"
+passages = ["Exodus 5:1-2", "Exodus 5:6-9", "Exodus 7:20-21", "Exodus 8:6", "Exodus 8:17", "Exodus 8:22-24", "Exodus 9:6", "Exodus 9:10", "Exodus 9:23-26", "Exodus 10:13-15", "Exodus 10:21-23", "Exodus 12:3-13", "Exodus 12:29-39"]
+translation = "KJV"
+notes = [
+  "The Passover meal the text describes is still kept in Jewish homes every spring, with unleavened bread and bitter herbs, and the story told again to the children at the table.",
+]
+words = [
+  { hebrew = "מַצּוֹת", translit = "matzot", meaning = "unleavened bread", ref = "Exodus 12:8" },
+  { hebrew = "מְרֹרִים", translit = "merorim", meaning = "bitter herbs", ref = "Exodus 12:8" },
+  { hebrew = "פֶּסַח", translit = "Pesach", meaning = "the passover", ref = "Exodus 12:11" },
+]
+
+[[scenes]]
+id = "pl-straw"
+title = "No straw"
+intro = [
+  { id = "pl-you", layer = "daily_life", text = "You are a Hebrew child in Goshen. Moses and Aaron have gone in to Pharaoh. Everyone is waiting." },
+]
+tasks = [
+  { id = "t-pl-stubble", verb = "gather stubble", lines = [{ id = "t-pl-stubble-l", layer = "daily_life", text = "You pull dry stubble from the field edge, since there is no straw given." }] },
+]
+event = [
+  { id = "pl-5-1", layer = "scripture", ref = "Exodus 5:1", text = "And afterward Moses and Aaron went in, and told Pharaoh, Thus saith the LORD God of Israel, Let my people go, that they may hold a feast unto me in the wilderness." },
+  { id = "pl-5-2", layer = "scripture", ref = "Exodus 5:2", text = "And Pharaoh said, Who is the LORD, that I should obey his voice to let Israel go? I know not the LORD, neither will I let Israel go." },
+  { id = "pl-5-6", layer = "retelling", ref = "Exodus 5:6-9", text = "That same day Pharaoh commanded the taskmasters to give the people no more straw to make brick, but to let them go and gather straw for themselves, and yet to lay on them the same tale of bricks, for he said they were idle." },
+]
+marks = [
+  { id = "m-pl-5-1", label = "Let my people go", line = "pl-5-1" },
+  { id = "m-pl-5-2", label = "Who is the LORD, that I should obey his voice?", line = "pl-5-2" },
+  { id = "m-pl-5-6", label = "Gather straw for themselves", line = "pl-5-6" },
+]
+
+[[scenes.beats]]
+id = "pl-letgo"
+when = "watch"
+hint = "Watch the road from the palace."
+lines = ["pl-5-1", "pl-5-2"]
+
+[[scenes.beats]]
+id = "pl-nostraw"
+when = "ask"
+lines = ["pl-5-6"]
+ask = { prompt = "What does Pharaoh order after Moses asks?", options = [
+  { text = "No more straw, but the same number of bricks", correct = true, line = "pl-5-6" },
+  { text = "Three days of rest" },
+  { text = "Double wages" },
+] }
+
+[[scenes]]
+id = "pl-signs"
+title = "Blood, frogs, lice, flies"
+intro = [
+  { id = "pl-river", layer = "daily_life", text = "You go to the river for water, as you do every day." },
+]
+tasks = [
+  { id = "t-pl-dig", verb = "dig for water", lines = [{ id = "t-pl-dig-l", layer = "daily_life", text = "You dig in the sand beside the river and wait for clear water to seep in." }] },
+]
+event = [
+  { id = "pl-7-20", layer = "retelling", ref = "Exodus 7:20-21", text = "Moses and Aaron did as the LORD commanded. He lifted up the rod and smote the waters of the river in the sight of Pharaoh, and all the waters were turned to blood. The fish died, the river stank, and the Egyptians could not drink of it." },
+  { id = "pl-8-6", layer = "scripture", ref = "Exodus 8:6", text = "And Aaron stretched out his hand over the waters of Egypt; and the frogs came up, and covered the land of Egypt." },
+  { id = "pl-8-17", layer = "retelling", ref = "Exodus 8:17", text = "Aaron stretched out his hand with his rod and smote the dust of the earth, and it became lice in man and in beast throughout all the land of Egypt." },
+  { id = "pl-8-22", layer = "retelling", ref = "Exodus 8:22-24", text = "The LORD said he would sever in that day the land of Goshen, in which his people dwelt, that no swarms of flies should be there, and would put a division between his people and Pharaoh's people. There came a grievous swarm of flies into the house of Pharaoh and into all the land of Egypt." },
+  { id = "pl-clear", layer = "daily_life", text = "In Goshen the air is clear. Across the fields you can see the dark cloud over the Egyptian houses." },
+  { id = "pl-9-6", layer = "retelling", ref = "Exodus 9:6", text = "On the morrow all the cattle of Egypt died, but of the cattle of the children of Israel died not one." },
+  { id = "pl-9-10", layer = "retelling", ref = "Exodus 9:10", text = "They took ashes of the furnace and stood before Pharaoh, and Moses sprinkled it up toward heaven, and it became a boil breaking forth with blains upon man and beast." },
+]
+marks = [
+  { id = "m-pl-7-20", label = "The waters turned to blood", line = "pl-7-20" },
+  { id = "m-pl-8-6", label = "The frogs came up", line = "pl-8-6" },
+  { id = "m-pl-8-22", label = "I will sever the land of Goshen", line = "pl-8-22" },
+  { id = "m-pl-9-6", label = "Of the cattle of Israel died not one", line = "pl-9-6" },
+]
+
+[[scenes.beats]]
+id = "pl-blood"
+when = "near river"
+hint = "Go down to the river."
+lines = ["pl-7-20"]
+
+[[scenes.beats]]
+id = "pl-frogs"
+when = "watch"
+hint = "Look at the ground."
+lines = ["pl-8-6", "pl-8-17"]
+
+[[scenes.beats]]
+id = "pl-flies"
+when = "ask"
+lines = ["pl-8-22"]
+ask = { prompt = "The swarms of flies come. What about Goshen?", options = [
+  { text = "No swarms of flies shall be there", correct = true, line = "pl-8-22" },
+  { text = "The flies are worse there" },
+  { text = "The people must leave it" },
+] }
+
+[[scenes.beats]]
+id = "pl-edge"
+when = "near field"
+hint = "Walk to the edge of Goshen."
+lines = ["pl-clear"]
+
+[[scenes.beats]]
+id = "pl-cattle"
+when = "watch"
+hint = "Watch the herds."
+lines = ["pl-9-6", "pl-9-10"]
+
+[[scenes]]
+id = "pl-spared"
+title = "Hail, locusts, darkness"
+intro = [
+  { id = "pl-sky", layer = "daily_life", text = "The sky over Egypt turns a color you have never seen." },
+]
+tasks = [
+  { id = "t-pl-herd", verb = "bring herd in", lines = [{ id = "t-pl-herd-l", layer = "daily_life", text = "You drive the goats under the roof of the pen." }] },
+]
+event = [
+  { id = "pl-9-23", layer = "retelling", ref = "Exodus 9:23-25", text = "Moses stretched forth his rod toward heaven, and the LORD sent thunder and hail, and the fire ran along upon the ground. The hail smote throughout all Egypt all that was in the field, man and beast, every herb, and brake every tree." },
+  { id = "pl-9-26", layer = "scripture", ref = "Exodus 9:26", text = "Only in the land of Goshen, where the children of Israel were, was there no hail." },
+  { id = "pl-10-13", layer = "retelling", ref = "Exodus 10:13-15", text = "An east wind blew all that day and night, and in the morning it brought the locusts. They covered the face of the whole earth so that the land was darkened, and ate every herb and all the fruit the hail had left, and there remained not any green thing through all the land of Egypt." },
+  { id = "pl-10-21", layer = "retelling", ref = "Exodus 10:21", text = "Moses was told to stretch out his hand toward heaven, that there might be darkness over the land of Egypt, even darkness which may be felt." },
+  { id = "pl-10-22", layer = "scripture", ref = "Exodus 10:22", text = "And Moses stretched forth his hand toward heaven; and there was a thick darkness in all the land of Egypt three days:" },
+  { id = "pl-10-23", layer = "scripture", ref = "Exodus 10:23", text = "They saw not one another, neither rose any from his place for three days: but all the children of Israel had light in their dwellings." },
+]
+marks = [
+  { id = "m-pl-9-23", label = "The fire ran along upon the ground", line = "pl-9-23" },
+  { id = "m-pl-9-26", label = "In Goshen was there no hail", line = "pl-9-26" },
+  { id = "m-pl-10-13", label = "The east wind brought the locusts", line = "pl-10-13" },
+  { id = "m-pl-10-23", label = "Light in their dwellings", line = "pl-10-23" },
+]
+
+[[scenes.beats]]
+id = "pl-hail"
+when = "watch"
+hint = "Watch the storm over Egypt."
+lines = ["pl-9-23"]
+
+[[scenes.beats]]
+id = "pl-nohail"
+when = "ask"
+lines = ["pl-9-26"]
+ask = { prompt = "Where was there no hail?", options = [
+  { text = "Only in the land of Goshen", correct = true, line = "pl-9-26" },
+  { text = "Only in Pharaoh's palace" },
+  { text = "Only by the river" },
+] }
+
+[[scenes.beats]]
+id = "pl-locusts"
+when = "near pen"
+hint = "Bring the goats into the pen."
+lines = ["pl-10-13"]
+
+[[scenes.beats]]
+id = "pl-dark"
+when = "watch"
+hint = "Look out over the land."
+lines = ["pl-10-21", "pl-10-22"]
+
+[[scenes.beats]]
+id = "pl-light"
+when = "near house"
+hint = "Go home."
+lines = ["pl-10-23"]
+
+[[scenes]]
+id = "pl-night"
+title = "The night of leaving"
+intro = [
+  { id = "pl-tenth", layer = "daily_life", text = "The family chooses a lamb, as the elders say. You keep it by the door and give it water." },
+]
+tasks = [
+  { id = "t-pl-herbs", verb = "gather herbs", lines = [{ id = "t-pl-herbs-l", layer = "daily_life", text = "You pull bitter herbs from the edge of the field. They smell sharp." }] },
+  { id = "t-pl-bake", verb = "bake flat bread", lines = [{ id = "t-pl-bake-l", layer = "daily_life", text = "You press dough flat with no leaven in it and lay it on the hot stone." }] },
+  { id = "t-pl-pack", verb = "pack", lines = [{ id = "t-pl-pack-l", layer = "daily_life", text = "You tie the kneading trough up in a cloth so it can be carried." }] },
+]
+event = [
+  { id = "pl-12-3", layer = "retelling", ref = "Exodus 12:3-5", text = "In the tenth day of the month every man was to take a lamb for a house, without blemish, a male of the first year, from the sheep or the goats." },
+  { id = "pl-12-6", layer = "retelling", ref = "Exodus 12:6-7", text = "They were to keep it until the fourteenth day, kill it in the evening, and take of the blood and strike it on the two side posts and on the upper door post of the houses where they ate it." },
+  { id = "pl-12-8", layer = "scripture", ref = "Exodus 12:8", text = "And they shall eat the flesh in that night, roast with fire, and unleavened bread; and with bitter herbs they shall eat it." },
+  { id = "pl-12-9", layer = "retelling", ref = "Exodus 12:9-10", text = "It was to be roast with fire, not eaten raw nor sodden with water, and nothing was to remain of it until the morning." },
+  { id = "pl-12-11", layer = "scripture", ref = "Exodus 12:11", text = "And thus shall ye eat it; with your loins girded, your shoes on your feet, and your staff in your hand; and ye shall eat it in haste: it is the LORD’s passover." },
+  { id = "pl-12-12", layer = "retelling", ref = "Exodus 12:12", text = "That night the LORD would pass through the land of Egypt and smite all the firstborn, and execute judgment against all the gods of Egypt." },
+  { id = "pl-12-13", layer = "scripture", ref = "Exodus 12:13", text = "And the blood shall be to you for a token upon the houses where ye are: and when I see the blood, I will pass over you, and the plague shall not be upon you to destroy you, when I smite the land of Egypt." },
+  { id = "pl-door", layer = "daily_life", text = "You eat standing, with your sandals on and a staff in your hand. No one goes out of the door." },
+  { id = "pl-12-29", layer = "scripture", ref = "Exodus 12:29", text = "And it came to pass, that at midnight the LORD smote all the firstborn in the land of Egypt, from the firstborn of Pharaoh that sat on his throne unto the firstborn of the captive that was in the dungeon; and all the firstborn of cattle." },
+  { id = "pl-12-30", layer = "retelling", ref = "Exodus 12:30", text = "Pharaoh rose up in the night, he and all his servants and all the Egyptians, and there was a great cry in Egypt, for there was not a house where there was not one dead." },
+  { id = "pl-12-31", layer = "retelling", ref = "Exodus 12:31-33", text = "He called for Moses and Aaron by night and said, rise up, get you forth from among my people, both ye and the children of Israel, and go, serve the LORD, and bless me also. The Egyptians were urgent upon the people to send them out in haste." },
+  { id = "pl-12-34", layer = "scripture", ref = "Exodus 12:34", text = "And the people took their dough before it was leavened, their kneadingtroughs being bound up in their clothes upon their shoulders." },
+  { id = "pl-12-35", layer = "retelling", ref = "Exodus 12:35-36", text = "The children of Israel asked of the Egyptians jewels of silver and gold and raiment, and the LORD gave the people favour in their sight." },
+  { id = "pl-12-37", layer = "retelling", ref = "Exodus 12:37-39", text = "They journeyed from Rameses to Succoth, about six hundred thousand on foot that were men, beside children, and a mixed multitude went up with them, and flocks and herds. They baked unleavened cakes of the dough, for they were thrust out of Egypt and could not tarry." },
+]
+marks = [
+  { id = "m-pl-12-8", label = "Unleavened bread and bitter herbs", line = "pl-12-8" },
+  { id = "m-pl-12-11", label = "Your loins girded, your shoes on your feet", line = "pl-12-11" },
+  { id = "m-pl-12-13", label = "When I see the blood, I will pass over you", line = "pl-12-13" },
+  { id = "m-pl-12-34", label = "Dough before it was leavened", line = "pl-12-34" },
+  { id = "m-pl-12-37", label = "From Rameses to Succoth", line = "pl-12-37" },
+]
+
+[[scenes.beats]]
+id = "pl-lamb"
+when = "watch"
+hint = "Listen to the elders' instructions."
+lines = ["pl-12-3", "pl-12-6"]
+
+[[scenes.beats]]
+id = "pl-meal"
+when = "ask"
+lines = ["pl-12-8"]
+ask = { prompt = "With what is the lamb to be eaten?", options = [
+  { text = "Unleavened bread and bitter herbs", correct = true, line = "pl-12-8" },
+  { text = "Wine and honey" },
+  { text = "Fish and lentils" },
+] }
+
+[[scenes.beats]]
+id = "pl-dress"
+when = "watch"
+hint = "Get ready as you are told."
+lines = ["pl-12-9", "pl-12-11", "pl-12-12"]
+
+[[scenes.beats]]
+id = "pl-blood-door"
+when = "near door"
+hint = "Go to the door of your house."
+lines = ["pl-12-13", "pl-door"]
+
+[[scenes.beats]]
+id = "pl-midnight"
+when = "rest"
+hint = "Wait inside through the night."
+lines = ["pl-12-29", "pl-12-30"]
+
+[[scenes.beats]]
+id = "pl-go"
+when = "watch"
+hint = "Hear the knocking at the door."
+lines = ["pl-12-31", "pl-12-34"]
+
+[[scenes.beats]]
+id = "pl-succoth"
+when = "near road"
+hint = "Walk out with everyone on the road."
+lines = ["pl-12-35", "pl-12-37"]
+
+[retell]
+teller = "The old one from Goshen"
+listener = "A child"
+intro = [
+  { id = "rt-pl", layer = "daily_life", text = "At the passover fire, an old one from Goshen tells it, and the child tells it back." },
+]
+
+[[retell.cards]]
+id = "c-pl-order"
+kind = "order"
+prompt = "Put the plagues you saw in order."
+hint = "The river came first."
+items = [
+  { text = "Water turned to blood", line = "pl-7-20" },
+  { text = "Frogs", line = "pl-8-6" },
+  { text = "Lice", line = "pl-8-17" },
+  { text = "Swarms of flies", line = "pl-8-22" },
+  { text = "Hail and fire", line = "pl-9-23" },
+  { text = "Locusts", line = "pl-10-13" },
+  { text = "Darkness", line = "pl-10-22" },
+]
+
+[[retell.cards]]
+id = "c-pl-goshen"
+kind = "pick"
+prompt = "During the darkness, what did the children of Israel have?"
+hint = "In their houses."
+options = [
+  { text = "Light in their dwellings", correct = true, line = "pl-10-23" },
+  { text = "A fire in the sky" },
+  { text = "A pillar of cloud" },
+]
+
+[[retell.cards]]
+id = "c-pl-blood"
+kind = "pick"
+prompt = "Where was the blood of the lamb put?"
+hint = "On the door."
+options = [
+  { text = "On the two side posts and the upper door post", correct = true, line = "pl-12-6" },
+  { text = "On the roof" },
+  { text = "On the threshold stone only" },
+]
+
+[[retell.cards]]
+id = "c-pl-dress"
+kind = "pick"
+prompt = "How were they to eat the passover?"
+hint = "Ready to go."
+options = [
+  { text = "In haste, with loins girded, shoes on, staff in hand", correct = true, line = "pl-12-11" },
+  { text = "Seated, slowly, after sundown" },
+  { text = "Outside under the stars" },
+]
+
+[[retell.cards]]
+id = "c-pl-dough"
+kind = "pick"
+prompt = "Why was the bread unleavened when they left?"
+hint = "There was no time."
+options = [
+  { text = "They took the dough before it was leavened", correct = true, line = "pl-12-34" },
+  { text = "Leaven was forbidden in Egypt" },
+  { text = "The Egyptians took their leaven" },
+]

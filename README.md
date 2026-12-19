@@ -86,11 +86,13 @@ Every crate except `witness-cli` does no file or OS access, so they compile to w
 
 ## Art rules
 
-The browser client draws everything in code. It follows the design rules: God is never shown (the voice in the cool of the day is wind and light), cherubims are light, and people are faceless silhouettes seen from a distance. Visual cues live in `web/src/cues.js`, keyed by chapter line ids, so the words always come from the checked chapter file.
+The browser client follows the design rules: God is never shown (the voice in the cool of the day is wind and light), cherubims are light, and people are faceless silhouettes seen from a distance. Visual cues live in `web/src/cues.js`, keyed by chapter line ids, so the words always come from the checked chapter file.
 
 Sound effects live in `web/assets/sound/`, prepared by `tools/prepare_sound.py` (even loudness, seamless loops); which story line plays which sound is in `web/src/sounds.js`. God's voice is never voiced: in the cool of the day it is only wind.
 
 Painted art lives in `web/assets/`, listed in `manifest.json`; any image that is missing falls back to shapes drawn in code. `tools/prepare_art.py` keys out the magenta background of generated sprites, slices sprite sheets into frames, and writes the manifest. The prompts used are in `art/PROMPTS.md`.
+
+After the first chapter the scenes use painted art too. Each land scene has a painted backdrop in `web/assets/scenes/<scene id>.webp` (prompts in `art/scene_prompts.json`, made by `tools/art_prompts.py`). Props, beasts and people use painted sprites in `web/assets/sprites/` (prompts in `art/sprite_prompts.json`), cut out with `tools/key_sprite.py`. A sprite replaces a drawn prop when there is a painting for the prop's state (the ark, Babel and the temple each have one per building stage) and is fitted into the box the drawn version would fill (`web/src/kit/sprites.js`). The story's moments have paintings too: the parted sea, the pillar of cloud and of fire, the cloud on Sinai, fire falling at Carmel, smoke, and Jacob's stairway, shown as light with no figures (`web/src/kit/effects.js`). People are hooded figures with their faces in shadow. Hills and peaks are left out where a painted backdrop already shows them.
 
 The art follows the text where the text is specific: the tree of knowledge has no apples (Genesis never names the fruit), the serpent is shown only as grass moving (its form before Genesis 3:14 is not described), and the man and woman are faceless silhouettes that change to fig-leaf aprons (3:7) and coats of skins (3:21).
 

@@ -37,13 +37,14 @@ const GROUND = {
 };
 
 /** Draws a named image standing on (x, y), scaled by k. Returns false if missing. */
-export function blit(ctx, name, x, y, k, flip = false, alpha = 1) {
+export function blit(ctx, name, x, y, k, flip = false, alpha = 1, filter = null) {
   const img = art[name];
   if (!img) return false;
   const w = img.width * k;
   const h = img.height * k;
   ctx.save();
   ctx.globalAlpha = alpha;
+  if (filter) ctx.filter = filter;
   ctx.translate(x, y);
   if (flip) ctx.scale(-1, 1);
   ctx.drawImage(img, -w / 2, -h, w, h);
@@ -443,12 +444,55 @@ export function drawAnimal(ctx, a, t) {
   ctx.restore();
 }
 
+let peopleStyle = 'eden';
+
+/** 'eden' draws the first people as bare silhouettes; 'robes' dresses everyone after. */
+export function setPeopleStyle(style) {
+  peopleStyle = style;
+}
+
+/** Small changes of cloth so a crowd isn't all one robe. Kept to earthy tones. */
+const ROBE_FILTERS = [null, 'brightness(0.75)', 'brightness(1.15) saturate(0.6)', 'sepia(0.5) brightness(0.95)', 'saturate(1.4) brightness(0.85)', 'hue-rotate(-18deg) saturate(0.9)'];
+
+/** Which painted figure to use for a person, or null to draw the old way. */
+function robeFor(p, figure) {
+  if (peopleStyle !== 'robes') return null;
+  let base = figure === 'woman' ? 'robe-woman' : figure === 'child' ? 'robe-child' : figure === 'soldier' ? 'soldier' : figure === 'elder' ? 'robe-elder' : 'robe-man';
+  const seed = Math.abs(Math.round(p.seed ?? hashId(p.id)));
+  if (base === 'robe-man' && seed % 5 === 3) base = 'robe-elder';
+  if (!art[`sprite_${base}_stand`]) return null;
+  const filter = base === 'soldier' ? null : ROBE_FILTERS[seed % ROBE_FILTERS.length];
+  return { base, filter };
+}
+
+function hashId(id = '') {
+  let h = 0;
+  for (const c of String(id)) h = (h * 31 + c.charCodeAt(0)) | 0;
+  return h;
+}
+
 /** A faceless figure seen from a distance. */
 export function drawPerson(ctx, p, t) {
   const figure = p.figure ?? (p.id === 'woman' ? 'woman' : 'man');
   const who = figure === 'woman' ? 'woman' : 'man';
   const height = (figure === 'child' ? 34 : who === 'man' ? 50 : 46) * (p.size ?? 1);
   const dress = p.tint === 'fig' || p.tint === 'skins' ? p.tint : 'base';
+  const robe = robeFor(p, figure);
+  if (robe) {
+    const pose = p.pose === 'lying' ? null : p.moving ? `walk_${Math.floor(t * 4 + (p.seed ?? 0)) % 2}` : 'stand';
+    if (pose) {
+      ctx.save();
+      if (p.alpha != null) ctx.globalAlpha = p.alpha;
+      ctx.fillStyle = 'rgba(0,0,0,0.2)';
+      ctx.beginPath();
+      ctx.ellipse(p.x, p.y + 22, height * 0.22, 4, 0, 0, TAU);
+      ctx.fill();
+      ctx.restore();
+      blit(ctx, `sprite_${robe.base}_${pose}`, p.x, p.y + 22, fitHeight(`sprite_${robe.base}_stand`, height * 1.08), (p.facing ?? 1) < 0, p.alpha ?? 1, robe.filter);
+      if (p.carry) drawCarried(ctx, p.carry, p.x + (p.facing ?? 1) * 8, p.y + 2 - (50 - height) * 0.4, t);
+      return;
+    }
+  }
   const stand = `person_${who}_${dress}_stand`;
   if (art[stand]) {
     let pose = 'stand';

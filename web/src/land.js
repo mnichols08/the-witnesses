@@ -9,6 +9,7 @@ import { GROUNDS } from './kit/ground.js';
 import { BUILDINGS } from './kit/buildings.js';
 import { OBJECTS } from './kit/objects.js';
 import { drawBeast } from './kit/creatures.js';
+import { drawPropSprite } from './kit/sprites.js';
 import { drawKitEffects } from './kit/effects.js';
 
 const TAU = Math.PI * 2;
@@ -148,7 +149,7 @@ const BACKDROP = { hilltop: -2000, peak: -2000, cave: -1000 };
 
 export function drawProp(ctx, p, t) {
   const fn = PROPS[p.kind];
-  if (fn) fn(ctx, p, t);
+  if (fn && !drawPropSprite(ctx, p, t, fn)) fn(ctx, p, t);
 }
 
 const PROPS = {

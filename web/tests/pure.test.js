@@ -141,3 +141,23 @@ test('every near target is on screen and reachable when its beat comes', async (
     }
   }
 });
+
+test('painted sprites replace only plain props, and every sprite in the manifest exists', async () => {
+  const { isPlain, poseFrame, spriteFor } = await import('../src/kit/sprites.js');
+  assert.equal(spriteFor({ kind: 'ark', x: 0, y: 0, stage: 1 }), 'sprite_ark-frame');
+  assert.equal(spriteFor({ kind: 'ark', x: 0, y: 0, stage: 3, door: 'open' }), 'sprite_ark-open');
+  assert.equal(spriteFor({ kind: 'temple', x: 0, y: 0, stage: 0 }), 'sprite_temple-found');
+  assert.equal(spriteFor({ kind: 'wall', x: 0, y: 0, window: 0.6, cord: true }), null);
+  assert.equal(spriteFor({ kind: 'wall', x: 0, y: 0, fallen: true }), 'sprite_wall-fallen');
+  assert.equal(isPlain({ kind: 'altar', x: 1, y: 2, id: 'a' }), true);
+  assert.equal(isPlain({ kind: 'altar', x: 1, y: 2, smoke: true }), false);
+  assert.equal(isPlain({ kind: 'tower', x: 1, y: 2, stage: 2 }), false);
+  assert.equal(poseFrame('sprite_camel', false, 3), 'sprite_camel_stand');
+  assert.match(poseFrame('sprite_camel', true, 3), /^sprite_camel_walk_[01]$/);
+  const sprites = Object.entries(manifest).filter(([name]) => name.startsWith('sprite_'));
+  assert.ok(sprites.length > 0);
+  for (const [, file] of sprites) assert.ok(existsSync(new URL(`../assets/${file}`, import.meta.url)), file);
+  for (const base of ['robe-man', 'robe-woman', 'robe-child', 'camel', 'donkey']) {
+    for (const pose of ['stand', 'walk_0', 'walk_1']) assert.ok(manifest[`sprite_${base}_${pose}`], `${base} ${pose}`);
+  }
+});

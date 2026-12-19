@@ -4,6 +4,23 @@
 
 import { WORLD } from '../world.js';
 import { glow, oval, box, flame, specks } from './paint.js';
+import { image } from '../draw.js';
+
+/**
+ * Draws a painted effect with its bottom centre at (x, bottom), `height` tall,
+ * or `width` wide when given. Returns false when the painting isn't loaded.
+ */
+function painted(ctx, name, x, bottom, { height, width, alpha = 1, stretch = false } = {}) {
+  const img = image(`sprite_fx-${name}`);
+  if (!img) return false;
+  const h = height ?? (width / img.width) * img.height;
+  const w = stretch && width ? width : width ?? (height / img.height) * img.width;
+  ctx.save();
+  ctx.globalAlpha = alpha;
+  ctx.drawImage(img, x - w / 2, bottom - h, w, h);
+  ctx.restore();
+  return true;
+}
 
 const W = WORLD.width;
 const H = WORLD.height;
@@ -11,11 +28,14 @@ const H = WORLD.height;
 /** The pillar of cloud by day or fire by night (Exodus 13:21). */
 function pillar(ctx, t, e) {
   const x = e.x ?? 480;
+  const sway = Math.sin(t * 0.6) * 6;
   if (e.kind === 'fire') {
     glow(ctx, x, 200, 180, '255, 150, 60', 0.45);
+    if (painted(ctx, 'pillar-fire', x + sway, 380, { height: 400, alpha: 0.92 + Math.sin(t * 7) * 0.05 })) return;
     for (let i = 0; i < 6; i++) flame(ctx, x + Math.sin(i) * 10, 360 - i * 50, 70, t, i);
     return;
   }
+  if (painted(ctx, 'pillar-cloud', x + sway, 380, { height: 400, alpha: 0.8 })) return;
   for (let i = 0; i < 7; i++) oval(ctx, x + Math.sin(t * 0.6 + i) * 8, 340 - i * 46, 48 - i * 2, 30, 'rgba(240, 240, 235, 0.85)');
 }
 
@@ -25,6 +45,7 @@ function parted(ctx, t, e) {
   const w = e.w ?? 140;
   const top = e.top ?? 0;
   const bottom = e.bottom ?? 300;
+  if (painted(ctx, 'parted', x, bottom, { width: w + 260, height: bottom - top, stretch: true })) return;
   box(ctx, x - w / 2, top, w, bottom - top, '#d8c49a');
   for (const side of [-1, 1]) {
     const g = ctx.createLinearGradient(x + side * (w / 2), 0, x + side * (w / 2 + 40), 0);
@@ -44,12 +65,17 @@ function presence(ctx, t, e) {
 /** Fire coming down on an altar (1 Kings 18:38). */
 function fireFall(ctx, t, e) {
   glow(ctx, e.x, e.y - 120, 160, '255, 190, 90', 0.5);
+  if (painted(ctx, 'firefall', e.x, e.y, { height: e.y + 20, alpha: 0.95 })) {
+    for (let i = -2; i <= 2; i++) flame(ctx, e.x + i * 12, e.y, 50, t, i);
+    return;
+  }
   box(ctx, e.x - 14, 0, 28, e.y - 20, 'rgba(255, 210, 120, 0.55)');
   for (let i = -2; i <= 2; i++) flame(ctx, e.x + i * 12, e.y, 50, t, i);
 }
 
 /** A column of smoke rising from a place (Genesis 19:28, Exodus 19:18). */
 function smoke(ctx, t, e) {
+  if (painted(ctx, 'smoke', e.x + Math.sin(t * 0.3) * 5, (e.y ?? 300) + 10, { height: 320, alpha: 0.8 })) return;
   for (let i = 0; i < 9; i++) {
     const y = (e.y ?? 300) - i * 34 - ((t * 12) % 34);
     oval(ctx, e.x + Math.sin(t * 0.5 + i) * (8 + i * 3), y, 26 + i * 6, 18 + i * 3, `rgba(70, 64, 60, ${0.5 - i * 0.04})`);
@@ -73,6 +99,7 @@ function stars(ctx, t) {
 function ladder(ctx, t, e) {
   const x = e.x ?? 480;
   glow(ctx, x, 120, 160, '255, 245, 210', 0.4);
+  if (painted(ctx, 'ladder', x, (e.y ?? 420) + 10, { height: (e.y ?? 420) + 30, alpha: 0.9 + Math.sin(t * 1.5) * 0.08 })) return;
   ctx.strokeStyle = 'rgba(255, 245, 210, 0.7)';
   ctx.lineWidth = 3;
   for (const dx of [-22, 22]) {
@@ -151,6 +178,10 @@ function darkness(ctx, t, e) {
 
 /** A cloud over a mountain top (Exodus 19:16; 24:15). */
 function mountainCloud(ctx, t, e) {
+  if (painted(ctx, 'mountain-cloud', (e.x ?? 480) + Math.sin(t * 0.2) * 6, (e.y ?? 90) + 70, { width: 420, alpha: 0.92 })) {
+    if (Math.sin(t * 2.3) > 0.97) glow(ctx, e.x ?? 480, e.y ?? 90, 160, '255, 255, 255', 0.6);
+    return;
+  }
   for (let i = 0; i < 8; i++) oval(ctx, (e.x ?? 480) + Math.cos(i) * 110, (e.y ?? 90) + Math.sin(i * 1.7) * 24, 80, 34, 'rgba(70, 70, 80, 0.75)');
   if (Math.sin(t * 2.3) > 0.97) glow(ctx, e.x ?? 480, e.y ?? 90, 160, '255, 255, 255', 0.6);
 }

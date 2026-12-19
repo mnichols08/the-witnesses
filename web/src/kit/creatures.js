@@ -1,7 +1,8 @@
 // Animals with no painted sprites, drawn in code as side-on silhouettes:
 // the camel, the donkey and the horse. Others use the painted art.
 
-import { drawAnimal } from '../draw.js';
+import { drawAnimal, image } from '../draw.js';
+import { measure, drawInBox, poseFrame } from './sprites.js';
 import { shadow, oval, box, poly } from './paint.js';
 
 function legs(ctx, x, y, spread, height, t, moving, color) {
@@ -53,6 +54,7 @@ const KIT = { camel, donkey, horse };
 export function drawBeast(ctx, a, t) {
   const fn = KIT[a.kind];
   if (!fn) return drawAnimal(ctx, a, t);
+  if (drawBeastSprite(ctx, a, t, fn)) return true;
   shadow(ctx, a.x, a.y + 2, 24);
   ctx.save();
   if ((a.facing ?? 1) < 0) {
@@ -65,3 +67,11 @@ export function drawBeast(ctx, a, t) {
 }
 
 export const KIT_CREATURES = Object.keys(KIT);
+
+/** A painted beast standing or walking. Lying down or ridden, it is drawn instead. */
+function drawBeastSprite(ctx, a, t, fn) {
+  const base = `sprite_${a.kind}`;
+  if (!image(`${base}_stand`) || a.rest === 'down' || a.rider) return false;
+  const box = measure(fn, { kind: a.kind, size: a.size }, 0);
+  return drawInBox(ctx, poseFrame(base, a.moving, t, a.seed ?? 0), a.x, a.y, box, (a.facing ?? 1) < 0, `${base}_stand`);
+}

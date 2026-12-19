@@ -17,6 +17,7 @@ import { drawLand, propSprites, drawWeather, drawPlayer, playerBounds } from './
 import { drawBeast } from './kit/creatures.js';
 import { drawBackdrop } from './kit/backdrop.js';
 import { loadArt } from './assets.js';
+import { setPeopleStyle } from './draw.js';
 import { Sound } from './audio.js';
 import { SOUND_FILES, riverGain } from './sounds.js';
 import { ACTS, CHAPTERS, loadSet, loadChapterText } from './sets/index.js';
@@ -491,6 +492,11 @@ function showPicker() {
   ui.progress.textContent = '';
 }
 
+/** Hills and peaks are part of a painted backdrop already, so the drawn ones are left out. */
+function withoutPaintedTerrain(scene) {
+  return { ...scene, props: (scene.props ?? []).filter((p) => p.kind !== 'hilltop' && p.kind !== 'peak') };
+}
+
 async function openChapter(id) {
   const chapter = CHAPTERS.find((c) => c.id === id) ?? CHAPTERS[0];
   ui.picker.hidden = true;
@@ -498,6 +504,7 @@ async function openChapter(id) {
   ui.card.hidden = true;
   const [set, text] = await Promise.all([loadSet(chapter.id), loadChapterText(chapter.id)]);
   s.chapter = chapter;
+  setPeopleStyle(chapter.id.startsWith('01-') ? 'eden' : 'robes');
   s.set = set;
   s.game = new WitnessGame(text);
   s.journal = [];
@@ -645,13 +652,15 @@ function draw(t) {
     drawCampfire(ctx, t, scene);
   } else {
     const garden = scene.mode === 'garden';
+    let painted = false;
     if (garden) drawGarden(ctx, t, scene);
-    else if (scene.backdrop === false || !drawBackdrop(ctx, s.view?.scene?.id, WORLD.width, WORLD.height)) drawLand(ctx, t, scene);
+    else if (scene.backdrop !== false && drawBackdrop(ctx, s.view?.scene?.id, WORLD.width, WORLD.height)) painted = true;
+    else drawLand(ctx, t, scene);
     const animals = s.animals.filter((a) => !a.gone);
     const ground = animals.filter((a) => a.kind !== 'bird');
     const kind = playerKind();
     const sprites = [
-      ...(garden ? scenery(scene).map((item) => ({ y: item.y, draw: () => drawScenery(ctx, item, t) })) : propSprites(ctx, scene, t)),
+      ...(garden ? scenery(scene).map((item) => ({ y: item.y, draw: () => drawScenery(ctx, item, t) })) : propSprites(ctx, painted ? withoutPaintedTerrain(scene) : scene, t)),
       ...ground.map((a) => ({ y: a.y, draw: () => drawBeast(ctx, a, t) })),
       ...s.actors.map((p) => ({ y: p.y + 20, draw: () => drawPerson(ctx, p, t) })),
       { y: kind === 'dove' ? 9999 : s.lion.y + 10, draw: () => drawPlayer(ctx, kind, s.lion, t) },

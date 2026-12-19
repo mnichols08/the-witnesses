@@ -2,6 +2,7 @@
 // p.x, p.y is the point where the thing meets the ground.
 
 import { shadow, box, poly, oval, glow, flame } from './paint.js';
+import { image } from '../draw.js';
 
 const STONE = '#c9b99c';
 const STONE_DARK = '#9d8b6e';
@@ -23,6 +24,19 @@ export function well(ctx, p) {
   }
 }
 
+/**
+ * A repeating painted brick face for walls, lined up with the wall's top-left
+ * corner, or null when the painting isn't loaded.
+ */
+function brickFace(ctx, x, y) {
+  const img = image('sprite_walltile');
+  if (!img) return null;
+  const pattern = ctx.createPattern(img, 'repeat');
+  const k = 70 / img.height;
+  pattern.setTransform(new DOMMatrix([k, 0, 0, k, x, y]));
+  return pattern;
+}
+
 /** A city wall seen from the front, with battlements. `fallen` lays it flat (Joshua 6:20). */
 export function wall(ctx, p) {
   const w = p.w ?? 300;
@@ -33,15 +47,24 @@ export function wall(ctx, p) {
     return;
   }
   shadow(ctx, p.x, p.y + 4, w / 2, 10);
-  box(ctx, x, p.y - h, w, h, MUD);
-  ctx.strokeStyle = 'rgba(80, 60, 40, 0.3)';
-  for (let y = p.y - h + 14; y < p.y; y += 14) {
-    ctx.beginPath();
-    ctx.moveTo(x, y);
-    ctx.lineTo(x + w, y);
-    ctx.stroke();
+  const face = brickFace(ctx, x, p.y - h);
+  box(ctx, x, p.y - h, w, h, face ?? MUD);
+  if (face) {
+    // Shade the face lower down so it reads as standing on the ground.
+    const fade = ctx.createLinearGradient(0, p.y - h, 0, p.y);
+    fade.addColorStop(0, 'rgba(255, 230, 190, 0.08)');
+    fade.addColorStop(1, 'rgba(40, 25, 10, 0.28)');
+    box(ctx, x, p.y - h, w, h, fade);
+  } else {
+    ctx.strokeStyle = 'rgba(80, 60, 40, 0.3)';
+    for (let y = p.y - h + 14; y < p.y; y += 14) {
+      ctx.beginPath();
+      ctx.moveTo(x, y);
+      ctx.lineTo(x + w, y);
+      ctx.stroke();
+    }
   }
-  for (let bx = x; bx < x + w; bx += 24) box(ctx, bx, p.y - h - 10, 14, 10, MUD);
+  for (let bx = x; bx < x + w; bx += 24) box(ctx, bx, p.y - h - 10, 14, 10, face ?? MUD);
   if (p.gate) box(ctx, p.x - 22, p.y - 52, 44, 52, '#3a2a1c', 20);
   if (p.window) {
     box(ctx, p.x + (p.window - 0.5) * w - 8, p.y - h + 22, 16, 18, '#2a1c12');

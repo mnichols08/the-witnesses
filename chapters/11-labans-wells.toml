@@ -1,0 +1,316 @@
+# Laban's Wells. Written with tools/chapter_writer.py; checked by `witness check`.
+id = "11-labans-wells"
+number = 11
+title = "Laban's Wells"
+witness = "A young shepherd at Laban's wells"
+passages = ["Genesis 28:10-22", "Genesis 29:1-30", "Genesis 30:25-43", "Genesis 31:17-21"]
+translation = "KJV"
+words = [
+  { hebrew = "סֻלָּם", translit = "sulam", meaning = "ladder; a stairway", ref = "Genesis 28:12" },
+  { hebrew = "בֵּית־אֵל", translit = "Beit El", meaning = "Bethel; house of God", ref = "Genesis 28:19" },
+  { hebrew = "נָקֹד", translit = "nakod", meaning = "speckled", ref = "Genesis 30:32" },
+]
+
+[[scenes]]
+id = "lb-well"
+title = "The stone on the well"
+intro = [
+  { id = "lb-you", layer = "daily_life", text = "You are a young shepherd in the land of the people of the east. Your flock waits with the others at the well." },
+  { id = "lb-rule", layer = "daily_life", text = "The stone over the well is too big for one. Every day you wait until all the flocks are gathered." },
+]
+tasks = [
+  { id = "t-lb-count", verb = "count", lines = [{ id = "t-lb-count-l", layer = "daily_life", text = "You count your sheep as they bunch at the trough: twelve, and one lame." }] },
+]
+event = [
+  { id = "lb-29-1", layer = "retelling", ref = "Genesis 29:1", text = "Jacob went on his journey and came into the land of the people of the east." },
+  { id = "lb-29-2", layer = "scripture", ref = "Genesis 29:2", text = "And he looked, and behold a well in the field, and, lo, there were three flocks of sheep lying by it; for out of that well they watered the flocks: and a great stone was upon the well’s mouth." },
+  { id = "lb-29-3", layer = "retelling", ref = "Genesis 29:3", text = "There all the flocks were gathered, and they rolled the stone from the well's mouth and watered the sheep, and put the stone again in its place." },
+  { id = "lb-29-4", layer = "retelling", ref = "Genesis 29:4-6", text = "Jacob asked the shepherds where they were from. Of Haran, they said. He asked if they knew Laban the son of Nahor. We know him, they said, and he is well, and here is Rachel his daughter coming with the sheep." },
+  { id = "lb-29-7", layer = "retelling", ref = "Genesis 29:7-8", text = "He said it was still high day, and told them to water the sheep and go feed them. They said they could not, until all the flocks were gathered and the stone was rolled away." },
+  { id = "lb-29-9", layer = "scripture", ref = "Genesis 29:9", text = "And while he yet spake with them, Rachel came with her father’s sheep: for she kept them." },
+  { id = "lb-29-10", layer = "scripture", ref = "Genesis 29:10", text = "And it came to pass, when Jacob saw Rachel the daughter of Laban his mother’s brother, and the sheep of Laban his mother’s brother, that Jacob went near, and rolled the stone from the well’s mouth, and watered the flock of Laban his mother’s brother." },
+  { id = "lb-29-11", layer = "scripture", ref = "Genesis 29:11", text = "And Jacob kissed Rachel, and lifted up his voice, and wept." },
+  { id = "lb-29-12", layer = "retelling", ref = "Genesis 29:12-14", text = "Jacob told Rachel he was her father's kinsman, Rebekah's son, and she ran and told her father. Laban ran to meet him, embraced and kissed him, and brought him to his house, and said, surely thou art my bone and my flesh. Jacob stayed with him the space of a month." },
+  { id = "lb-dream", layer = "daily_life", text = "One night at the fire Jacob tells of a dream he had on the road from Beersheba. You sit close to hear." },
+  { id = "lb-28-10", layer = "scripture", ref = "Genesis 28:10", text = "And Jacob went out from Beersheba, and went toward Haran." },
+  { id = "lb-28-11", layer = "retelling", ref = "Genesis 28:11", text = "He lighted on a certain place and stayed the night because the sun was set, and took of the stones of that place for his pillows." },
+  { id = "lb-28-12", layer = "scripture", ref = "Genesis 28:12", text = "And he dreamed, and behold a ladder set up on the earth, and the top of it reached to heaven: and behold the angels of God ascending and descending on it." },
+  { id = "lb-28-13", layer = "retelling", ref = "Genesis 28:13-15", text = "The LORD stood above it and said he was the God of Abraham and Isaac, that the land he lay on would be given to him and his seed, his seed would be as the dust of the earth, in him all families would be blessed, and he would be kept wherever he went and brought again into this land." },
+  { id = "lb-28-16", layer = "scripture", ref = "Genesis 28:16", text = "And Jacob awaked out of his sleep, and he said, Surely the LORD is in this place; and I knew it not." },
+  { id = "lb-28-17", layer = "scripture", ref = "Genesis 28:17", text = "And he was afraid, and said, How dreadful is this place! this is none other but the house of God, and this is the gate of heaven." },
+  { id = "lb-28-18", layer = "scripture", ref = "Genesis 28:18", text = "And Jacob rose up early in the morning, and took the stone that he had put for his pillows, and set it up for a pillar, and poured oil upon the top of it." },
+  { id = "lb-28-19", layer = "retelling", ref = "Genesis 28:19", text = "He called the name of that place Bethel, but the city was called Luz at the first." },
+  { id = "lb-28-20", layer = "retelling", ref = "Genesis 28:20-22", text = "Jacob vowed that if God would be with him, give him bread and raiment, and bring him again to his father's house in peace, then the LORD would be his God, the stone would be God's house, and he would give a tenth of all he was given." },
+]
+marks = [
+  { id = "m-lb-29-2", label = "A great stone upon the well's mouth", line = "lb-29-2" },
+  { id = "m-lb-29-10", label = "Rolled the stone from the well's mouth", line = "lb-29-10" },
+  { id = "m-lb-28-12", label = "A ladder set up on the earth", line = "lb-28-12" },
+  { id = "m-lb-28-17", label = "The gate of heaven", line = "lb-28-17" },
+  { id = "m-lb-28-18", label = "Set it up for a pillar", line = "lb-28-18" },
+]
+
+[[scenes.beats]]
+id = "lb-arrive"
+when = "watch"
+hint = "Wait at the well with the other shepherds."
+lines = ["lb-29-1", "lb-29-2", "lb-29-3"]
+
+[[scenes.beats]]
+id = "lb-ask"
+when = "near jacob"
+hint = "Go to the stranger."
+lines = ["lb-29-4", "lb-29-7"]
+
+[[scenes.beats]]
+id = "lb-rachel"
+when = "watch"
+hint = "Watch the shepherdess come."
+lines = ["lb-29-9"]
+
+[[scenes.beats]]
+id = "lb-stone"
+when = "ask"
+lines = ["lb-29-10", "lb-29-11", "lb-29-12"]
+ask = { prompt = "Jacob sees Rachel. What does he do?", options = [
+  { text = "Rolls the stone from the well and waters her flock", correct = true, line = "lb-29-10" },
+  { text = "Waits for the other shepherds" },
+  { text = "Runs to Laban's house" },
+] }
+
+[[scenes.beats]]
+id = "lb-night"
+when = "rest"
+hint = "Sit by the fire and rest."
+lines = ["lb-dream", "lb-28-10", "lb-28-11", "lb-28-12"]
+
+[[scenes.beats]]
+id = "lb-above"
+when = "watch"
+hint = "Keep listening."
+lines = ["lb-28-13", "lb-28-16", "lb-28-17"]
+
+[[scenes.beats]]
+id = "lb-pillar"
+when = "ask"
+lines = ["lb-28-18", "lb-28-19", "lb-28-20"]
+ask = { prompt = "What did Jacob do with the stone he slept on?", options = [
+  { text = "Set it up for a pillar and poured oil on it", correct = true, line = "lb-28-18" },
+  { text = "Threw it into the well" },
+  { text = "Carried it with him" },
+] }
+
+[[scenes]]
+id = "lb-years"
+title = "Seven years"
+intro = [
+  { id = "lb-work", layer = "daily_life", text = "Jacob works with the flocks now. He is up before you are, every day." },
+]
+tasks = [
+  { id = "t-lb-water", verb = "water flock", lines = [{ id = "t-lb-water-l", layer = "daily_life", text = "You pour water into the trough and pull the greedy ram back by the horn." }] },
+]
+event = [
+  { id = "lb-29-15", layer = "retelling", ref = "Genesis 29:15", text = "Laban asked Jacob what his wages should be, for he should not serve him for nothing." },
+  { id = "lb-29-16", layer = "scripture", ref = "Genesis 29:16", text = "And Laban had two daughters: the name of the elder was Leah, and the name of the younger was Rachel." },
+  { id = "lb-29-17", layer = "scripture", ref = "Genesis 29:17", text = "Leah was tender eyed; but Rachel was beautiful and well favoured." },
+  { id = "lb-29-18", layer = "scripture", ref = "Genesis 29:18", text = "And Jacob loved Rachel; and said, I will serve thee seven years for Rachel thy younger daughter." },
+  { id = "lb-29-19", layer = "retelling", ref = "Genesis 29:19", text = "Laban said it was better to give her to him than to another man, and told him to abide." },
+  { id = "lb-29-20", layer = "scripture", ref = "Genesis 29:20", text = "And Jacob served seven years for Rachel; and they seemed unto him but a few days, for the love he had to her." },
+  { id = "lb-29-21", layer = "retelling", ref = "Genesis 29:21-24", text = "When the days were fulfilled, Laban made a feast. In the evening he brought Leah his daughter to Jacob, and gave her Zilpah his handmaid." },
+  { id = "lb-29-25", layer = "scripture", ref = "Genesis 29:25", text = "And it came to pass, that in the morning, behold, it was Leah: and he said to Laban, What is this thou hast done unto me? did not I serve with thee for Rachel? wherefore then hast thou beguiled me?" },
+  { id = "lb-29-26", layer = "retelling", ref = "Genesis 29:26-27", text = "Laban said it must not be done in their country to give the younger before the firstborn, and told him to fulfil her week, and Rachel would be given too, for seven more years of service." },
+  { id = "lb-29-28", layer = "retelling", ref = "Genesis 29:28-30", text = "Jacob did so. Laban gave him Rachel his daughter also, with Bilhah her handmaid. Jacob loved Rachel more than Leah, and served with Laban seven other years." },
+]
+marks = [
+  { id = "m-lb-29-17", label = "Leah was tender eyed; Rachel was beautiful", line = "lb-29-17" },
+  { id = "m-lb-29-20", label = "But a few days, for the love he had to her", line = "lb-29-20" },
+  { id = "m-lb-29-25", label = "In the morning, behold, it was Leah", line = "lb-29-25" },
+  { id = "m-lb-29-28", label = "Seven other years", line = "lb-29-28" },
+]
+
+[[scenes.beats]]
+id = "lb-wages"
+when = "near laban"
+hint = "Go to Laban's tent with the evening count."
+lines = ["lb-29-15", "lb-29-16", "lb-29-17"]
+
+[[scenes.beats]]
+id = "lb-seven"
+when = "ask"
+lines = ["lb-29-18"]
+ask = { prompt = "How long will Jacob serve for Rachel?", options = [
+  { text = "Seven years", correct = true, line = "lb-29-18" },
+  { text = "One year" },
+  { text = "Forty days" },
+] }
+
+[[scenes.beats]]
+id = "lb-few"
+when = "rest"
+hint = "Rest as the years go by."
+lines = ["lb-29-19", "lb-29-20"]
+
+[[scenes.beats]]
+id = "lb-feast"
+when = "near feast"
+hint = "Carry water to the wedding feast."
+lines = ["lb-29-21"]
+
+[[scenes.beats]]
+id = "lb-morning"
+when = "watch"
+hint = "Watch in the morning."
+lines = ["lb-29-25", "lb-29-26", "lb-29-28"]
+
+[[scenes]]
+id = "lb-flocks"
+title = "Speckled and spotted"
+intro = [
+  { id = "lb-grown", layer = "daily_life", text = "You are grown now too. Fourteen years have gone, and Jacob has children of his own." },
+]
+tasks = [
+  { id = "t-lb-shear", verb = "shear", lines = [{ id = "t-lb-shear-l", layer = "daily_life", text = "You hold a ewe still between your knees while the wool comes away." }] },
+  { id = "t-lb-sort", verb = "sort flock", lines = [{ id = "t-lb-sort-l", layer = "daily_life", text = "You push the speckled goats one way and the plain ones the other." }] },
+]
+event = [
+  { id = "lb-30-25", layer = "retelling", ref = "Genesis 30:25-30", text = "When Rachel had born Joseph, Jacob asked Laban to send him away to his own place. Laban said he had learned that the LORD had blessed him for Jacob's sake, and told him to name his wages. Jacob said that Laban's little had increased to a multitude since he came." },
+  { id = "lb-30-31", layer = "retelling", ref = "Genesis 30:31-34", text = "Jacob asked for nothing but this: he would pass through the flock and take out every speckled and spotted one, and every brown one among the sheep, and of such would be his hire. Laban said, behold, I would it might be according to thy word." },
+  { id = "lb-30-35", layer = "retelling", ref = "Genesis 30:35-36", text = "That day Laban removed the ringstraked and spotted he goats and the speckled and spotted she goats and the brown sheep, gave them to his sons, and set three days' journey between himself and Jacob. Jacob fed the rest of Laban's flocks." },
+  { id = "lb-30-37", layer = "retelling", ref = "Genesis 30:37-42", text = "Jacob took rods of green poplar, hazel and chestnut and peeled white streaks in them, and set them in the watering troughs before the flocks. The flocks brought forth cattle ringstraked, speckled and spotted. He set the rods before the stronger cattle, and not before the feeble, so the feebler were Laban's and the stronger Jacob's." },
+  { id = "lb-30-43", layer = "scripture", ref = "Genesis 30:43", text = "And the man increased exceedingly, and had much cattle, and maidservants, and menservants, and camels, and asses." },
+]
+marks = [
+  { id = "m-lb-30-31", label = "Speckled and spotted", line = "lb-30-31" },
+  { id = "m-lb-30-37", label = "Peeled rods in the troughs", line = "lb-30-37" },
+  { id = "m-lb-30-43", label = "The man increased exceedingly", line = "lb-30-43" },
+]
+
+[[scenes.beats]]
+id = "lb-ask-go"
+when = "watch"
+hint = "Watch Jacob go to Laban."
+lines = ["lb-30-25"]
+
+[[scenes.beats]]
+id = "lb-hire"
+when = "ask"
+lines = ["lb-30-31", "lb-30-35"]
+ask = { prompt = "What does Jacob ask for as his hire?", options = [
+  { text = "Every speckled and spotted one", correct = true, line = "lb-30-31" },
+  { text = "Half of Laban's gold" },
+  { text = "The best camel" },
+] }
+
+[[scenes.beats]]
+id = "lb-rods"
+when = "near troughs"
+hint = "Go to the watering troughs."
+lines = ["lb-30-37"]
+
+[[scenes.beats]]
+id = "lb-rich"
+when = "watch"
+hint = "Watch the flocks grow."
+lines = ["lb-30-43"]
+
+[[scenes]]
+id = "lb-flight"
+title = "Gone at night"
+intro = [
+  { id = "lb-quiet", layer = "daily_life", text = "Laban has gone off to shear his sheep, three days away. The camp is quiet, and then it is not." },
+]
+tasks = [
+  { id = "t-lb-help", verb = "help load", lines = [{ id = "t-lb-help-l", layer = "daily_life", text = "You tie a bundle to a camel with a knot your father taught you." }] },
+]
+event = [
+  { id = "lb-31-17", layer = "retelling", ref = "Genesis 31:17-18", text = "Jacob rose up and set his sons and his wives upon camels, and carried away all his cattle and his goods that he had gotten in Padanaram, to go to Isaac his father in the land of Canaan." },
+  { id = "lb-31-19", layer = "retelling", ref = "Genesis 31:19", text = "Laban went to shear his sheep, and Rachel had stolen the images that were her father's." },
+  { id = "lb-31-20", layer = "retelling", ref = "Genesis 31:20-21", text = "Jacob stole away unawares to Laban, in that he told him not that he fled. He fled with all that he had, passed over the river, and set his face toward mount Gilead." },
+  { id = "lb-left", layer = "daily_life", text = "By morning the tents are gone. Only the troughs and the peeled rods are left, and the big stone on the well." },
+]
+marks = [
+  { id = "m-lb-31-19", label = "Rachel had stolen the images", line = "lb-31-19" },
+  { id = "m-lb-31-20", label = "Set his face toward mount Gilead", line = "lb-31-20" },
+]
+
+[[scenes.beats]]
+id = "lb-camels"
+when = "near camels"
+hint = "Go to the camels."
+lines = ["lb-31-17"]
+
+[[scenes.beats]]
+id = "lb-images"
+when = "watch"
+hint = "Watch the camp."
+lines = ["lb-31-19", "lb-31-20"]
+
+[[scenes.beats]]
+id = "lb-empty"
+when = "near well"
+hint = "Walk back to the well in the morning."
+lines = ["lb-left"]
+
+[retell]
+teller = "The old shepherd"
+listener = "A child"
+intro = [
+  { id = "rt-lb", layer = "daily_life", text = "The shepherd, old now, still waits for the stone to be rolled away. He tells the child, and the child tells it back." },
+]
+
+[[retell.cards]]
+id = "c-lb-stone"
+kind = "pick"
+prompt = "What did Jacob do when he first saw Rachel at the well?"
+hint = "The other shepherds could not do it alone."
+options = [
+  { text = "Rolled the stone away and watered her flock", correct = true, line = "lb-29-10" },
+  { text = "Asked her for water" },
+  { text = "Ran to tell Laban" },
+]
+
+[[retell.cards]]
+id = "c-lb-ladder"
+kind = "pick"
+prompt = "What did Jacob dream of on the way?"
+hint = "Angels went up and down it."
+options = [
+  { text = "A ladder whose top reached to heaven", correct = true, line = "lb-28-12" },
+  { text = "Seven fat cows" },
+  { text = "Stars bowing down" },
+]
+
+[[retell.cards]]
+id = "c-lb-name"
+kind = "pick"
+prompt = "What did he call the place of the dream?"
+hint = "House of God."
+options = [
+  { text = "Bethel", correct = true, line = "lb-28-19" },
+  { text = "Beersheba" },
+  { text = "Gilead" },
+]
+
+[[retell.cards]]
+id = "c-lb-order"
+kind = "order"
+prompt = "Put these in order."
+hint = "From the well to the night he fled."
+items = [
+  { text = "Jacob rolls the stone from the well", line = "lb-29-10" },
+  { text = "He serves seven years for Rachel", line = "lb-29-20" },
+  { text = "In the morning, it was Leah", line = "lb-29-25" },
+  { text = "He asks for the speckled and spotted", line = "lb-30-31" },
+  { text = "He flees toward mount Gilead", line = "lb-31-20" },
+]
+
+[[retell.cards]]
+id = "c-lb-years"
+kind = "pick"
+prompt = "How did the seven years seem to Jacob?"
+hint = "Because of love."
+options = [
+  { text = "But a few days", correct = true, line = "lb-29-20" },
+  { text = "Like forty years" },
+  { text = "Long and bitter" },
+]

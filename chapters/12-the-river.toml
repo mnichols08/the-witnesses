@@ -1,0 +1,285 @@
+# The River. Written with tools/chapter_writer.py; checked by `witness check`.
+id = "12-the-river"
+number = 12
+title = "The River"
+witness = "A servant in Jacob's camp"
+passages = ["Genesis 32:3-32", "Genesis 33:1-11"]
+translation = "KJV"
+words = [
+  { hebrew = "מִנְחָה", translit = "minchah", meaning = "a present; a gift or offering", ref = "Genesis 32:13" },
+  { hebrew = "יִשְׂרָאֵל", translit = "Yisra'el", meaning = "Israel; the text explains it as one who has striven with God and with men", ref = "Genesis 32:28" },
+  { hebrew = "פְּנִיאֵל", translit = "Peni'el", meaning = "Peniel; face of God", ref = "Genesis 32:30" },
+]
+
+[[scenes]]
+id = "rv-news"
+title = "Four hundred men"
+intro = [
+  { id = "rv-you", layer = "daily_life", text = "You are a servant in Jacob's camp, on the long way home from Haran. You walk at the back with the goats." },
+]
+tasks = [
+  { id = "t-rv-herd", verb = "move herd", lines = [{ id = "t-rv-herd-l", layer = "daily_life", text = "You tap the slow goats along with a stick." }] },
+]
+event = [
+  { id = "rv-32-3", layer = "retelling", ref = "Genesis 32:3-5", text = "Jacob sent messengers before him to Esau his brother in the land of Seir, the country of Edom, to say that he had sojourned with Laban until now, had oxen, asses, flocks and servants, and hoped to find grace in his sight." },
+  { id = "rv-32-6", layer = "scripture", ref = "Genesis 32:6", text = "And the messengers returned to Jacob, saying, We came to thy brother Esau, and also he cometh to meet thee, and four hundred men with him." },
+  { id = "rv-32-7", layer = "scripture", ref = "Genesis 32:7", text = "Then Jacob was greatly afraid and distressed: and he divided the people that was with him, and the flocks, and herds, and the camels, into two bands;" },
+  { id = "rv-32-8", layer = "retelling", ref = "Genesis 32:8", text = "He said that if Esau came to one company and smote it, the other company which was left would escape." },
+  { id = "rv-32-9", layer = "retelling", ref = "Genesis 32:9-12", text = "Jacob prayed to the God of his father Abraham and his father Isaac, who had told him to return. He said he was not worthy of the least of all the mercies shown him, for with his staff he had passed over Jordan, and now he was become two bands. He asked to be delivered from the hand of his brother, and remembered the promise that his seed would be as the sand of the sea." },
+]
+marks = [
+  { id = "m-rv-32-6", label = "Four hundred men with him", line = "rv-32-6" },
+  { id = "m-rv-32-7", label = "Greatly afraid and distressed", line = "rv-32-7" },
+  { id = "m-rv-32-9", label = "Now I am become two bands", line = "rv-32-9" },
+]
+
+[[scenes.beats]]
+id = "rv-send"
+when = "watch"
+hint = "Watch the messengers ride out."
+lines = ["rv-32-3"]
+
+[[scenes.beats]]
+id = "rv-back"
+when = "near messengers"
+hint = "Go to the messengers when they return."
+lines = ["rv-32-6", "rv-32-7"]
+
+[[scenes.beats]]
+id = "rv-bands"
+when = "ask"
+lines = ["rv-32-8"]
+ask = { prompt = "Jacob is afraid. What does he do with the people and flocks?", options = [
+  { text = "Divides them into two bands", correct = true, line = "rv-32-7" },
+  { text = "Sends them all back to Laban" },
+  { text = "Hides them in a cave" },
+] }
+
+[[scenes.beats]]
+id = "rv-prayer"
+when = "watch"
+hint = "Watch Jacob."
+lines = ["rv-32-9"]
+
+[[scenes]]
+id = "rv-gifts"
+title = "Droves sent ahead"
+intro = [
+  { id = "rv-sort", layer = "daily_life", text = "In the night Jacob sorts the animals. You are given a drove of goats to drive." },
+]
+tasks = [
+  { id = "t-rv-space", verb = "keep space", lines = [{ id = "t-rv-space-l", layer = "daily_life", text = "You hold your drove back so there is a gap before the next." }] },
+]
+event = [
+  { id = "rv-32-13", layer = "retelling", ref = "Genesis 32:13", text = "He lodged there that night, and took of what came to his hand a present for Esau his brother." },
+  { id = "rv-32-14", layer = "scripture", ref = "Genesis 32:14", text = "Two hundred she goats, and twenty he goats, two hundred ewes, and twenty rams," },
+  { id = "rv-32-15", layer = "scripture", ref = "Genesis 32:15", text = "Thirty milch camels with their colts, forty kine, and ten bulls, twenty she asses, and ten foals." },
+  { id = "rv-32-16", layer = "retelling", ref = "Genesis 32:16-18", text = "He gave them to his servants, every drove by itself, and told them to put a space betwixt drove and drove. When Esau asked whose they were, each was to say they were a present from his servant Jacob, sent to my lord Esau, and that Jacob was behind." },
+  { id = "rv-drive", layer = "daily_life", text = "You drive your goats across the stony ground in the dark, keeping the gap." },
+  { id = "rv-32-19", layer = "retelling", ref = "Genesis 32:19-21", text = "He told the second and the third the same, for he said, I will appease him with the present that goeth before me, and afterward I will see his face. So the present went over before him, and he lodged that night in the company." },
+]
+marks = [
+  { id = "m-rv-32-14", label = "Two hundred she goats, and twenty he goats", line = "rv-32-14" },
+  { id = "m-rv-32-15", label = "Thirty milch camels with their colts", line = "rv-32-15" },
+  { id = "m-rv-32-16", label = "A space betwixt drove and drove", line = "rv-32-16" },
+]
+
+[[scenes.beats]]
+id = "rv-present"
+when = "watch"
+hint = "Watch Jacob choose the present."
+lines = ["rv-32-13", "rv-32-14", "rv-32-15"]
+
+[[scenes.beats]]
+id = "rv-droves"
+when = "ask"
+lines = ["rv-32-16"]
+ask = { prompt = "What should each servant say when Esau asks whose the droves are?", options = [
+  { text = "A present sent to my lord Esau from thy servant Jacob", correct = true, line = "rv-32-16" },
+  { text = "They belong to Laban" },
+  { text = "They are for sale" },
+] }
+
+[[scenes.beats]]
+id = "rv-go"
+when = "near road"
+hint = "Drive your goats down the road."
+lines = ["rv-drive", "rv-32-19"]
+
+[[scenes]]
+id = "rv-jabbok"
+title = "The ford of Jabbok"
+intro = [
+  { id = "rv-ford", layer = "daily_life", text = "You come back to the ford. The water is cold and loud over the stones." },
+]
+tasks = [
+  { id = "t-rv-carry", verb = "carry across", lines = [{ id = "t-rv-carry-l", layer = "daily_life", text = "You carry a bundle over the ford on your head, feeling for each stone." }] },
+]
+event = [
+  { id = "rv-32-22", layer = "retelling", ref = "Genesis 32:22-23", text = "He rose up that night and took his two wives, his two womenservants and his eleven sons, and passed over the ford Jabbok, and sent them over the brook, and sent over all that he had." },
+  { id = "rv-32-24", layer = "scripture", ref = "Genesis 32:24", text = "And Jacob was left alone; and there wrestled a man with him until the breaking of the day." },
+  { id = "rv-wait", layer = "daily_life", text = "On the far bank you wait with the children. Across the water it is dark, and Jacob is there alone." },
+  { id = "rv-sunrise", layer = "daily_life", text = "At the breaking of the day Jacob comes across. He is limping. He tells what happened." },
+  { id = "rv-32-25", layer = "retelling", ref = "Genesis 32:25", text = "When the man saw that he prevailed not against him, he touched the hollow of Jacob's thigh, and it was out of joint as he wrestled." },
+  { id = "rv-32-26", layer = "scripture", ref = "Genesis 32:26", text = "And he said, Let me go, for the day breaketh. And he said, I will not let thee go, except thou bless me." },
+  { id = "rv-32-27", layer = "scripture", ref = "Genesis 32:27", text = "And he said unto him, What is thy name? And he said, Jacob." },
+  { id = "rv-32-28", layer = "scripture", ref = "Genesis 32:28", text = "And he said, Thy name shall be called no more Jacob, but Israel: for as a prince hast thou power with God and with men, and hast prevailed." },
+  { id = "rv-32-29", layer = "retelling", ref = "Genesis 32:29", text = "Jacob asked his name. He said, wherefore is it that thou dost ask after my name? And he blessed him there." },
+  { id = "rv-32-30", layer = "scripture", ref = "Genesis 32:30", text = "And Jacob called the name of the place Peniel: for I have seen God face to face, and my life is preserved." },
+  { id = "rv-32-31", layer = "scripture", ref = "Genesis 32:31", text = "And as he passed over Penuel the sun rose upon him, and he halted upon his thigh." },
+  { id = "rv-32-32", layer = "retelling", ref = "Genesis 32:32", text = "Therefore the children of Israel eat not of the sinew which shrank upon the hollow of the thigh unto this day, because he touched the hollow of Jacob's thigh in the sinew that shrank." },
+]
+marks = [
+  { id = "m-rv-32-24", label = "Until the breaking of the day", line = "rv-32-24" },
+  { id = "m-rv-32-26", label = "Except thou bless me", line = "rv-32-26" },
+  { id = "m-rv-32-28", label = "No more Jacob, but Israel", line = "rv-32-28" },
+  { id = "m-rv-32-30", label = "I have seen God face to face", line = "rv-32-30" },
+  { id = "m-rv-32-31", label = "He halted upon his thigh", line = "rv-32-31" },
+]
+
+[[scenes.beats]]
+id = "rv-cross"
+when = "near ford"
+hint = "Help everyone over the ford."
+lines = ["rv-32-22"]
+
+[[scenes.beats]]
+id = "rv-alone"
+when = "watch"
+hint = "Look back across the brook."
+lines = ["rv-32-24", "rv-wait"]
+
+[[scenes.beats]]
+id = "rv-dawn"
+when = "rest"
+hint = "Rest until morning."
+lines = ["rv-sunrise", "rv-32-25", "rv-32-26", "rv-32-27"]
+
+[[scenes.beats]]
+id = "rv-name"
+when = "ask"
+lines = ["rv-32-28"]
+ask = { prompt = "What is Jacob's new name?", options = [
+  { text = "Israel", correct = true, line = "rv-32-28" },
+  { text = "Edom" },
+  { text = "Abraham" },
+] }
+
+[[scenes.beats]]
+id = "rv-face"
+when = "watch"
+hint = "Listen to the end."
+lines = ["rv-32-29", "rv-32-30", "rv-32-31", "rv-32-32"]
+
+[[scenes]]
+id = "rv-meeting"
+title = "The meeting"
+intro = [
+  { id = "rv-dust", layer = "daily_life", text = "A cloud of dust on the road. Many men are coming." },
+]
+event = [
+  { id = "rv-33-1", layer = "retelling", ref = "Genesis 33:1-2", text = "Jacob lifted up his eyes and saw Esau coming with four hundred men. He divided the children unto Leah, Rachel and the two handmaids, with the handmaids and their children foremost, Leah and her children after, and Rachel and Joseph last." },
+  { id = "rv-33-3", layer = "scripture", ref = "Genesis 33:3", text = "And he passed over before them, and bowed himself to the ground seven times, until he came near to his brother." },
+  { id = "rv-33-4", layer = "scripture", ref = "Genesis 33:4", text = "And Esau ran to meet him, and embraced him, and fell on his neck, and kissed him: and they wept." },
+  { id = "rv-33-5", layer = "retelling", ref = "Genesis 33:5-7", text = "Esau saw the women and children and asked who they were. Jacob said, the children which God hath graciously given thy servant. The handmaids came near and bowed, then Leah and her children, and after came Joseph near and Rachel, and they bowed themselves." },
+  { id = "rv-33-8", layer = "retelling", ref = "Genesis 33:8-9", text = "Esau asked what was meant by all the droves he met. Jacob said they were to find grace in the sight of his lord. Esau said, I have enough, my brother, keep that thou hast unto thyself." },
+  { id = "rv-33-10", layer = "scripture", ref = "Genesis 33:10", text = "And Jacob said, Nay, I pray thee, if now I have found grace in thy sight, then receive my present at my hand: for therefore I have seen thy face, as though I had seen the face of God, and thou wast pleased with me." },
+  { id = "rv-33-11", layer = "retelling", ref = "Genesis 33:11", text = "Jacob asked him to take his blessing, because God had dealt graciously with him and he had enough. He urged him, and Esau took it." },
+]
+marks = [
+  { id = "m-rv-33-3", label = "Bowed himself to the ground seven times", line = "rv-33-3" },
+  { id = "m-rv-33-4", label = "Fell on his neck, and kissed him", line = "rv-33-4" },
+  { id = "m-rv-33-10", label = "As though I had seen the face of God", line = "rv-33-10" },
+]
+
+[[scenes.beats]]
+id = "rv-order"
+when = "watch"
+hint = "Stand with the household and watch."
+lines = ["rv-33-1", "rv-33-3"]
+
+[[scenes.beats]]
+id = "rv-embrace"
+when = "ask"
+lines = ["rv-33-4"]
+ask = { prompt = "Jacob bows seven times. What does Esau do?", options = [
+  { text = "Runs to meet him, embraces him, and they weep", correct = true, line = "rv-33-4" },
+  { text = "Draws his sword" },
+  { text = "Turns his back and leaves" },
+] }
+
+[[scenes.beats]]
+id = "rv-who"
+when = "near esau"
+hint = "Walk forward with the children."
+lines = ["rv-33-5", "rv-33-8"]
+
+[[scenes.beats]]
+id = "rv-enough"
+when = "watch"
+hint = "Watch the brothers."
+lines = ["rv-33-10", "rv-33-11"]
+
+[retell]
+teller = "The old servant"
+listener = "A child"
+intro = [
+  { id = "rt-rv", layer = "daily_life", text = "The servant who drove the goats across the stones tells the child. The child tells it back." },
+]
+
+[[retell.cards]]
+id = "c-rv-gift"
+kind = "pick"
+prompt = "What did Jacob send ahead to Esau?"
+hint = "Droves, with space between."
+options = [
+  { text = "A present of goats, sheep, camels, cattle and asses", correct = true, line = "rv-32-14" },
+  { text = "Gold and silver only" },
+  { text = "His eldest son" },
+]
+
+[[retell.cards]]
+id = "c-rv-alone"
+kind = "pick"
+prompt = "What happened when Jacob was left alone?"
+hint = "Until the breaking of the day."
+options = [
+  { text = "A man wrestled with him", correct = true, line = "rv-32-24" },
+  { text = "He slept and dreamed of a ladder" },
+  { text = "He prayed and saw a fire" },
+]
+
+[[retell.cards]]
+id = "c-rv-name"
+kind = "pick"
+prompt = "What new name was Jacob given?"
+hint = "He had power with God and with men."
+options = [
+  { text = "Israel", correct = true, line = "rv-32-28" },
+  { text = "Peniel" },
+  { text = "Edom" },
+]
+
+[[retell.cards]]
+id = "c-rv-order"
+kind = "order"
+prompt = "Put these in order."
+hint = "From the messengers to the meeting."
+items = [
+  { text = "The messengers say Esau comes with four hundred men", line = "rv-32-6" },
+  { text = "Droves are sent ahead as a present", line = "rv-32-16" },
+  { text = "Jacob wrestles until daybreak", line = "rv-32-24" },
+  { text = "He limps at sunrise past Penuel", line = "rv-32-31" },
+  { text = "Esau runs and embraces him", line = "rv-33-4" },
+]
+
+[[retell.cards]]
+id = "c-rv-esau"
+kind = "pick"
+prompt = "Esau said he had enough. What did Jacob say seeing his face was like?"
+hint = "Look at the name Peniel."
+options = [
+  { text = "As though I had seen the face of God", correct = true, line = "rv-33-10" },
+  { text = "Like coming home" },
+  { text = "Like the sun on the hills" },
+]

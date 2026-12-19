@@ -1,0 +1,339 @@
+# The Grain. Written with tools/chapter_writer.py; checked by `witness check`.
+id = "15-the-grain"
+number = 15
+title = "The Grain"
+witness = "A grain-house worker"
+passages = ["Genesis 42:1-8", "Genesis 42:18-25", "Genesis 44:1-13", "Genesis 45:1-15", "Genesis 45:25-28", "Genesis 46:28-30", "Genesis 49:28-33", "Genesis 50:15-26"]
+translation = "KJV"
+words = [
+  { hebrew = "גָּבִיעַ", translit = "gavia", meaning = "cup; a goblet", ref = "Genesis 44:2" },
+  { hebrew = "אֲנִי יוֹסֵף", translit = "ani Yosef", meaning = "I am Joseph", ref = "Genesis 45:3" },
+  { hebrew = "עַצְמוֹת", translit = "atzmot", meaning = "bones", ref = "Genesis 50:25" },
+]
+
+[[scenes]]
+id = "gn-first"
+title = "Ten brothers"
+intro = [
+  { id = "gn-you", layer = "daily_life", text = "You work in the grain house in Egypt, measuring corn for buyers from every country. You know the sound of many languages." },
+]
+tasks = [
+  { id = "t-gn-measure", verb = "measure grain", lines = [{ id = "t-gn-measure-l", layer = "daily_life", text = "You fill the measure, level it with a stick, and tip it into the sack." }] },
+  { id = "t-gn-load", verb = "load sacks", lines = [{ id = "t-gn-load-l", layer = "daily_life", text = "You heave a full sack onto a donkey's back and tie it down." }] },
+]
+event = [
+  { id = "gn-42-1", layer = "retelling", ref = "Genesis 42:1-5", text = "When Jacob saw there was corn in Egypt, he sent ten of Joseph's brethren down to buy, but Benjamin he kept at home, lest mischief befall him. The sons of Israel came to buy among those that came, for the famine was in the land of Canaan." },
+  { id = "gn-42-6", layer = "scripture", ref = "Genesis 42:6", text = "And Joseph was the governor over the land, and he it was that sold to all the people of the land: and Joseph’s brethren came, and bowed down themselves before him with their faces to the earth." },
+  { id = "gn-42-7", layer = "retelling", ref = "Genesis 42:7", text = "Joseph saw his brethren and knew them, but made himself strange to them and spake roughly, and asked where they came from. From the land of Canaan, to buy food, they said." },
+  { id = "gn-42-8", layer = "scripture", ref = "Genesis 42:8", text = "And Joseph knew his brethren, but they knew not him." },
+  { id = "gn-42-18", layer = "retelling", ref = "Genesis 42:18-20", text = "On the third day Joseph said, this do, and live, for I fear God: let one of you be bound in prison, and the rest carry corn home, and bring your youngest brother to me." },
+  { id = "gn-42-21", layer = "scripture", ref = "Genesis 42:21", text = "And they said one to another, We are verily guilty concerning our brother, in that we saw the anguish of his soul, when he besought us, and we would not hear; therefore is this distress come upon us." },
+  { id = "gn-42-22", layer = "retelling", ref = "Genesis 42:22-23", text = "Reuben said, spake I not unto you, saying, do not sin against the child? They did not know that Joseph understood them, for he spoke to them by an interpreter." },
+  { id = "gn-42-24", layer = "scripture", ref = "Genesis 42:24", text = "And he turned himself about from them, and wept; and returned to them again, and communed with them, and took from them Simeon, and bound him before their eyes." },
+  { id = "gn-42-25", layer = "retelling", ref = "Genesis 42:25", text = "Joseph commanded that their sacks be filled with corn, every man's money restored into his sack, and provision given them for the way." },
+]
+marks = [
+  { id = "m-gn-42-6", label = "Bowed down themselves with their faces to the earth", line = "gn-42-6" },
+  { id = "m-gn-42-8", label = "But they knew not him", line = "gn-42-8" },
+  { id = "m-gn-42-21", label = "We are verily guilty concerning our brother", line = "gn-42-21" },
+  { id = "m-gn-42-25", label = "Every man's money into his sack", line = "gn-42-25" },
+]
+
+[[scenes.beats]]
+id = "gn-come"
+when = "watch"
+hint = "Watch the line of buyers."
+lines = ["gn-42-1", "gn-42-6"]
+
+[[scenes.beats]]
+id = "gn-rough"
+when = "near brothers"
+hint = "Bring the measure to the ten brothers."
+lines = ["gn-42-7", "gn-42-8"]
+
+[[scenes.beats]]
+id = "gn-test"
+when = "watch"
+hint = "Watch them talk among themselves."
+lines = ["gn-42-18", "gn-42-21", "gn-42-22"]
+
+[[scenes.beats]]
+id = "gn-simeon"
+when = "ask"
+lines = ["gn-42-24"]
+ask = { prompt = "Which brother is bound before their eyes?", options = [
+  { text = "Simeon", correct = true, line = "gn-42-24" },
+  { text = "Reuben" },
+  { text = "Judah" },
+] }
+
+[[scenes.beats]]
+id = "gn-money"
+when = "near sacks"
+hint = "Fill their sacks."
+lines = ["gn-42-25"]
+
+[[scenes]]
+id = "gn-cup"
+title = "The silver cup"
+intro = [
+  { id = "gn-again", layer = "daily_life", text = "Months later the brothers are back, and with them a youngest brother. That night the steward gives you strange orders." },
+]
+tasks = [
+  { id = "t-gn-tie", verb = "tie sacks", lines = [{ id = "t-gn-tie-l", layer = "daily_life", text = "You knot the neck of a sack and set it with the others in a row." }] },
+]
+event = [
+  { id = "gn-44-1", layer = "retelling", ref = "Genesis 44:1-2", text = "Joseph commanded the steward of his house to fill the men's sacks with food as much as they could carry, to put every man's money in his sack's mouth, and to put his silver cup in the sack's mouth of the youngest, with his corn money." },
+  { id = "gn-hidden", layer = "daily_life", text = "You hold the sack open while the steward slides the cup inside. You do not ask why." },
+  { id = "gn-44-3", layer = "retelling", ref = "Genesis 44:3-5", text = "As soon as it was light the men were sent away with their asses. When they were not yet far off, Joseph sent his steward after them, to ask why they had rewarded evil for good." },
+  { id = "gn-44-6", layer = "retelling", ref = "Genesis 44:6-11", text = "The steward overtook them and spoke these words. They said God forbid, and that whoever was found with the cup should die and the rest be bondmen. The steward said only the one who had it would be his servant. Every man took down his sack and opened it." },
+  { id = "gn-44-12", layer = "scripture", ref = "Genesis 44:12", text = "And he searched, and began at the eldest, and left at the youngest: and the cup was found in Benjamin’s sack." },
+  { id = "gn-44-13", layer = "scripture", ref = "Genesis 44:13", text = "Then they rent their clothes, and laded every man his ass, and returned to the city." },
+]
+marks = [
+  { id = "m-gn-44-1", label = "My cup, the silver cup", line = "gn-44-1" },
+  { id = "m-gn-44-12", label = "The cup was found in Benjamin's sack", line = "gn-44-12" },
+  { id = "m-gn-44-13", label = "They rent their clothes", line = "gn-44-13" },
+]
+
+[[scenes.beats]]
+id = "gn-orders"
+when = "watch"
+hint = "Listen to the steward."
+lines = ["gn-44-1"]
+
+[[scenes.beats]]
+id = "gn-pack"
+when = "near sacks"
+hint = "Go to the youngest brother's sack."
+lines = ["gn-hidden"]
+
+[[scenes.beats]]
+id = "gn-chase"
+when = "near road"
+hint = "Run after the steward on the road."
+lines = ["gn-44-3", "gn-44-6"]
+
+[[scenes.beats]]
+id = "gn-found"
+when = "ask"
+lines = ["gn-44-12", "gn-44-13"]
+ask = { prompt = "In whose sack is the cup found?", options = [
+  { text = "Benjamin's", correct = true, line = "gn-44-12" },
+  { text = "Reuben's" },
+  { text = "Simeon's" },
+] }
+
+[[scenes]]
+id = "gn-reveal"
+title = "Through the door"
+intro = [
+  { id = "gn-house", layer = "daily_life", text = "The brothers are brought back to Joseph's house. Judah begs for Benjamin. Then Joseph shouts for the room to be cleared." },
+]
+event = [
+  { id = "gn-45-1", layer = "scripture", ref = "Genesis 45:1", text = "Then Joseph could not refrain himself before all them that stood by him; and he cried, Cause every man to go out from me. And there stood no man with him, while Joseph made himself known unto his brethren." },
+  { id = "gn-out", layer = "daily_life", text = "You go out with the others. The door shuts behind you." },
+  { id = "gn-45-2", layer = "retelling", ref = "Genesis 45:2", text = "He wept aloud, and the Egyptians and the house of Pharaoh heard." },
+  { id = "gn-45-3", layer = "scripture", ref = "Genesis 45:3", text = "And Joseph said unto his brethren, I am Joseph; doth my father yet live? And his brethren could not answer him; for they were troubled at his presence." },
+  { id = "gn-45-4", layer = "scripture", ref = "Genesis 45:4", text = "And Joseph said unto his brethren, Come near to me, I pray you. And they came near. And he said, I am Joseph your brother, whom ye sold into Egypt." },
+  { id = "gn-45-5", layer = "retelling", ref = "Genesis 45:5-8", text = "He told them not to be grieved or angry with themselves that they sold him, for God did send him before them to preserve life. Two years of famine had passed and five more were to come. So it was not they that sent him there, but God, who had made him a father to Pharaoh and ruler throughout all Egypt." },
+  { id = "gn-45-9", layer = "retelling", ref = "Genesis 45:9-13", text = "He told them to hurry to his father and say, God hath made me lord of all Egypt, come down unto me, tarry not, and dwell in the land of Goshen, near me, with all thou hast, and I will nourish thee." },
+  { id = "gn-45-14", layer = "scripture", ref = "Genesis 45:14", text = "And he fell upon his brother Benjamin’s neck, and wept; and Benjamin wept upon his neck." },
+  { id = "gn-45-15", layer = "retelling", ref = "Genesis 45:15", text = "He kissed all his brethren and wept upon them, and after that his brethren talked with him." },
+]
+marks = [
+  { id = "m-gn-45-1", label = "Joseph made himself known", line = "gn-45-1" },
+  { id = "m-gn-45-3", label = "I am Joseph", line = "gn-45-3" },
+  { id = "m-gn-45-5", label = "God did send me before you to preserve life", line = "gn-45-5" },
+  { id = "m-gn-45-14", label = "He fell upon his brother Benjamin's neck", line = "gn-45-14" },
+]
+
+[[scenes.beats]]
+id = "gn-clear"
+when = "watch"
+hint = "Watch Joseph."
+lines = ["gn-45-1"]
+
+[[scenes.beats]]
+id = "gn-door"
+when = "near door"
+hint = "Go out the door with the servants."
+lines = ["gn-out", "gn-45-2"]
+
+[[scenes.beats]]
+id = "gn-iam"
+when = "ask"
+lines = ["gn-45-3", "gn-45-4"]
+ask = { prompt = "Through the door you hear Joseph speak. What does he say?", options = [
+  { text = "I am Joseph; doth my father yet live?", correct = true, line = "gn-45-3" },
+  { text = "Take your brother and go" },
+  { text = "You are all spies" },
+] }
+
+[[scenes.beats]]
+id = "gn-sent"
+when = "watch"
+hint = "Stay by the door and listen."
+lines = ["gn-45-5", "gn-45-9", "gn-45-14", "gn-45-15"]
+
+[[scenes]]
+id = "gn-goshen"
+title = "Wagons to Canaan"
+intro = [
+  { id = "gn-wagons", layer = "daily_life", text = "Pharaoh sends wagons to fetch the family. You drive one of them, all the way up to Canaan and back." },
+]
+tasks = [
+  { id = "t-gn-drive", verb = "drive", lines = [{ id = "t-gn-drive-l", layer = "daily_life", text = "You click your tongue and the oxen lean into the yoke." }] },
+]
+event = [
+  { id = "gn-45-25", layer = "retelling", ref = "Genesis 45:25-26", text = "They went up out of Egypt into Canaan to Jacob their father, and told him, Joseph is yet alive, and he is governor over all the land of Egypt. Jacob's heart fainted, for he believed them not." },
+  { id = "gn-45-27", layer = "retelling", ref = "Genesis 45:27", text = "They told him all the words of Joseph, and when he saw the wagons Joseph had sent to carry him, the spirit of Jacob their father revived." },
+  { id = "gn-45-28", layer = "scripture", ref = "Genesis 45:28", text = "And Israel said, It is enough; Joseph my son is yet alive: I will go and see him before I die." },
+  { id = "gn-road", layer = "daily_life", text = "The long road back down to Egypt. An old man rides in your wagon, looking ahead the whole way." },
+  { id = "gn-46-28", layer = "retelling", ref = "Genesis 46:28-29", text = "Judah was sent before to direct the way to Goshen. Joseph made ready his chariot and went up to meet Israel his father, and fell on his neck, and wept on his neck a good while." },
+  { id = "gn-46-30", layer = "scripture", ref = "Genesis 46:30", text = "And Israel said unto Joseph, Now let me die, since I have seen thy face, because thou art yet alive." },
+]
+marks = [
+  { id = "m-gn-45-27", label = "When he saw the wagons", line = "gn-45-27" },
+  { id = "m-gn-45-28", label = "I will go and see him before I die", line = "gn-45-28" },
+  { id = "m-gn-46-30", label = "Now let me die, since I have seen thy face", line = "gn-46-30" },
+]
+
+[[scenes.beats]]
+id = "gn-alive"
+when = "near jacob"
+hint = "Drive the wagon to Jacob's tent."
+lines = ["gn-45-25", "gn-45-27"]
+
+[[scenes.beats]]
+id = "gn-enough"
+when = "ask"
+lines = ["gn-45-28"]
+ask = { prompt = "When Jacob sees the wagons, what does he say?", options = [
+  { text = "It is enough; Joseph my son is yet alive", correct = true, line = "gn-45-28" },
+  { text = "I am too old to travel" },
+  { text = "This is a trick" },
+] }
+
+[[scenes.beats]]
+id = "gn-down"
+when = "near goshen"
+hint = "Drive the wagon down to Goshen."
+lines = ["gn-road", "gn-46-28", "gn-46-30"]
+
+[[scenes]]
+id = "gn-last"
+title = "The last request"
+intro = [
+  { id = "gn-old", layer = "daily_life", text = "Seventeen years in Goshen. You are not young anymore either." },
+]
+event = [
+  { id = "gn-49-28", layer = "retelling", ref = "Genesis 49:28", text = "These are the twelve tribes of Israel. Jacob blessed his sons, every one according to his blessing." },
+  { id = "gn-49-29", layer = "retelling", ref = "Genesis 49:29-32", text = "He charged them to bury him with his fathers in the cave in the field of Machpelah, before Mamre, which Abraham bought, where Abraham and Sarah, Isaac and Rebekah were buried, and where he buried Leah." },
+  { id = "gn-49-33", layer = "retelling", ref = "Genesis 49:33", text = "When Jacob had made an end of commanding his sons, he gathered up his feet into the bed, and yielded up the ghost, and was gathered unto his people." },
+  { id = "gn-50-15", layer = "retelling", ref = "Genesis 50:15-18", text = "After their father was dead, Joseph's brethren were afraid he would hate them and requite them the evil they did. They sent word asking him to forgive, and came and fell down before his face, and said, behold, we be thy servants." },
+  { id = "gn-50-19", layer = "scripture", ref = "Genesis 50:19", text = "And Joseph said unto them, Fear not: for am I in the place of God?" },
+  { id = "gn-50-20", layer = "scripture", ref = "Genesis 50:20", text = "But as for you, ye thought evil against me; but God meant it unto good, to bring to pass, as it is this day, to save much people alive." },
+  { id = "gn-50-21", layer = "retelling", ref = "Genesis 50:21", text = "He told them not to fear, for he would nourish them and their little ones, and he comforted them and spake kindly unto them." },
+  { id = "gn-50-22", layer = "retelling", ref = "Genesis 50:22-24", text = "Joseph dwelt in Egypt, he and his father's house, and lived an hundred and ten years. He told his brethren that he would die, and that God would surely visit them and bring them out of this land unto the land he sware to Abraham, Isaac and Jacob." },
+  { id = "gn-50-25", layer = "scripture", ref = "Genesis 50:25", text = "And Joseph took an oath of the children of Israel, saying, God will surely visit you, and ye shall carry up my bones from hence." },
+  { id = "gn-50-26", layer = "scripture", ref = "Genesis 50:26", text = "So Joseph died, being an hundred and ten years old: and they embalmed him, and he was put in a coffin in Egypt." },
+]
+marks = [
+  { id = "m-gn-49-29", label = "The cave in the field of Machpelah", line = "gn-49-29" },
+  { id = "m-gn-50-19", label = "Am I in the place of God?", line = "gn-50-19" },
+  { id = "m-gn-50-20", label = "God meant it unto good", line = "gn-50-20" },
+  { id = "m-gn-50-25", label = "Ye shall carry up my bones from hence", line = "gn-50-25" },
+]
+
+[[scenes.beats]]
+id = "gn-blessed"
+when = "watch"
+hint = "Stand at the edge of the gathered family."
+lines = ["gn-49-28", "gn-49-29", "gn-49-33"]
+
+[[scenes.beats]]
+id = "gn-afraid"
+when = "watch"
+hint = "Watch the brothers."
+lines = ["gn-50-15"]
+
+[[scenes.beats]]
+id = "gn-meant"
+when = "ask"
+lines = ["gn-50-19", "gn-50-20", "gn-50-21"]
+ask = { prompt = "Joseph says the brothers thought evil against him. What does he say God meant?", options = [
+  { text = "God meant it unto good, to save much people alive", correct = true, line = "gn-50-20" },
+  { text = "God meant to punish them" },
+  { text = "God did not see it" },
+] }
+
+[[scenes.beats]]
+id = "gn-bones"
+when = "near joseph"
+hint = "Go to Joseph in his old age."
+lines = ["gn-50-22", "gn-50-25", "gn-50-26"]
+
+[retell]
+teller = "The old grain-house worker"
+listener = "A child"
+intro = [
+  { id = "rt-gn", layer = "daily_life", text = "The grain-house worker, very old, still levels every measure with a stick. The child tells the story back." },
+]
+
+[[retell.cards]]
+id = "c-gn-knew"
+kind = "pick"
+prompt = "When the brothers came to buy corn, who knew whom?"
+hint = "One knew, the others did not."
+options = [
+  { text = "Joseph knew them, but they knew not him", correct = true, line = "gn-42-8" },
+  { text = "They knew him at once" },
+  { text = "Neither knew the other" },
+]
+
+[[retell.cards]]
+id = "c-gn-cup"
+kind = "pick"
+prompt = "Where was the silver cup found?"
+hint = "The youngest."
+options = [
+  { text = "In Benjamin's sack", correct = true, line = "gn-44-12" },
+  { text = "In Joseph's chariot" },
+  { text = "Under the grain house floor" },
+]
+
+[[retell.cards]]
+id = "c-gn-iam"
+kind = "pick"
+prompt = "What did Joseph say when the room was cleared?"
+hint = "Three words, then a question."
+options = [
+  { text = "I am Joseph; doth my father yet live?", correct = true, line = "gn-45-3" },
+  { text = "You are free to go" },
+  { text = "I forgive you all" },
+]
+
+[[retell.cards]]
+id = "c-gn-order"
+kind = "order"
+prompt = "Put these in order."
+hint = "From the first visit to the bones."
+items = [
+  { text = "Ten brothers bow before Joseph", line = "gn-42-6" },
+  { text = "The cup is found in Benjamin's sack", line = "gn-44-12" },
+  { text = "Joseph makes himself known", line = "gn-45-3" },
+  { text = "Jacob sees the wagons and revives", line = "gn-45-27" },
+  { text = "Joseph asks that his bones be carried up", line = "gn-50-25" },
+]
+
+[[retell.cards]]
+id = "c-gn-end"
+kind = "pick"
+prompt = "What did Joseph ask at the very end?"
+hint = "When God visits you."
+options = [
+  { text = "Carry up my bones from hence", correct = true, line = "gn-50-25" },
+  { text = "Bury me beside Pharaoh" },
+  { text = "Make my sons kings" },
+]

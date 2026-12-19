@@ -91,5 +91,45 @@ export const CHAPTERS = [
     "title": "The Twins",
     "witness": "A servant in Rebekah's tent",
     "passages": "Genesis 25–27"
+  },
+  {
+    "id": "11-labans-wells",
+    "act": 2,
+    "number": 11,
+    "title": "Laban's Wells",
+    "witness": "A young shepherd at Laban's wells",
+    "passages": "Genesis 28–31"
+  },
+  {
+    "id": "12-the-river",
+    "act": 2,
+    "number": 12,
+    "title": "The River",
+    "witness": "A servant in Jacob's camp",
+    "passages": "Genesis 32–33"
+  },
+  {
+    "id": "13-the-coat",
+    "act": 2,
+    "number": 13,
+    "title": "The Coat",
+    "witness": "A herd boy at Dothan",
+    "passages": "Genesis 37"
+  },
+  {
+    "id": "14-the-dreams",
+    "act": 2,
+    "number": 14,
+    "title": "The Dreams",
+    "witness": "A prison keeper's child in Egypt",
+    "passages": "Genesis 39–41"
+  },
+  {
+    "id": "15-the-grain",
+    "act": 2,
+    "number": 15,
+    "title": "The Grain",
+    "witness": "A grain-house worker",
+    "passages": "Genesis 42–50"
   }
 ];

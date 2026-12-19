@@ -104,3 +104,40 @@ test('art and sound files exist', () => {
   for (const name of SOUND_FILES) assert.ok(existsSync(new URL(`../assets/sound/${name}.mp3`, import.meta.url)), `${name}.mp3`);
   assert.ok(riverGain(120) > riverGain(500));
 });
+
+/** Scenes of a chapter file with their intro line ids and beats, read from the TOML text. */
+function chapterBeats(text) {
+  const scenes = [];
+  for (const block of text.split('\n[[scenes]]\n').slice(1)) {
+    const body = block.split('\n[retell]')[0];
+    const id = body.match(/^id = "([^"]+)"/)[1];
+    const introBlock = body.match(/^intro = \[\n([\s\S]*?)\n\]/m);
+    const intro = introBlock ? [...introBlock[1].matchAll(/id = "([^"]+)"/g)].map((m) => m[1]) : [];
+    const beats = body.split('\n[[scenes.beats]]\n').slice(1).map((b) => ({
+      id: b.match(/^id = "([^"]+)"/)[1],
+      when: b.match(/^when = "([^"]+)"/m)[1],
+      lines: [...b.match(/^lines = \[(.*)\]/m)[1].matchAll(/"([^"]+)"/g)].map((m) => m[1]),
+    }));
+    scenes.push({ id, intro, beats });
+  }
+  return scenes;
+}
+
+test('every near target is on screen and reachable when its beat comes', async () => {
+  for (const c of CHAPTERS) {
+    const set = await loadSet(c.id);
+    for (const scene of chapterBeats(chapterText(c.id))) {
+      const seen = new Set(scene.intro);
+      for (const beat of scene.beats) {
+        if (beat.when.startsWith('near ')) {
+          const target = beat.when.slice(5);
+          const state = sceneState(set, scene.id, seen);
+          const point = (state.actors ?? []).find((a) => a.id === target) ?? set.spots?.[target];
+          assert.ok(point, `${c.id} ${beat.id}: nothing called ${target} on screen`);
+          assert.ok(point.x >= 20 && point.x <= 940 && point.y >= 40 && point.y <= 584, `${c.id} ${beat.id}: ${target} is off screen at ${point.x},${point.y}`);
+        }
+        for (const id of beat.lines) seen.add(id);
+      }
+    }
+  }
+});

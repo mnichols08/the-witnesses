@@ -1,0 +1,273 @@
+# The Dreams. Written with tools/chapter_writer.py; checked by `witness check`.
+id = "14-the-dreams"
+number = 14
+title = "The Dreams"
+witness = "A prison keeper's child in Egypt"
+passages = ["Genesis 39:1-23", "Genesis 40:1-23", "Genesis 41:1-49", "Genesis 41:53-57"]
+translation = "KJV"
+words = [
+  { hebrew = "מִצְרַיִם", translit = "Mitzrayim", meaning = "Egypt", ref = "Genesis 39:1" },
+  { hebrew = "פִּתְרֹנִים", translit = "pitronim", meaning = "interpretations", ref = "Genesis 40:8" },
+  { hebrew = "בָּר", translit = "bar", meaning = "corn; grain", ref = "Genesis 41:35" },
+]
+
+[[scenes]]
+id = "dr-prison"
+title = "The prison"
+intro = [
+  { id = "dr-you", layer = "daily_life", text = "You are the child of the keeper of the prison, where the king's prisoners are bound. You carry bread and water down the steps each day." },
+  { id = "dr-talk", layer = "daily_life", text = "A Hebrew slave from Potiphar's house is brought in. The guards tell his story at the gate, and this is how it goes." },
+]
+tasks = [
+  { id = "t-dr-bread", verb = "carry bread", lines = [{ id = "t-dr-bread-l", layer = "daily_life", text = "You set a loaf and a cup inside each door and step back." }] },
+]
+event = [
+  { id = "dr-39-1", layer = "retelling", ref = "Genesis 39:1-6", text = "Joseph was brought down to Egypt and bought by Potiphar, captain of the guard. The LORD was with Joseph, and his master saw it, made him overseer over his house, and left all he had in Joseph's hand. Joseph was a goodly person, and well favoured." },
+  { id = "dr-39-7", layer = "retelling", ref = "Genesis 39:7-20", text = "His master's wife cast her eyes upon Joseph, and day by day he refused her, saying, how then can I do this great wickedness, and sin against God? One day she caught him by his garment, and he left it in her hand and fled. She showed the garment and accused him falsely, and his master put him into the prison, a place where the king's prisoners were bound." },
+  { id = "dr-39-21", layer = "scripture", ref = "Genesis 39:21", text = "But the LORD was with Joseph, and shewed him mercy, and gave him favour in the sight of the keeper of the prison." },
+  { id = "dr-39-22", layer = "scripture", ref = "Genesis 39:22", text = "And the keeper of the prison committed to Joseph’s hand all the prisoners that were in the prison; and whatsoever they did there, he was the doer of it." },
+  { id = "dr-39-23", layer = "retelling", ref = "Genesis 39:23", text = "The keeper of the prison did not look to anything under Joseph's hand, because the LORD was with him and made all he did to prosper." },
+  { id = "dr-40-1", layer = "retelling", ref = "Genesis 40:1-4", text = "The king's butler and his baker offended their lord, and Pharaoh put them in ward in the prison where Joseph was bound, and Joseph was charged with them." },
+  { id = "dr-40-5", layer = "retelling", ref = "Genesis 40:5-7", text = "They dreamed a dream both of them, each his own, in one night. Joseph came in the morning and saw that they were sad, and asked why they looked so sadly today." },
+  { id = "dr-40-8", layer = "scripture", ref = "Genesis 40:8", text = "And they said unto him, We have dreamed a dream, and there is no interpreter of it. And Joseph said unto them, Do not interpretations belong to God? tell me them, I pray you." },
+  { id = "dr-40-9", layer = "retelling", ref = "Genesis 40:9-11", text = "The butler told of a vine with three branches that budded and brought forth ripe grapes, and he pressed them into Pharaoh's cup and gave it into his hand." },
+  { id = "dr-40-12", layer = "retelling", ref = "Genesis 40:12-15", text = "Joseph said the three branches are three days, and within three days Pharaoh would restore him to his place. He asked the butler to remember him and make mention of him to Pharaoh, for he was stolen away out of the land of the Hebrews and had done nothing to be put in the dungeon." },
+  { id = "dr-40-16", layer = "retelling", ref = "Genesis 40:16-19", text = "The baker told of three white baskets on his head, with bakemeats for Pharaoh in the uppermost, and the birds ate them out of the basket. Joseph said the three baskets are three days, and within three days Pharaoh would lift up his head from off him and hang him on a tree." },
+  { id = "dr-40-20", layer = "retelling", ref = "Genesis 40:20-22", text = "On the third day, Pharaoh's birthday, he made a feast. He restored the chief butler to his butlership, and he hanged the chief baker, as Joseph had interpreted." },
+  { id = "dr-40-23", layer = "scripture", ref = "Genesis 40:23", text = "Yet did not the chief butler remember Joseph, but forgat him." },
+]
+marks = [
+  { id = "m-dr-39-21", label = "The LORD was with Joseph", line = "dr-39-21" },
+  { id = "m-dr-40-8", label = "Do not interpretations belong to God?", line = "dr-40-8" },
+  { id = "m-dr-40-12", label = "The three branches are three days", line = "dr-40-12" },
+  { id = "m-dr-40-23", label = "Yet did not the chief butler remember Joseph", line = "dr-40-23" },
+]
+
+[[scenes.beats]]
+id = "dr-story"
+when = "watch"
+hint = "Listen to the guards at the gate."
+lines = ["dr-39-1", "dr-39-7"]
+
+[[scenes.beats]]
+id = "dr-keeper"
+when = "near keeper"
+hint = "Go to your father, the keeper."
+lines = ["dr-39-21", "dr-39-22", "dr-39-23"]
+
+[[scenes.beats]]
+id = "dr-two"
+when = "watch"
+hint = "Carry the morning bread to the new prisoners."
+lines = ["dr-40-1", "dr-40-5"]
+
+[[scenes.beats]]
+id = "dr-belong"
+when = "ask"
+lines = ["dr-40-8"]
+ask = { prompt = "The two men have dreamed. What does Joseph say about interpretations?", options = [
+  { text = "Do not interpretations belong to God?", correct = true, line = "dr-40-8" },
+  { text = "Only wise men can read dreams" },
+  { text = "Dreams mean nothing" },
+] }
+
+[[scenes.beats]]
+id = "dr-vine"
+when = "near butler"
+hint = "Take water to the butler."
+lines = ["dr-40-9", "dr-40-12"]
+
+[[scenes.beats]]
+id = "dr-baskets"
+when = "near baker"
+hint = "Take bread to the baker."
+lines = ["dr-40-16"]
+
+[[scenes.beats]]
+id = "dr-third"
+when = "rest"
+hint = "Three days go by."
+lines = ["dr-40-20", "dr-40-23"]
+
+[[scenes]]
+id = "dr-court"
+title = "Pharaoh's dreams"
+intro = [
+  { id = "dr-years", layer = "daily_life", text = "Two full years pass. Then one morning soldiers come running down the prison steps." },
+]
+tasks = [
+  { id = "t-dr-shave", verb = "fetch water", lines = [{ id = "t-dr-shave-l", layer = "daily_life", text = "You bring a bowl of water and a razor, and hold the cloth." }] },
+]
+event = [
+  { id = "dr-41-1", layer = "retelling", ref = "Genesis 41:1-7", text = "At the end of two full years Pharaoh dreamed he stood by the river, and out of it came seven kine well favoured and fatfleshed, and after them seven ill favoured and leanfleshed, and the lean ate up the fat. He slept and dreamed again: seven ears of corn came up on one stalk, rank and good, and after them seven thin ears, blasted with the east wind, and the thin ears devoured the good." },
+  { id = "dr-41-8", layer = "retelling", ref = "Genesis 41:8-13", text = "In the morning his spirit was troubled, and none of the magicians or wise men of Egypt could interpret. Then the chief butler said, I do remember my faults this day, and told of the young Hebrew in the prison who interpreted their dreams, and it was as he said." },
+  { id = "dr-41-14", layer = "scripture", ref = "Genesis 41:14", text = "Then Pharaoh sent and called Joseph, and they brought him hastily out of the dungeon: and he shaved himself, and changed his raiment, and came in unto Pharaoh." },
+  { id = "dr-41-15", layer = "retelling", ref = "Genesis 41:15", text = "Pharaoh said he had heard that Joseph could understand a dream to interpret it." },
+  { id = "dr-41-16", layer = "scripture", ref = "Genesis 41:16", text = "And Joseph answered Pharaoh, saying, It is not in me: God shall give Pharaoh an answer of peace." },
+  { id = "dr-41-17", layer = "retelling", ref = "Genesis 41:17-24", text = "Pharaoh told both dreams, the seven fat kine and the seven lean, the seven good ears and the seven thin ears, and said none of the magicians could declare it." },
+  { id = "dr-41-25", layer = "retelling", ref = "Genesis 41:25-32", text = "Joseph said the dream of Pharaoh is one: God hath shewed Pharaoh what he is about to do. The seven good kine and the seven good ears are seven years of great plenty in all the land of Egypt, and after them shall arise seven years of famine, and the plenty shall be forgotten. It was doubled because the thing is established by God." },
+  { id = "dr-41-33", layer = "retelling", ref = "Genesis 41:33-36", text = "He said Pharaoh should look out a man discreet and wise and set him over Egypt, appoint officers to take up the fifth part of the land in the seven plenteous years, and lay up corn in the cities as a store against the seven years of famine." },
+  { id = "dr-41-37", layer = "retelling", ref = "Genesis 41:37-41", text = "The thing was good in Pharaoh's eyes, and he said, can we find such a one as this is, a man in whom the Spirit of God is? He set Joseph over all the land of Egypt, saying, only in the throne will I be greater than thou." },
+  { id = "dr-41-42", layer = "scripture", ref = "Genesis 41:42", text = "And Pharaoh took off his ring from his hand, and put it upon Joseph’s hand, and arrayed him in vestures of fine linen, and put a gold chain about his neck;" },
+  { id = "dr-41-43", layer = "retelling", ref = "Genesis 41:43-45", text = "He made him ride in the second chariot, and they cried before him, bow the knee. Pharaoh called his name Zaphnathpaaneah, and gave him to wife Asenath the daughter of Potipherah priest of On." },
+]
+marks = [
+  { id = "m-dr-41-1", label = "Seven fat kine and seven lean", line = "dr-41-1" },
+  { id = "m-dr-41-14", label = "Shaved himself, and changed his raiment", line = "dr-41-14" },
+  { id = "m-dr-41-16", label = "It is not in me", line = "dr-41-16" },
+  { id = "m-dr-41-25", label = "The dream of Pharaoh is one", line = "dr-41-25" },
+  { id = "m-dr-41-42", label = "His ring, fine linen, and a gold chain", line = "dr-41-42" },
+]
+
+[[scenes.beats]]
+id = "dr-pharaoh"
+when = "watch"
+hint = "Watch the soldiers at the prison."
+lines = ["dr-41-1", "dr-41-8"]
+
+[[scenes.beats]]
+id = "dr-shaved"
+when = "near joseph"
+hint = "Help make Joseph ready."
+lines = ["dr-41-14"]
+
+[[scenes.beats]]
+id = "dr-not-me"
+when = "ask"
+lines = ["dr-41-15", "dr-41-16"]
+ask = { prompt = "Pharaoh says Joseph can interpret. What does Joseph answer?", options = [
+  { text = "It is not in me: God shall give Pharaoh an answer of peace", correct = true, line = "dr-41-16" },
+  { text = "I am the wisest in Egypt" },
+  { text = "Tell me and I will try" },
+] }
+
+[[scenes.beats]]
+id = "dr-told"
+when = "watch"
+hint = "Watch from the side of the court."
+lines = ["dr-41-17", "dr-41-25"]
+
+[[scenes.beats]]
+id = "dr-plan"
+when = "ask"
+lines = ["dr-41-33", "dr-41-37"]
+ask = { prompt = "What should be done in the seven good years?", options = [
+  { text = "Lay up corn in the cities against the famine", correct = true, line = "dr-41-33" },
+  { text = "Feast and sell the corn abroad" },
+  { text = "Build a great tower" },
+] }
+
+[[scenes.beats]]
+id = "dr-ring"
+when = "watch"
+hint = "Watch Pharaoh."
+lines = ["dr-41-42", "dr-41-43"]
+
+[[scenes]]
+id = "dr-stores"
+title = "As the sand of the sea"
+intro = [
+  { id = "dr-work", layer = "daily_life", text = "You leave the prison for work in the storehouses. The grain comes in by the cartload." },
+]
+tasks = [
+  { id = "t-dr-stack", verb = "stack grain", lines = [{ id = "t-dr-stack-l", layer = "daily_life", text = "You stack sacks against the wall until you can only just reach the top." }] },
+  { id = "t-dr-tally", verb = "tally", lines = [{ id = "t-dr-tally-l", layer = "daily_life", text = "You scratch a mark on a shard for every load, and run out of shard." }] },
+]
+event = [
+  { id = "dr-41-46", layer = "retelling", ref = "Genesis 41:46-48", text = "Joseph was thirty years old when he stood before Pharaoh, and went throughout all the land of Egypt. In the seven plenteous years the earth brought forth by handfuls, and he gathered up all the food and laid it up in the cities." },
+  { id = "dr-41-49", layer = "scripture", ref = "Genesis 41:49", text = "And Joseph gathered corn as the sand of the sea, very much, until he left numbering; for it was without number." },
+  { id = "dr-41-53", layer = "retelling", ref = "Genesis 41:53-54", text = "The seven years of plenteousness ended, and the seven years of dearth began to come, as Joseph had said. The dearth was in all lands, but in all the land of Egypt there was bread." },
+  { id = "dr-41-55", layer = "retelling", ref = "Genesis 41:55-56", text = "When the people cried to Pharaoh for bread, he said, go unto Joseph, what he saith to you, do. Joseph opened all the storehouses and sold unto the Egyptians." },
+  { id = "dr-41-57", layer = "scripture", ref = "Genesis 41:57", text = "And all countries came into Egypt to Joseph for to buy corn; because that the famine was so sore in all lands." },
+]
+marks = [
+  { id = "m-dr-41-49", label = "Corn as the sand of the sea", line = "dr-41-49" },
+  { id = "m-dr-41-53", label = "The seven years of dearth", line = "dr-41-53" },
+  { id = "m-dr-41-57", label = "All countries came into Egypt", line = "dr-41-57" },
+]
+
+[[scenes.beats]]
+id = "dr-plenty"
+when = "near storehouse"
+hint = "Carry sacks into the storehouse."
+lines = ["dr-41-46", "dr-41-49"]
+
+[[scenes.beats]]
+id = "dr-dearth"
+when = "watch"
+hint = "Watch the fields."
+lines = ["dr-41-53"]
+
+[[scenes.beats]]
+id = "dr-open"
+when = "ask"
+lines = ["dr-41-55", "dr-41-57"]
+ask = { prompt = "The people cry for bread. What does Pharaoh tell them?", options = [
+  { text = "Go unto Joseph", correct = true, line = "dr-41-55" },
+  { text = "Go to the priests of On" },
+  { text = "Go home and wait" },
+] }
+
+[retell]
+teller = "The old keeper's child"
+listener = "A child"
+intro = [
+  { id = "rt-dr", layer = "daily_life", text = "The keeper's child, gray now, still knows the prison steps by heart. The listener tells it back." },
+]
+
+[[retell.cards]]
+id = "c-dr-butler"
+kind = "pick"
+prompt = "What did the butler dream?"
+hint = "Pharaoh's cup."
+options = [
+  { text = "A vine with three branches", correct = true, line = "dr-40-9" },
+  { text = "Three white baskets" },
+  { text = "Seven ears of corn" },
+]
+
+[[retell.cards]]
+id = "c-dr-forgot"
+kind = "pick"
+prompt = "What did the chief butler do after he was restored?"
+hint = "Two full years."
+options = [
+  { text = "He did not remember Joseph", correct = true, line = "dr-40-23" },
+  { text = "He went straight to Pharaoh about Joseph" },
+  { text = "He came back with gifts" },
+]
+
+[[retell.cards]]
+id = "c-dr-meaning"
+kind = "pick"
+prompt = "What did the fat and lean kine mean?"
+hint = "Plenty, then famine."
+options = [
+  { text = "Seven years of plenty, then seven of famine", correct = true, line = "dr-41-25" },
+  { text = "Seven good kings, then seven bad" },
+  { text = "A war in seven days" },
+]
+
+[[retell.cards]]
+id = "c-dr-order"
+kind = "order"
+prompt = "Put these in order."
+hint = "Prison first, storehouses last."
+items = [
+  { text = "Joseph is put in the prison", line = "dr-39-7" },
+  { text = "He interprets the butler's and baker's dreams", line = "dr-40-12" },
+  { text = "Pharaoh dreams of kine and ears of corn", line = "dr-41-1" },
+  { text = "Pharaoh sets him over the land", line = "dr-41-37" },
+  { text = "He gathers corn as the sand of the sea", line = "dr-41-49" },
+]
+
+[[retell.cards]]
+id = "c-dr-gifts"
+kind = "pick"
+prompt = "What did Pharaoh give Joseph?"
+hint = "On his hand, on his body, about his neck."
+options = [
+  { text = "His ring, vestures of fine linen, a gold chain", correct = true, line = "dr-41-42" },
+  { text = "A crown and a sword" },
+  { text = "A coat of many colours" },
+]

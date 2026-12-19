@@ -1,0 +1,268 @@
+# The Coat. Written with tools/chapter_writer.py; checked by `witness check`.
+id = "13-the-coat"
+number = 13
+title = "The Coat"
+witness = "A herd boy at Dothan"
+passages = ["Genesis 37:1-36"]
+translation = "KJV"
+words = [
+  { hebrew = "כְּתֹנֶת פַּסִּים", translit = "ketonet passim", meaning = "a coat of many colours; perhaps a long coat with sleeves", ref = "Genesis 37:3" },
+  { hebrew = "חֲלוֹם", translit = "chalom", meaning = "dream", ref = "Genesis 37:5" },
+  { hebrew = "בּוֹר", translit = "bor", meaning = "pit; a cistern", ref = "Genesis 37:24" },
+]
+
+[[scenes]]
+id = "ct-dreams"
+title = "Two dreams"
+intro = [
+  { id = "ct-you", layer = "daily_life", text = "You are a herd boy hired to help with the flocks of Jacob's sons. They are many brothers, and loud." },
+]
+tasks = [
+  { id = "t-ct-tend", verb = "tend flock", lines = [{ id = "t-ct-tend-l", layer = "daily_life", text = "You walk the edge of the flock, turning back the ones that stray." }] },
+]
+event = [
+  { id = "ct-37-1", layer = "retelling", ref = "Genesis 37:1-2", text = "Jacob dwelt in the land of Canaan. Joseph, being seventeen years old, was feeding the flock with his brethren, and brought to his father their evil report." },
+  { id = "ct-37-3", layer = "scripture", ref = "Genesis 37:3", text = "Now Israel loved Joseph more than all his children, because he was the son of his old age: and he made him a coat of many colours." },
+  { id = "ct-37-4", layer = "scripture", ref = "Genesis 37:4", text = "And when his brethren saw that their father loved him more than all his brethren, they hated him, and could not speak peaceably unto him." },
+  { id = "ct-37-5", layer = "scripture", ref = "Genesis 37:5", text = "And Joseph dreamed a dream, and he told it his brethren: and they hated him yet the more." },
+  { id = "ct-37-6", layer = "retelling", ref = "Genesis 37:6-8", text = "He told them his dream: they were binding sheaves in the field, and his sheaf arose and stood upright, and their sheaves stood round about and made obeisance to his sheaf. His brethren said, shalt thou indeed reign over us? And they hated him yet the more." },
+  { id = "ct-37-9", layer = "scripture", ref = "Genesis 37:9", text = "And he dreamed yet another dream, and told it his brethren, and said, Behold, I have dreamed a dream more; and, behold, the sun and the moon and the eleven stars made obeisance to me." },
+  { id = "ct-37-10", layer = "retelling", ref = "Genesis 37:10-11", text = "He told it to his father too, and his father rebuked him, asking, shall I and thy mother and thy brethren indeed come to bow down ourselves to thee to the earth? His brethren envied him, but his father observed the saying." },
+]
+marks = [
+  { id = "m-ct-37-3", label = "A coat of many colours", line = "ct-37-3" },
+  { id = "m-ct-37-4", label = "Could not speak peaceably unto him", line = "ct-37-4" },
+  { id = "m-ct-37-6", label = "Your sheaves made obeisance to my sheaf", line = "ct-37-6" },
+  { id = "m-ct-37-9", label = "The sun and the moon and the eleven stars", line = "ct-37-9" },
+]
+
+[[scenes.beats]]
+id = "ct-report"
+when = "watch"
+hint = "Watch the brothers in the field."
+lines = ["ct-37-1", "ct-37-3", "ct-37-4"]
+
+[[scenes.beats]]
+id = "ct-sheaves"
+when = "near joseph"
+hint = "Go closer to hear Joseph."
+lines = ["ct-37-5", "ct-37-6"]
+
+[[scenes.beats]]
+id = "ct-stars"
+when = "ask"
+lines = ["ct-37-9"]
+ask = { prompt = "In the second dream, what bowed to Joseph?", options = [
+  { text = "The sun, the moon and eleven stars", correct = true, line = "ct-37-9" },
+  { text = "Seven fat cows" },
+  { text = "Twelve sheaves" },
+] }
+
+[[scenes.beats]]
+id = "ct-rebuke"
+when = "watch"
+hint = "Watch Jacob."
+lines = ["ct-37-10"]
+
+[[scenes]]
+id = "ct-dothan"
+title = "Dothan"
+intro = [
+  { id = "ct-far", layer = "daily_life", text = "The brothers take the flocks far north to Shechem, then on to Dothan. You go with them." },
+]
+tasks = [
+  { id = "t-ct-water", verb = "water flock", lines = [{ id = "t-ct-water-l", layer = "daily_life", text = "You lead the sheep to a muddy pool and wait while they drink." }] },
+]
+event = [
+  { id = "ct-37-12", layer = "retelling", ref = "Genesis 37:12-14", text = "His brethren went to feed their father's flock in Shechem, and Israel sent Joseph from the vale of Hebron to see whether it was well with his brethren and with the flocks." },
+  { id = "ct-37-15", layer = "retelling", ref = "Genesis 37:15-17", text = "A man found him wandering in the field, and told him the brothers had gone, saying, let us go to Dothan. Joseph went after them, and found them in Dothan." },
+  { id = "ct-37-18", layer = "scripture", ref = "Genesis 37:18", text = "And when they saw him afar off, even before he came near unto them, they conspired against him to slay him." },
+  { id = "ct-37-19", layer = "retelling", ref = "Genesis 37:19-20", text = "They said one to another, behold, this dreamer cometh. Let us slay him and cast him into some pit, and say some evil beast hath devoured him, and we shall see what will become of his dreams." },
+  { id = "ct-37-21", layer = "retelling", ref = "Genesis 37:21-22", text = "Reuben heard it and delivered him out of their hands, saying, let us not kill him, shed no blood, but cast him into this pit in the wilderness. He meant to rid him out of their hands and bring him back to his father." },
+  { id = "ct-37-23", layer = "retelling", ref = "Genesis 37:23", text = "When Joseph was come to his brethren, they stript Joseph out of his coat, his coat of many colours that was on him." },
+  { id = "ct-37-24", layer = "scripture", ref = "Genesis 37:24", text = "And they took him, and cast him into a pit: and the pit was empty, there was no water in it." },
+]
+marks = [
+  { id = "m-ct-37-18", label = "When they saw him afar off", line = "ct-37-18" },
+  { id = "m-ct-37-21", label = "Let us not kill him", line = "ct-37-21" },
+  { id = "m-ct-37-24", label = "The pit was empty, there was no water in it", line = "ct-37-24" },
+]
+
+[[scenes.beats]]
+id = "ct-sent"
+when = "watch"
+hint = "Watch the road from the south."
+lines = ["ct-37-12", "ct-37-15"]
+
+[[scenes.beats]]
+id = "ct-afar"
+when = "near ridge"
+hint = "Go up to the ridge with the brothers."
+lines = ["ct-37-18", "ct-37-19"]
+
+[[scenes.beats]]
+id = "ct-reuben"
+when = "watch"
+hint = "Watch the eldest brother."
+lines = ["ct-37-21"]
+
+[[scenes.beats]]
+id = "ct-pit"
+when = "ask"
+lines = ["ct-37-23", "ct-37-24"]
+ask = { prompt = "What did they do with Joseph?", options = [
+  { text = "Took his coat and cast him into an empty pit", correct = true, line = "ct-37-24" },
+  { text = "Sent him home to his father" },
+  { text = "Tied him to a tree" },
+] }
+
+[[scenes]]
+id = "ct-traders"
+title = "Twenty pieces of silver"
+intro = [
+  { id = "ct-eat", layer = "daily_life", text = "The brothers sit down to eat bread. You are given a piece and do not eat it." },
+]
+event = [
+  { id = "ct-37-25", layer = "scripture", ref = "Genesis 37:25", text = "And they sat down to eat bread: and they lifted up their eyes and looked, and, behold, a company of Ishmeelites came from Gilead with their camels bearing spicery and balm and myrrh, going to carry it down to Egypt." },
+  { id = "ct-37-26", layer = "retelling", ref = "Genesis 37:26-27", text = "Judah said, what profit is it if we slay our brother and conceal his blood? Come, let us sell him to the Ishmeelites, and let not our hand be upon him, for he is our brother and our flesh. And his brethren were content." },
+  { id = "ct-37-28", layer = "scripture", ref = "Genesis 37:28", text = "Then there passed by Midianites merchantmen; and they drew and lifted up Joseph out of the pit, and sold Joseph to the Ishmeelites for twenty pieces of silver: and they brought Joseph into Egypt." },
+  { id = "ct-gone", layer = "daily_life", text = "The camels go on down the road toward Egypt. You watch until they are small." },
+  { id = "ct-37-29", layer = "retelling", ref = "Genesis 37:29-30", text = "Reuben returned to the pit, and Joseph was not in it. He rent his clothes, and went to his brethren and said, the child is not, and I, whither shall I go?" },
+]
+marks = [
+  { id = "m-ct-37-25", label = "Spicery and balm and myrrh", line = "ct-37-25" },
+  { id = "m-ct-37-28", label = "Twenty pieces of silver", line = "ct-37-28" },
+  { id = "m-ct-37-29", label = "Joseph was not in the pit", line = "ct-37-29" },
+]
+
+[[scenes.beats]]
+id = "ct-caravan"
+when = "near road"
+hint = "Look toward the road from Gilead."
+lines = ["ct-37-25"]
+
+[[scenes.beats]]
+id = "ct-sell"
+when = "watch"
+hint = "Watch the brothers."
+lines = ["ct-37-26"]
+
+[[scenes.beats]]
+id = "ct-price"
+when = "ask"
+lines = ["ct-37-28"]
+ask = { prompt = "For how much did they sell Joseph?", options = [
+  { text = "Twenty pieces of silver", correct = true, line = "ct-37-28" },
+  { text = "Thirty pieces of gold" },
+  { text = "A camel" },
+] }
+
+[[scenes.beats]]
+id = "ct-empty"
+when = "near pit"
+hint = "Go to the pit."
+lines = ["ct-gone", "ct-37-29"]
+
+[[scenes]]
+id = "ct-father"
+title = "The coat brought home"
+intro = [
+  { id = "ct-home", layer = "daily_life", text = "The walk home takes days. No one speaks to you, and you do not ask anything." },
+]
+event = [
+  { id = "ct-37-31", layer = "retelling", ref = "Genesis 37:31-32", text = "They took Joseph's coat, killed a kid of the goats, and dipped the coat in the blood, and brought it to their father, and said, this have we found: know now whether it be thy son's coat or no." },
+  { id = "ct-37-33", layer = "scripture", ref = "Genesis 37:33", text = "And he knew it, and said, It is my son’s coat; an evil beast hath devoured him; Joseph is without doubt rent in pieces." },
+  { id = "ct-37-34", layer = "retelling", ref = "Genesis 37:34-35", text = "Jacob rent his clothes, put sackcloth upon his loins, and mourned for his son many days. All his sons and daughters rose up to comfort him, but he refused to be comforted, and said, I will go down into the grave unto my son mourning. Thus his father wept for him." },
+  { id = "ct-37-36", layer = "scripture", ref = "Genesis 37:36", text = "And the Midianites sold him into Egypt unto Potiphar, an officer of Pharaoh’s, and captain of the guard." },
+]
+marks = [
+  { id = "m-ct-37-33", label = "It is my son's coat", line = "ct-37-33" },
+  { id = "m-ct-37-34", label = "He refused to be comforted", line = "ct-37-34" },
+  { id = "m-ct-37-36", label = "Potiphar, captain of the guard", line = "ct-37-36" },
+]
+
+[[scenes.beats]]
+id = "ct-show"
+when = "near jacob"
+hint = "Walk to Jacob's tent behind the brothers."
+lines = ["ct-37-31", "ct-37-33"]
+
+[[scenes.beats]]
+id = "ct-mourn"
+when = "watch"
+hint = "Stay back and watch."
+lines = ["ct-37-34"]
+
+[[scenes.beats]]
+id = "ct-egypt"
+when = "ask"
+lines = ["ct-37-36"]
+ask = { prompt = "Where was Joseph sold at the end?", options = [
+  { text = "Into Egypt, to Potiphar, captain of the guard", correct = true, line = "ct-37-36" },
+  { text = "To Laban in Haran" },
+  { text = "To a king in Edom" },
+] }
+
+[retell]
+teller = "The old herd boy"
+listener = "A child"
+intro = [
+  { id = "rt-ct", layer = "daily_life", text = "The herd boy, an old man now, has never told this story aloud before. The child tells it back." },
+]
+
+[[retell.cards]]
+id = "c-ct-coat"
+kind = "pick"
+prompt = "What did Israel make for Joseph?"
+hint = "It made his brothers hate him."
+options = [
+  { text = "A coat of many colours", correct = true, line = "ct-37-3" },
+  { text = "A golden ring" },
+  { text = "A shepherd's staff" },
+]
+
+[[retell.cards]]
+id = "c-ct-dream"
+kind = "pick"
+prompt = "In Joseph's first dream, what bowed to his sheaf?"
+hint = "In the field."
+options = [
+  { text = "His brothers' sheaves", correct = true, line = "ct-37-6" },
+  { text = "The trees" },
+  { text = "The flocks" },
+]
+
+[[retell.cards]]
+id = "c-ct-reuben"
+kind = "pick"
+prompt = "Who said, let us not kill him?"
+hint = "The eldest."
+options = [
+  { text = "Reuben", correct = true, line = "ct-37-21" },
+  { text = "Judah" },
+  { text = "Simeon" },
+]
+
+[[retell.cards]]
+id = "c-ct-order"
+kind = "order"
+prompt = "Put these in order."
+hint = "From the coat to Egypt."
+items = [
+  { text = "Israel makes Joseph a coat of many colours", line = "ct-37-3" },
+  { text = "Joseph dreams of the sun, moon and stars", line = "ct-37-9" },
+  { text = "The brothers cast him into a pit", line = "ct-37-24" },
+  { text = "He is sold for twenty pieces of silver", line = "ct-37-28" },
+  { text = "They bring the coat to their father", line = "ct-37-31" },
+]
+
+[[retell.cards]]
+id = "c-ct-price"
+kind = "pick"
+prompt = "What was the price?"
+hint = "Silver."
+options = [
+  { text = "Twenty pieces of silver", correct = true, line = "ct-37-28" },
+  { text = "Ten shekels of gold" },
+  { text = "Seven ewe lambs" },
+]

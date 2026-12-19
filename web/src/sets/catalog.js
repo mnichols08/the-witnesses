@@ -20,6 +20,10 @@ export const ACTS = [
   {
     "number": 5,
     "title": "The kingdom"
+  },
+  {
+    "number": 6,
+    "title": "The prophets"
   }
 ];
 
@@ -335,5 +339,77 @@ export const CHAPTERS = [
     "title": "The Split",
     "witness": "A conscripted laborer",
     "passages": "1 Kings 11–12"
+  },
+  {
+    "id": "40-zarephath",
+    "act": 6,
+    "number": 40,
+    "title": "Zarephath",
+    "witness": "A widow's child at Zarephath",
+    "passages": "1 Kings 17"
+  },
+  {
+    "id": "41-carmel",
+    "act": 6,
+    "number": 41,
+    "title": "Carmel",
+    "witness": "A crowd member at Mount Carmel",
+    "passages": "1 Kings 18–19"
+  },
+  {
+    "id": "42-the-jordan",
+    "act": 6,
+    "number": 42,
+    "title": "The Jordan",
+    "witness": "A chariot driver for Naaman",
+    "passages": "2 Kings 5"
+  },
+  {
+    "id": "43-jonah",
+    "act": 6,
+    "number": 43,
+    "title": "Jonah",
+    "witness": "A sailor on Jonah's ship",
+    "passages": "Jonah 1–4"
+  },
+  {
+    "id": "44-the-market",
+    "act": 6,
+    "number": 44,
+    "title": "The Market",
+    "witness": "A market child in northern Israel",
+    "passages": "Amos, Hosea"
+  },
+  {
+    "id": "45-the-tunnel",
+    "act": 6,
+    "number": 45,
+    "title": "The Tunnel",
+    "witness": "A child in the tunnel crew",
+    "passages": "2 Kings 18–20"
+  },
+  {
+    "id": "46-the-scroll",
+    "act": 6,
+    "number": 46,
+    "title": "The Scroll",
+    "witness": "A temple repair worker's child",
+    "passages": "2 Kings 22–23"
+  },
+  {
+    "id": "47-the-potter",
+    "act": 6,
+    "number": 47,
+    "title": "The Potter",
+    "witness": "A scribe's helper to Baruch",
+    "passages": "Jeremiah 18–38"
+  },
+  {
+    "id": "48-the-siege",
+    "act": 6,
+    "number": 48,
+    "title": "The Siege",
+    "witness": "A child in the besieged city",
+    "passages": "2 Kings 25, Lamentations"
   }
 ];

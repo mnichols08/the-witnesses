@@ -1,0 +1,228 @@
+# The Scroll. Written with tools/chapter_writer.py; checked by `witness check`.
+id = "46-the-scroll"
+number = 46
+title = "The Scroll"
+witness = "A temple repair worker's child"
+passages = ["2 Kings 22:1-6", "2 Kings 22:8", "2 Kings 22:10-11", "2 Kings 22:13", "2 Kings 23:1-4", "2 Kings 23:21-23"]
+translation = "KJV"
+words = [
+  { hebrew = "יֹאשִׁיָּהוּ", translit = "Yoshiyahu", meaning = "Josiah", ref = "2 Kings 22:1" },
+  { hebrew = "סֵפֶר הַתּוֹרָה", translit = "sefer ha-torah", meaning = "the book of the law", ref = "2 Kings 22:8" },
+  { hebrew = "וַיִּקְרָאֵהוּ", translit = "vayikra'ehu", meaning = "and he read it", ref = "2 Kings 22:10" },
+]
+
+[[scenes]]
+id = "sc-repair"
+title = "The breaches of the house"
+intro = [
+  { id = "sc-you", layer = "daily_life", text = "Your father is a mason. The king has ordered the house of the LORD repaired, and you go with him every day to fetch and carry." },
+]
+tasks = [
+  { id = "t-sc-stone", verb = "carry stone", lines = [{ id = "t-sc-stone-l", layer = "daily_life", text = "You carry a hewn stone to a crack in the wall." }] },
+  { id = "t-sc-tools", verb = "sort tools", lines = [{ id = "t-sc-tools-l", layer = "daily_life", text = "You sort the chisels by size on a cloth." }] },
+]
+event = [
+  { id = "sc-22-1", layer = "scripture", ref = "2 Kings 22:1", text = "Josiah was eight years old when he began to reign, and he reigned thirty and one years in Jerusalem. And his mother’s name was Jedidah, the daughter of Adaiah of Boscath." },
+  { id = "sc-22-2", layer = "scripture", ref = "2 Kings 22:2", text = "And he did that which was right in the sight of the LORD, and walked in all the way of David his father, and turned not aside to the right hand or to the left." },
+  { id = "sc-22-3", layer = "retelling", ref = "2 Kings 22:3-6", text = "In the eighteenth year of king Josiah, the king sent Shaphan the scribe to the house of the LORD, to Hilkiah the high priest, that the silver brought in might be given to the doers of the work, to carpenters, builders and masons, to buy timber and hewn stone to repair the house." },
+  { id = "sc-find", layer = "daily_life", text = "In a back room, behind rubble, your father's hand finds something wrapped in old cloth. He calls for the priest." },
+  { id = "sc-22-8", layer = "scripture", ref = "2 Kings 22:8", text = "And Hilkiah the high priest said unto Shaphan the scribe, I have found the book of the law in the house of the LORD. And Hilkiah gave the book to Shaphan, and he read it." },
+]
+marks = [
+  { id = "m-sc-22-1", label = "Eight years old when he began to reign", line = "sc-22-1" },
+  { id = "m-sc-22-2", label = "Turned not aside to the right hand or to the left", line = "sc-22-2" },
+  { id = "m-sc-22-8", label = "I have found the book of the law", line = "sc-22-8" },
+]
+
+[[scenes.beats]]
+id = "sc-young"
+when = "watch"
+hint = "Watch the young king pass in the court."
+lines = ["sc-22-1", "sc-22-2"]
+
+[[scenes.beats]]
+id = "sc-money"
+when = "near masons"
+hint = "Carry stone to the masons."
+lines = ["sc-22-3"]
+
+[[scenes.beats]]
+id = "sc-found"
+when = "near room"
+hint = "Clear rubble from the back room."
+lines = ["sc-find", "sc-22-8"]
+
+[[scenes]]
+id = "sc-read"
+title = "He rent his clothes"
+intro = [
+  { id = "sc-palace", layer = "daily_life", text = "Shaphan carries the scroll to the king. You run beside him to the palace door." },
+]
+event = [
+  { id = "sc-22-10", layer = "retelling", ref = "2 Kings 22:10", text = "Shaphan the scribe shewed the king, saying, Hilkiah the priest hath delivered me a book. And Shaphan read it before the king." },
+  { id = "sc-22-11", layer = "scripture", ref = "2 Kings 22:11", text = "And it came to pass, when the king had heard the words of the book of the law, that he rent his clothes." },
+  { id = "sc-22-13", layer = "retelling", ref = "2 Kings 22:13", text = "The king told them to go and enquire of the LORD concerning the words of this book, for great is the wrath of the LORD, because our fathers have not hearkened unto the words of this book." },
+]
+marks = [
+  { id = "m-sc-22-10", label = "Shaphan read it before the king", line = "sc-22-10" },
+  { id = "m-sc-22-11", label = "He rent his clothes", line = "sc-22-11" },
+]
+
+[[scenes.beats]]
+id = "sc-door"
+when = "near door"
+hint = "Run with Shaphan to the palace."
+lines = ["sc-22-10"]
+
+[[scenes.beats]]
+id = "sc-rent"
+when = "ask"
+lines = ["sc-22-11"]
+ask = { prompt = "When the king heard the words of the book, what did he do?", options = [
+  { text = "He rent his clothes", correct = true, line = "sc-22-11" },
+  { text = "He burned the book" },
+  { text = "He laughed" },
+] }
+
+[[scenes.beats]]
+id = "sc-enquire"
+when = "watch"
+hint = "Watch the king."
+lines = ["sc-22-13"]
+
+[[scenes]]
+id = "sc-covenant"
+title = "By a pillar"
+intro = [
+  { id = "sc-gather", layer = "daily_life", text = "The king calls everyone to the house of the LORD, small and great. You stand on a step to see." },
+]
+event = [
+  { id = "sc-23-1", layer = "retelling", ref = "2 Kings 23:1-2", text = "The king gathered all the elders of Judah and Jerusalem and went up into the house of the LORD with all the people, both small and great, and he read in their ears all the words of the book of the covenant which was found in the house of the LORD." },
+  { id = "sc-23-3", layer = "retelling", ref = "2 Kings 23:3", text = "The king stood by a pillar and made a covenant before the LORD, to walk after the LORD and keep his commandments with all their heart and all their soul. And all the people stood to the covenant." },
+  { id = "sc-23-4", layer = "retelling", ref = "2 Kings 23:4", text = "The king commanded that all the vessels made for Baal and for the grove and for all the host of heaven be brought forth out of the temple, and he burned them without Jerusalem in the fields of Kidron." },
+]
+marks = [
+  { id = "m-sc-23-1", label = "Both small and great", line = "sc-23-1" },
+  { id = "m-sc-23-3", label = "The king stood by a pillar", line = "sc-23-3" },
+]
+
+[[scenes.beats]]
+id = "sc-all"
+when = "near pillar"
+hint = "Find a place near the pillar."
+lines = ["sc-23-1"]
+
+[[scenes.beats]]
+id = "sc-stood"
+when = "ask"
+lines = ["sc-23-3"]
+ask = { prompt = "Who stood to the covenant?", options = [
+  { text = "All the people", correct = true, line = "sc-23-3" },
+  { text = "Only the priests" },
+  { text = "Only the king" },
+] }
+
+[[scenes.beats]]
+id = "sc-burn"
+when = "watch"
+hint = "Watch the vessels carried out."
+lines = ["sc-23-4"]
+
+[[scenes]]
+id = "sc-passover"
+title = "Such a passover"
+intro = [
+  { id = "sc-spring", layer = "daily_life", text = "In spring the king commands a passover, as it is written in the book. The whole city fills with lambs and fires." },
+]
+tasks = [
+  { id = "t-sc-herbs", verb = "gather herbs", lines = [{ id = "t-sc-herbs-l", layer = "daily_life", text = "You gather bitter herbs, the way the book says." }] },
+]
+event = [
+  { id = "sc-23-21", layer = "scripture", ref = "2 Kings 23:21", text = "And the king commanded all the people, saying, Keep the passover unto the LORD your God, as it is written in the book of this covenant." },
+  { id = "sc-23-22", layer = "scripture", ref = "2 Kings 23:22", text = "Surely there was not holden such a passover from the days of the judges that judged Israel, nor in all the days of the kings of Israel, nor of the kings of Judah;" },
+  { id = "sc-23-23", layer = "retelling", ref = "2 Kings 23:23", text = "In the eighteenth year of king Josiah, this passover was holden to the LORD in Jerusalem." },
+]
+marks = [
+  { id = "m-sc-23-21", label = "As it is written in the book of this covenant", line = "sc-23-21" },
+  { id = "m-sc-23-22", label = "There was not holden such a passover", line = "sc-23-22" },
+]
+
+[[scenes.beats]]
+id = "sc-keep"
+when = "watch"
+hint = "Listen to the king's command."
+lines = ["sc-23-21"]
+
+[[scenes.beats]]
+id = "sc-such"
+when = "ask"
+lines = ["sc-23-22", "sc-23-23"]
+ask = { prompt = "What does the text say about this passover?", options = [
+  { text = "There was not holden such a passover since the days of the judges", correct = true, line = "sc-23-22" },
+  { text = "It was small and quiet" },
+  { text = "It was the first ever" },
+] }
+
+[retell]
+teller = "The old mason"
+listener = "A child"
+intro = [
+  { id = "rt-sc", layer = "daily_life", text = "The old mason touches the stone he set in the temple wall as a child, and tells it. The child tells it back." },
+]
+
+[[retell.cards]]
+id = "c-sc-age"
+kind = "pick"
+prompt = "How old was Josiah when he began to reign?"
+hint = "Very young."
+options = [
+  { text = "Eight years old", correct = true, line = "sc-22-1" },
+  { text = "Eighteen" },
+  { text = "Thirty" },
+]
+
+[[retell.cards]]
+id = "c-sc-found"
+kind = "pick"
+prompt = "What did Hilkiah find in the house of the LORD?"
+hint = "Behind the rubble."
+options = [
+  { text = "The book of the law", correct = true, line = "sc-22-8" },
+  { text = "A chest of gold" },
+  { text = "The ark of the covenant" },
+]
+
+[[retell.cards]]
+id = "c-sc-order"
+kind = "order"
+prompt = "Put these in order."
+hint = "From the repairs to the passover."
+items = [
+  { text = "Silver given to the masons and carpenters", line = "sc-22-3" },
+  { text = "The book of the law is found", line = "sc-22-8" },
+  { text = "The king rends his clothes", line = "sc-22-11" },
+  { text = "The king stands by a pillar", line = "sc-23-3" },
+  { text = "Such a passover", line = "sc-23-22" },
+]
+
+[[retell.cards]]
+id = "c-sc-reaction"
+kind = "pick"
+prompt = "What did the king do when he heard the book read?"
+hint = "His clothes."
+options = [
+  { text = "He rent his clothes", correct = true, line = "sc-22-11" },
+  { text = "He sang" },
+  { text = "He went to war" },
+]
+
+[[retell.cards]]
+id = "c-sc-who"
+kind = "pick"
+prompt = "Who stood to the covenant?"
+hint = "Small and great."
+options = [
+  { text = "All the people", correct = true, line = "sc-23-3" },
+  { text = "Only the elders" },
+  { text = "No one" },
+]

@@ -1,0 +1,290 @@
+# Carmel. Written with tools/chapter_writer.py; checked by `witness check`.
+id = "41-carmel"
+number = 41
+title = "Carmel"
+witness = "A crowd member at Mount Carmel"
+passages = ["1 Kings 18:19-24", "1 Kings 18:26-39", "1 Kings 18:41-46", "1 Kings 19:8-13"]
+translation = "KJV"
+words = [
+  { hebrew = "פֹּסְחִים", translit = "poschim", meaning = "halting; limping between two", ref = "1 Kings 18:21" },
+  { hebrew = "כַּף־אִישׁ", translit = "kaf ish", meaning = "like a man's hand", ref = "1 Kings 18:44" },
+  { hebrew = "קוֹל דְּמָמָה דַקָּה", translit = "kol demamah dakah", meaning = "a still small voice; also a sound of thin silence", ref = "1 Kings 19:12" },
+]
+
+[[scenes]]
+id = "cr-choose"
+title = "How long halt ye?"
+intro = [
+  { id = "cr-you", layer = "daily_life", text = "Three years without rain. All Israel has been called up mount Carmel, and you have come with your father." },
+]
+tasks = [
+  { id = "t-cr-wood", verb = "gather wood", lines = [{ id = "t-cr-wood-l", layer = "daily_life", text = "You gather dry branches. There are plenty: nothing has grown in three years." }] },
+]
+event = [
+  { id = "cr-18-19", layer = "retelling", ref = "1 Kings 18:19-20", text = "Elijah told Ahab to gather all Israel unto mount Carmel, and the prophets of Baal four hundred and fifty. Ahab sent and gathered them together." },
+  { id = "cr-18-21", layer = "scripture", ref = "1 Kings 18:21", text = "And Elijah came unto all the people, and said, How long halt ye between two opinions? if the LORD be God, follow him: but if Baal, then follow him. And the people answered him not a word." },
+  { id = "cr-18-22", layer = "retelling", ref = "1 Kings 18:22-24", text = "Elijah said he alone remained a prophet of the LORD, but Baal's prophets were four hundred and fifty men. Let them choose one bullock and lay it on wood with no fire under, and he would dress the other. The God that answereth by fire, let him be God. And all the people said, it is well spoken." },
+]
+marks = [
+  { id = "m-cr-18-21", label = "How long halt ye between two opinions?", line = "cr-18-21" },
+  { id = "m-cr-18-22", label = "The God that answereth by fire", line = "cr-18-22" },
+]
+
+[[scenes.beats]]
+id = "cr-gather"
+when = "watch"
+hint = "Climb with the crowd."
+lines = ["cr-18-19"]
+
+[[scenes.beats]]
+id = "cr-halt"
+when = "ask"
+lines = ["cr-18-21"]
+ask = { prompt = "Elijah asks the people how long they will halt between two opinions. What do they answer?", options = [
+  { text = "They answered him not a word", correct = true, line = "cr-18-21" },
+  { text = "We choose the LORD" },
+  { text = "We choose Baal" },
+] }
+
+[[scenes.beats]]
+id = "cr-fire"
+when = "near elijah"
+hint = "Bring your wood to where Elijah stands."
+lines = ["cr-18-22"]
+
+[[scenes]]
+id = "cr-baal"
+title = "No voice"
+intro = [
+  { id = "cr-morning", layer = "daily_life", text = "The prophets of Baal go first. They call from morning until noon." },
+]
+event = [
+  { id = "cr-18-26", layer = "retelling", ref = "1 Kings 18:26", text = "They took the bullock and dressed it and called on the name of Baal from morning even until noon, saying, O Baal, hear us. But there was no voice, nor any that answered, and they leaped upon the altar which was made." },
+  { id = "cr-18-27", layer = "scripture", ref = "1 Kings 18:27", text = "And it came to pass at noon, that Elijah mocked them, and said, Cry aloud: for he is a god; either he is talking, or he is pursuing, or he is in a journey, or peradventure he sleepeth, and must be awaked." },
+  { id = "cr-18-28", layer = "retelling", ref = "1 Kings 18:28-29", text = "They cried aloud and cut themselves after their manner, and prophesied until the time of the evening sacrifice, but there was neither voice, nor any to answer, nor any that regarded." },
+]
+marks = [
+  { id = "m-cr-18-26", label = "From morning even until noon", line = "cr-18-26" },
+  { id = "m-cr-18-28", label = "Neither voice, nor any to answer", line = "cr-18-28" },
+]
+
+[[scenes.beats]]
+id = "cr-noon"
+when = "rest"
+hint = "Sit on the rocks and wait."
+lines = ["cr-18-26"]
+
+[[scenes.beats]]
+id = "cr-mock"
+when = "watch"
+hint = "Watch."
+lines = ["cr-18-27", "cr-18-28"]
+
+[[scenes]]
+id = "cr-altar"
+title = "Twelve stones and four barrels"
+intro = [
+  { id = "cr-evening", layer = "daily_life", text = "Evening. Elijah calls the people near. You stand right at the front." },
+]
+tasks = [
+  { id = "t-cr-carry", verb = "carry water", lines = [{ id = "t-cr-carry-l", layer = "daily_life", text = "You carry a barrel of water from the spring below. It sloshes on your feet." }] },
+]
+event = [
+  { id = "cr-18-30", layer = "retelling", ref = "1 Kings 18:30-32", text = "Elijah repaired the altar of the LORD that was broken down. He took twelve stones, according to the number of the tribes of the sons of Jacob, and built an altar in the name of the LORD, and made a trench about it." },
+  { id = "cr-18-33", layer = "scripture", ref = "1 Kings 18:33", text = "And he put the wood in order, and cut the bullock in pieces, and laid him on the wood, and said, Fill four barrels with water, and pour it on the burnt sacrifice, and on the wood." },
+  { id = "cr-pour", layer = "daily_life", text = "You and others haul the barrels up. You pour. The wood darkens and drips." },
+  { id = "cr-18-34", layer = "scripture", ref = "1 Kings 18:34", text = "And he said, Do it the second time. And they did it the second time. And he said, Do it the third time. And they did it the third time." },
+  { id = "cr-18-35", layer = "scripture", ref = "1 Kings 18:35", text = "And the water ran round about the altar; and he filled the trench also with water." },
+  { id = "cr-18-36", layer = "retelling", ref = "1 Kings 18:36-37", text = "At the time of the evening sacrifice Elijah came near and said, LORD God of Abraham, Isaac, and of Israel, let it be known this day that thou art God in Israel. Hear me, O LORD, that this people may know that thou art the LORD God, and that thou hast turned their heart back again." },
+  { id = "cr-18-38", layer = "scripture", ref = "1 Kings 18:38", text = "Then the fire of the LORD fell, and consumed the burnt sacrifice, and the wood, and the stones, and the dust, and licked up the water that was in the trench." },
+  { id = "cr-18-39", layer = "scripture", ref = "1 Kings 18:39", text = "And when all the people saw it, they fell on their faces: and they said, The LORD, he is the God; the LORD, he is the God." },
+]
+marks = [
+  { id = "m-cr-18-30", label = "Twelve stones", line = "cr-18-30" },
+  { id = "m-cr-18-35", label = "The water ran round about the altar", line = "cr-18-35" },
+  { id = "m-cr-18-38", label = "The fire of the LORD fell", line = "cr-18-38" },
+  { id = "m-cr-18-39", label = "The LORD, he is the God", line = "cr-18-39" },
+]
+
+[[scenes.beats]]
+id = "cr-stones"
+when = "watch"
+hint = "Watch Elijah build."
+lines = ["cr-18-30", "cr-18-33"]
+
+[[scenes.beats]]
+id = "cr-water"
+when = "near altar"
+hint = "Carry your barrel to the altar and pour."
+lines = ["cr-pour", "cr-18-34"]
+
+[[scenes.beats]]
+id = "cr-thrice"
+when = "ask"
+lines = ["cr-18-35"]
+ask = { prompt = "How many times did they pour the four barrels?", options = [
+  { text = "Three times", correct = true, line = "cr-18-34" },
+  { text = "Once" },
+  { text = "Seven times" },
+] }
+
+[[scenes.beats]]
+id = "cr-prayer"
+when = "watch"
+hint = "Watch."
+lines = ["cr-18-36", "cr-18-38"]
+
+[[scenes.beats]]
+id = "cr-fell"
+when = "ask"
+lines = ["cr-18-39"]
+ask = { prompt = "When the fire fell, what did all the people say?", options = [
+  { text = "The LORD, he is the God", correct = true, line = "cr-18-39" },
+  { text = "Baal has answered" },
+  { text = "Nothing at all" },
+] }
+
+[[scenes]]
+id = "cr-rain"
+title = "A little cloud"
+intro = [
+  { id = "cr-top", layer = "daily_life", text = "Elijah climbs to the top of Carmel and bows down with his face between his knees. His servant goes up and down, looking out to sea." },
+]
+tasks = [
+  { id = "t-cr-look", verb = "look out", lines = [{ id = "t-cr-look-l", layer = "daily_life", text = "You look out at the sea too. It is flat and empty." }] },
+]
+event = [
+  { id = "cr-18-41", layer = "retelling", ref = "1 Kings 18:41-43", text = "Elijah told Ahab to get up, eat and drink, for there was a sound of abundance of rain. He went up to the top of Carmel and told his servant to look toward the sea. The servant said, there is nothing. Seven times Elijah said, go again." },
+  { id = "cr-18-44", layer = "scripture", ref = "1 Kings 18:44", text = "And it came to pass at the seventh time, that he said, Behold, there ariseth a little cloud out of the sea, like a man’s hand. And he said, Go up, say unto Ahab, Prepare thy chariot, and get thee down, that the rain stop thee not." },
+  { id = "cr-18-45", layer = "retelling", ref = "1 Kings 18:45-46", text = "In the mean while the heaven was black with clouds and wind, and there was a great rain. Ahab rode to Jezreel, and the hand of the LORD was on Elijah, and he girded up his loins and ran before Ahab to the entrance of Jezreel." },
+]
+marks = [
+  { id = "m-cr-18-44", label = "A little cloud, like a man's hand", line = "cr-18-44" },
+  { id = "m-cr-18-45", label = "There was a great rain", line = "cr-18-45" },
+]
+
+[[scenes.beats]]
+id = "cr-seven"
+when = "near servant"
+hint = "Go up near the servant looking out to sea."
+lines = ["cr-18-41"]
+
+[[scenes.beats]]
+id = "cr-hand"
+when = "ask"
+lines = ["cr-18-44"]
+ask = { prompt = "The seventh time, what did the servant see?", options = [
+  { text = "A little cloud out of the sea, like a man's hand", correct = true, line = "cr-18-44" },
+  { text = "A ship" },
+  { text = "Nothing again" },
+] }
+
+[[scenes.beats]]
+id = "cr-storm"
+when = "watch"
+hint = "Watch the sky."
+lines = ["cr-18-45"]
+
+[[scenes]]
+id = "cr-horeb"
+title = "Horeb"
+intro = [
+  { id = "cr-later", layer = "daily_life", text = "Long after, a traveller from the south comes to your village and tells what became of Elijah when he fled from Jezebel." },
+]
+event = [
+  { id = "cr-19-8", layer = "retelling", ref = "1 Kings 19:8-10", text = "He went in the strength of that meat forty days and forty nights unto Horeb the mount of God, and lodged in a cave. The word of the LORD asked, what doest thou here, Elijah? He said he had been very jealous for the LORD, and he only was left, and they sought his life." },
+  { id = "cr-19-11", layer = "scripture", ref = "1 Kings 19:11", text = "And he said, Go forth, and stand upon the mount before the LORD. And, behold, the LORD passed by, and a great and strong wind rent the mountains, and brake in pieces the rocks before the LORD; but the LORD was not in the wind: and after the wind an earthquake; but the LORD was not in the earthquake:" },
+  { id = "cr-19-12", layer = "scripture", ref = "1 Kings 19:12", text = "And after the earthquake a fire; but the LORD was not in the fire: and after the fire a still small voice." },
+  { id = "cr-19-13", layer = "retelling", ref = "1 Kings 19:13", text = "When Elijah heard it, he wrapped his face in his mantle and went out and stood in the entering in of the cave, and there came a voice unto him, and said, what doest thou here, Elijah?" },
+]
+marks = [
+  { id = "m-cr-19-8", label = "Forty days and forty nights", line = "cr-19-8" },
+  { id = "m-cr-19-11", label = "The LORD was not in the wind", line = "cr-19-11" },
+  { id = "m-cr-19-12", label = "A still small voice", line = "cr-19-12" },
+]
+
+[[scenes.beats]]
+id = "cr-cave"
+when = "rest"
+hint = "Sit by the fire and listen."
+lines = ["cr-19-8"]
+
+[[scenes.beats]]
+id = "cr-wind"
+when = "watch"
+hint = "Listen."
+lines = ["cr-19-11"]
+
+[[scenes.beats]]
+id = "cr-still"
+when = "ask"
+lines = ["cr-19-12", "cr-19-13"]
+ask = { prompt = "After the wind, the earthquake and the fire, what came?", options = [
+  { text = "A still small voice", correct = true, line = "cr-19-12" },
+  { text = "A great flood" },
+  { text = "A chariot of fire" },
+] }
+
+[retell]
+teller = "The one who carried water at Carmel"
+listener = "A child"
+intro = [
+  { id = "rt-cr", layer = "daily_life", text = "The one who poured water on the altar as a child tells it, and the listener tells it back." },
+]
+
+[[retell.cards]]
+id = "c-cr-test"
+kind = "pick"
+prompt = "What was the test on Carmel?"
+hint = "Answer by fire."
+options = [
+  { text = "The God that answereth by fire, let him be God", correct = true, line = "cr-18-22" },
+  { text = "Who could bring rain" },
+  { text = "Who had more prophets" },
+]
+
+[[retell.cards]]
+id = "c-cr-stones"
+kind = "pick"
+prompt = "How many stones did Elijah use for the altar?"
+hint = "One for each tribe."
+options = [
+  { text = "Twelve", correct = true, line = "cr-18-30" },
+  { text = "Seven" },
+  { text = "Four" },
+]
+
+[[retell.cards]]
+id = "c-cr-water"
+kind = "pick"
+prompt = "What did Elijah have them pour on the altar?"
+hint = "Four barrels."
+options = [
+  { text = "Water, three times, until the trench was full", correct = true, line = "cr-18-35" },
+  { text = "Oil" },
+  { text = "Wine" },
+]
+
+[[retell.cards]]
+id = "c-cr-order"
+kind = "order"
+prompt = "Put these in order."
+hint = "From the question to the cave."
+items = [
+  { text = "How long halt ye between two opinions?", line = "cr-18-21" },
+  { text = "No voice from morning until noon", line = "cr-18-26" },
+  { text = "The fire of the LORD fell", line = "cr-18-38" },
+  { text = "A little cloud like a man's hand", line = "cr-18-44" },
+  { text = "A still small voice", line = "cr-19-12" },
+]
+
+[[retell.cards]]
+id = "c-cr-voice"
+kind = "pick"
+prompt = "On Horeb, in which did the LORD come?"
+hint = "Not the wind, quake, or fire."
+options = [
+  { text = "A still small voice", correct = true, line = "cr-19-12" },
+  { text = "The wind" },
+  { text = "The fire" },
+]

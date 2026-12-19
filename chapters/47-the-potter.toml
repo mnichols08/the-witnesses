@@ -1,0 +1,246 @@
+# The Potter. Written with tools/chapter_writer.py; checked by `witness check`.
+id = "47-the-potter"
+number = 47
+title = "The Potter"
+witness = "A scribe's helper to Baruch"
+passages = ["Jeremiah 18:1-6", "Jeremiah 36:4", "Jeremiah 36:21-23", "Jeremiah 36:27-28", "Jeremiah 36:32", "Jeremiah 38:6", "Jeremiah 38:10-13"]
+translation = "KJV"
+words = [
+  { hebrew = "יוֹצֵר", translit = "yotzer", meaning = "potter; one who forms", ref = "Jeremiah 18:3" },
+  { hebrew = "בָּרוּךְ", translit = "Barukh", meaning = "Baruch; the name means blessed", ref = "Jeremiah 36:4" },
+  { hebrew = "מְגִלַּת סֵפֶר", translit = "megillat sefer", meaning = "a roll of a book; a scroll", ref = "Jeremiah 36:4" },
+]
+
+[[scenes]]
+id = "po-wheel"
+title = "The potter's house"
+intro = [
+  { id = "po-you", layer = "daily_life", text = "You grind ink and trim pens for Baruch the scribe, who writes for the prophet Jeremiah. Today you follow them both down to the potter's quarter." },
+]
+tasks = [
+  { id = "t-po-clay", verb = "carry clay", lines = [{ id = "t-po-clay-l", layer = "daily_life", text = "You carry a lump of wet clay to the potter's wheel." }] },
+]
+event = [
+  { id = "po-18-1", layer = "retelling", ref = "Jeremiah 18:1-2", text = "The word which came to Jeremiah from the LORD, saying, arise, and go down to the potter's house, and there I will cause thee to hear my words." },
+  { id = "po-18-3", layer = "scripture", ref = "Jeremiah 18:3", text = "Then I went down to the potter’s house, and, behold, he wrought a work on the wheels." },
+  { id = "po-18-4", layer = "scripture", ref = "Jeremiah 18:4", text = "And the vessel that he made of clay was marred in the hand of the potter: so he made it again another vessel, as seemed good to the potter to make it." },
+  { id = "po-18-5", layer = "retelling", ref = "Jeremiah 18:5", text = "Then the word of the LORD came to Jeremiah, saying," },
+  { id = "po-18-6", layer = "scripture", ref = "Jeremiah 18:6", text = "O house of Israel, cannot I do with you as this potter? saith the LORD. Behold, as the clay is in the potter’s hand, so are ye in mine hand, O house of Israel." },
+]
+marks = [
+  { id = "m-po-18-3", label = "He wrought a work on the wheels", line = "po-18-3" },
+  { id = "m-po-18-4", label = "He made it again another vessel", line = "po-18-4" },
+  { id = "m-po-18-6", label = "As the clay is in the potter's hand", line = "po-18-6" },
+]
+
+[[scenes.beats]]
+id = "po-go"
+when = "watch"
+hint = "Walk with Jeremiah and Baruch."
+lines = ["po-18-1"]
+
+[[scenes.beats]]
+id = "po-wheels"
+when = "near wheel"
+hint = "Go and watch the potter at the wheels."
+lines = ["po-18-3", "po-18-4"]
+
+[[scenes.beats]]
+id = "po-clay"
+when = "ask"
+lines = ["po-18-5", "po-18-6"]
+ask = { prompt = "What does Jeremiah say Israel is like?", options = [
+  { text = "The clay in the potter's hand", correct = true, line = "po-18-6" },
+  { text = "A broken jar" },
+  { text = "The wheel itself" },
+] }
+
+[[scenes]]
+id = "po-roll"
+title = "The roll in the fire"
+intro = [
+  { id = "po-write", layer = "daily_life", text = "For days you grind ink while Jeremiah speaks and Baruch writes. The roll gets longer and longer." },
+]
+tasks = [
+  { id = "t-po-ink", verb = "grind ink", lines = [{ id = "t-po-ink-l", layer = "daily_life", text = "You grind the black cake with a little water until it is smooth." }] },
+  { id = "t-po-trim", verb = "trim pens", lines = [{ id = "t-po-trim-l", layer = "daily_life", text = "You cut a reed pen to a fine point with a small knife." }] },
+]
+event = [
+  { id = "po-36-4", layer = "scripture", ref = "Jeremiah 36:4", text = "Then Jeremiah called Baruch the son of Neriah: and Baruch wrote from the mouth of Jeremiah all the words of the LORD, which he had spoken unto him, upon a roll of a book." },
+  { id = "po-palace", layer = "daily_life", text = "The roll is taken to the king. You stand at the very back of the winter house and do not breathe." },
+  { id = "po-36-21", layer = "retelling", ref = "Jeremiah 36:21", text = "The king sent Jehudi to fetch the roll, and Jehudi read it in the ears of the king and of all the princes which stood beside the king." },
+  { id = "po-36-22", layer = "scripture", ref = "Jeremiah 36:22", text = "Now the king sat in the winterhouse in the ninth month: and there was a fire on the hearth burning before him." },
+  { id = "po-36-23", layer = "scripture", ref = "Jeremiah 36:23", text = "And it came to pass, that when Jehudi had read three or four leaves, he cut it with the penknife, and cast it into the fire that was on the hearth, until all the roll was consumed in the fire that was on the hearth." },
+]
+marks = [
+  { id = "m-po-36-4", label = "Upon a roll of a book", line = "po-36-4" },
+  { id = "m-po-36-22", label = "A fire on the hearth burning before him", line = "po-36-22" },
+  { id = "m-po-36-23", label = "Cut it with the penknife", line = "po-36-23" },
+]
+
+[[scenes.beats]]
+id = "po-dictate"
+when = "near baruch"
+hint = "Bring fresh ink to Baruch."
+lines = ["po-36-4"]
+
+[[scenes.beats]]
+id = "po-winter"
+when = "watch"
+hint = "Watch the king by the fire."
+lines = ["po-palace", "po-36-21", "po-36-22"]
+
+[[scenes.beats]]
+id = "po-knife"
+when = "ask"
+lines = ["po-36-23"]
+ask = { prompt = "What did the king do with the roll as it was read?", options = [
+  { text = "Cut it with a penknife and cast it into the fire", correct = true, line = "po-36-23" },
+  { text = "Kept it in the treasury" },
+  { text = "Gave it back to Baruch" },
+] }
+
+[[scenes]]
+id = "po-again"
+title = "Another roll"
+intro = [
+  { id = "po-hide", layer = "daily_life", text = "You and Baruch hide where no one knows. The ink pot is nearly empty. You grind more." },
+]
+tasks = [
+  { id = "t-po-copy", verb = "copy lines", lines = [{ id = "t-po-copy-l", layer = "daily_life", text = "You copy a line from memory, slowly, with Baruch checking each word." }] },
+]
+event = [
+  { id = "po-36-27", layer = "retelling", ref = "Jeremiah 36:27-28", text = "After the king had burned the roll, the word of the LORD came to Jeremiah, saying, take thee again another roll, and write in it all the former words that were in the first roll." },
+  { id = "po-36-32", layer = "scripture", ref = "Jeremiah 36:32", text = "Then took Jeremiah another roll, and gave it to Baruch the scribe, the son of Neriah; who wrote therein from the mouth of Jeremiah all the words of the book which Jehoiakim king of Judah had burned in the fire: and there were added besides unto them many like words." },
+]
+marks = [
+  { id = "m-po-36-27", label = "Take thee again another roll", line = "po-36-27" },
+  { id = "m-po-36-32", label = "Many like words", line = "po-36-32" },
+]
+
+[[scenes.beats]]
+id = "po-new"
+when = "watch"
+hint = "Unroll a new skin for Baruch."
+lines = ["po-36-27"]
+
+[[scenes.beats]]
+id = "po-more"
+when = "ask"
+lines = ["po-36-32"]
+ask = { prompt = "What was written in the second roll?", options = [
+  { text = "All the words of the first, and many like words besides", correct = true, line = "po-36-32" },
+  { text = "Only half the words" },
+  { text = "Nothing; it was left blank" },
+] }
+
+[[scenes]]
+id = "po-dungeon"
+title = "Old rags and cords"
+intro = [
+  { id = "po-taken", layer = "daily_life", text = "Years later, in the siege, the princes take Jeremiah away. You follow at a distance to the court of the prison." },
+]
+event = [
+  { id = "po-38-6", layer = "scripture", ref = "Jeremiah 38:6", text = "Then took they Jeremiah, and cast him into the dungeon of Malchiah the son of Hammelech, that was in the court of the prison: and they let down Jeremiah with cords. And in the dungeon there was no water, but mire: so Jeremiah sunk in the mire." },
+  { id = "po-38-10", layer = "retelling", ref = "Jeremiah 38:10-11", text = "The king commanded Ebedmelech the Ethiopian to take thirty men and take up Jeremiah out of the dungeon before he died. Ebedmelech took old cast clouts and old rotten rags out of the house of the king, and let them down by cords into the dungeon." },
+  { id = "po-rags", layer = "daily_life", text = "Ebedmelech sends you running for more rags from the storeroom. You bring an armful." },
+  { id = "po-38-12", layer = "scripture", ref = "Jeremiah 38:12", text = "And Ebedmelech the Ethiopian said unto Jeremiah, Put now these old cast clouts and rotten rags under thine armholes under the cords. And Jeremiah did so." },
+  { id = "po-38-13", layer = "retelling", ref = "Jeremiah 38:13", text = "So they drew up Jeremiah with cords and took him up out of the dungeon, and Jeremiah remained in the court of the prison." },
+]
+marks = [
+  { id = "m-po-38-6", label = "Jeremiah sunk in the mire", line = "po-38-6" },
+  { id = "m-po-38-10", label = "Ebedmelech the Ethiopian", line = "po-38-10" },
+  { id = "m-po-38-12", label = "Old cast clouts and rotten rags", line = "po-38-12" },
+]
+
+[[scenes.beats]]
+id = "po-mire"
+when = "near pit"
+hint = "Creep to the edge of the dungeon."
+lines = ["po-38-6"]
+
+[[scenes.beats]]
+id = "po-ethiopian"
+when = "watch"
+hint = "Watch the man who comes with cords."
+lines = ["po-38-10"]
+
+[[scenes.beats]]
+id = "po-armful"
+when = "near ebedmelech"
+hint = "Bring the rags to Ebedmelech."
+lines = ["po-rags", "po-38-12"]
+
+[[scenes.beats]]
+id = "po-up"
+when = "ask"
+lines = ["po-38-13"]
+ask = { prompt = "How did they draw Jeremiah up?", options = [
+  { text = "With cords, and old rags under his armholes", correct = true, line = "po-38-12" },
+  { text = "With a ladder" },
+  { text = "He climbed out himself" },
+] }
+
+[retell]
+teller = "The old scribe's helper"
+listener = "A child"
+intro = [
+  { id = "rt-po", layer = "daily_life", text = "The old helper still grinds ink every morning. She tells it to a child learning letters, who tells it back." },
+]
+
+[[retell.cards]]
+id = "c-po-marred"
+kind = "pick"
+prompt = "What did the potter do when the vessel was marred?"
+hint = "He did not throw the clay away."
+options = [
+  { text = "He made it again another vessel", correct = true, line = "po-18-4" },
+  { text = "He broke the wheel" },
+  { text = "He sold it anyway" },
+]
+
+[[retell.cards]]
+id = "c-po-wrote"
+kind = "pick"
+prompt = "Who wrote down Jeremiah's words?"
+hint = "A scribe."
+options = [
+  { text = "Baruch the son of Neriah", correct = true, line = "po-36-4" },
+  { text = "Shaphan" },
+  { text = "The king" },
+]
+
+[[retell.cards]]
+id = "c-po-order"
+kind = "order"
+prompt = "Put these in order."
+hint = "From the wheel to the dungeon."
+items = [
+  { text = "The vessel is marred on the wheel", line = "po-18-4" },
+  { text = "Baruch writes the roll", line = "po-36-4" },
+  { text = "The king cuts it and burns it", line = "po-36-23" },
+  { text = "Another roll, with many like words", line = "po-36-32" },
+  { text = "Jeremiah is drawn up with cords", line = "po-38-13" },
+]
+
+[[retell.cards]]
+id = "c-po-fire"
+kind = "pick"
+prompt = "Where did the king burn the roll?"
+hint = "In the winterhouse."
+options = [
+  { text = "In the fire on the hearth before him", correct = true, line = "po-36-22" },
+  { text = "In the temple" },
+  { text = "Outside the gate" },
+]
+
+[[retell.cards]]
+id = "c-po-ebed"
+kind = "pick"
+prompt = "Who drew Jeremiah out of the dungeon?"
+hint = "From the king's house."
+options = [
+  { text = "Ebedmelech the Ethiopian", correct = true, line = "po-38-10" },
+  { text = "Baruch" },
+  { text = "The princes" },
+]

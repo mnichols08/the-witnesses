@@ -1,0 +1,217 @@
+# Zarephath. Written with tools/chapter_writer.py; checked by `witness check`.
+id = "40-zarephath"
+number = 40
+title = "Zarephath"
+witness = "A widow's child at Zarephath"
+passages = ["1 Kings 17:1-24"]
+translation = "KJV"
+words = [
+  { hebrew = "עֹרְבִים", translit = "orvim", meaning = "ravens", ref = "1 Kings 17:4" },
+  { hebrew = "קֶמַח", translit = "kemach", meaning = "meal; flour", ref = "1 Kings 17:12" },
+  { hebrew = "צַפַּחַת", translit = "tzappachat", meaning = "a cruse; a small jar for oil", ref = "1 Kings 17:12" },
+]
+
+[[scenes]]
+id = "zr-gate"
+title = "A handful of meal"
+intro = [
+  { id = "zr-you", layer = "daily_life", text = "You live with your mother in Zarephath, by the sea, near Zidon. There has been no rain for a long time. There is almost nothing left to eat." },
+  { id = "zr-sticks", layer = "daily_life", text = "Your mother sends you with her to the gate to gather sticks, for the last fire." },
+]
+tasks = [
+  { id = "t-zr-sticks", verb = "gather sticks", lines = [{ id = "t-zr-sticks-l", layer = "daily_life", text = "You pick up two dry sticks, then a third." }] },
+]
+event = [
+  { id = "zr-17-1", layer = "scripture", ref = "1 Kings 17:1", text = "And Elijah the Tishbite, who was of the inhabitants of Gilead, said unto Ahab, As the LORD God of Israel liveth, before whom I stand, there shall not be dew nor rain these years, but according to my word." },
+  { id = "zr-17-8", layer = "retelling", ref = "1 Kings 17:8-9", text = "The word of the LORD came to Elijah, telling him to arise and go to Zarephath, which belongeth to Zidon, and dwell there, for a widow woman there had been commanded to sustain him." },
+  { id = "zr-17-10", layer = "scripture", ref = "1 Kings 17:10", text = "So he arose and went to Zarephath. And when he came to the gate of the city, behold, the widow woman was there gathering of sticks: and he called to her, and said, Fetch me, I pray thee, a little water in a vessel, that I may drink." },
+  { id = "zr-17-11", layer = "retelling", ref = "1 Kings 17:11", text = "As she was going to fetch it, he called to her and said, bring me, I pray thee, a morsel of bread in thine hand." },
+  { id = "zr-17-12", layer = "scripture", ref = "1 Kings 17:12", text = "And she said, As the LORD thy God liveth, I have not a cake, but an handful of meal in a barrel, and a little oil in a cruse: and, behold, I am gathering two sticks, that I may go in and dress it for me and my son, that we may eat it, and die." },
+  { id = "zr-17-13", layer = "retelling", ref = "1 Kings 17:13", text = "Elijah said unto her, fear not, go and do as thou hast said, but make me thereof a little cake first, and bring it unto me, and after make for thee and for thy son." },
+  { id = "zr-17-14", layer = "scripture", ref = "1 Kings 17:14", text = "For thus saith the LORD God of Israel, The barrel of meal shall not waste, neither shall the cruse of oil fail, until the day that the LORD sendeth rain upon the earth." },
+]
+marks = [
+  { id = "m-zr-17-1", label = "There shall not be dew nor rain these years", line = "zr-17-1" },
+  { id = "m-zr-17-12", label = "An handful of meal, and a little oil", line = "zr-17-12" },
+  { id = "m-zr-17-14", label = "The barrel of meal shall not waste", line = "zr-17-14" },
+]
+
+[[scenes.beats]]
+id = "zr-drought"
+when = "watch"
+hint = "Gather sticks by the gate."
+lines = ["zr-17-1", "zr-17-8"]
+
+[[scenes.beats]]
+id = "zr-stranger"
+when = "near elijah"
+hint = "Go with your mother to the stranger."
+lines = ["zr-17-10", "zr-17-11"]
+
+[[scenes.beats]]
+id = "zr-last"
+when = "watch"
+hint = "Listen to your mother."
+lines = ["zr-17-12", "zr-17-13"]
+
+[[scenes.beats]]
+id = "zr-promise"
+when = "ask"
+lines = ["zr-17-14"]
+ask = { prompt = "What does the stranger promise about the meal and the oil?", options = [
+  { text = "They shall not fail until the LORD sends rain", correct = true, line = "zr-17-14" },
+  { text = "They will last one more day" },
+  { text = "They will turn to gold" },
+] }
+
+[[scenes]]
+id = "zr-table"
+title = "The barrel that did not waste"
+intro = [
+  { id = "zr-home", layer = "daily_life", text = "The stranger stays in the room upstairs. His name is Elijah. Every morning there is meal in the barrel." },
+]
+tasks = [
+  { id = "t-zr-bake", verb = "bake", lines = [{ id = "t-zr-bake-l", layer = "daily_life", text = "You help your mother press the dough flat on the hot stone." }] },
+  { id = "t-zr-look", verb = "look in barrel", lines = [{ id = "t-zr-look-l", layer = "daily_life", text = "You look in the barrel. There is still meal, and you do not understand it." }] },
+]
+event = [
+  { id = "zr-17-15", layer = "retelling", ref = "1 Kings 17:15", text = "She went and did according to the saying of Elijah, and she, and he, and her house, did eat many days." },
+  { id = "zr-17-16", layer = "scripture", ref = "1 Kings 17:16", text = "And the barrel of meal wasted not, neither did the cruse of oil fail, according to the word of the LORD, which he spake by Elijah." },
+  { id = "zr-tell", layer = "daily_life", text = "One evening at the table Elijah tells you where he was before he came: by a brook, alone." },
+  { id = "zr-17-2", layer = "retelling", ref = "1 Kings 17:2-4", text = "The word of the LORD came to him to hide himself by the brook Cherith, that is before Jordan, and drink of the brook, and the ravens were commanded to feed him there." },
+  { id = "zr-17-6", layer = "scripture", ref = "1 Kings 17:5-6", text = "So he went and did according unto the word of the LORD: for he went and dwelt by the brook Cherith, that is before Jordan. And the ravens brought him bread and flesh in the morning, and bread and flesh in the evening; and he drank of the brook." },
+  { id = "zr-17-7", layer = "retelling", ref = "1 Kings 17:7", text = "After a while the brook dried up, because there had been no rain in the land." },
+]
+marks = [
+  { id = "m-zr-17-16", label = "The barrel of meal wasted not", line = "zr-17-16" },
+  { id = "m-zr-17-6", label = "The ravens brought him bread and flesh", line = "zr-17-6" },
+]
+
+[[scenes.beats]]
+id = "zr-many"
+when = "near barrel"
+hint = "Go and look in the barrel."
+lines = ["zr-17-15", "zr-17-16"]
+
+[[scenes.beats]]
+id = "zr-cherith"
+when = "rest"
+hint = "Sit at the table in the evening."
+lines = ["zr-tell", "zr-17-2"]
+
+[[scenes.beats]]
+id = "zr-ravens"
+when = "ask"
+lines = ["zr-17-6", "zr-17-7"]
+ask = { prompt = "Who brought Elijah bread and flesh by the brook?", options = [
+  { text = "The ravens", correct = true, line = "zr-17-6" },
+  { text = "A widow" },
+  { text = "A shepherd" },
+] }
+
+[[scenes]]
+id = "zr-sick"
+title = "Upstairs"
+intro = [
+  { id = "zr-ill", layer = "daily_life", text = "One day you feel hot and heavy. Your mother puts you to bed, and the room goes far away." },
+]
+event = [
+  { id = "zr-17-17", layer = "scripture", ref = "1 Kings 17:17", text = "And it came to pass after these things, that the son of the woman, the mistress of the house, fell sick; and his sickness was so sore, that there was no breath left in him." },
+  { id = "zr-17-18", layer = "retelling", ref = "1 Kings 17:18", text = "She said unto Elijah, what have I to do with thee, O thou man of God? Art thou come unto me to call my sin to remembrance, and to slay my son?" },
+  { id = "zr-17-19", layer = "retelling", ref = "1 Kings 17:19-21", text = "He said, give me thy son. He took him out of her bosom and carried him up into a loft where he abode, and laid him upon his own bed, and cried unto the LORD, and stretched himself upon the child three times, and cried, O LORD my God, I pray thee, let this child's soul come into him again." },
+  { id = "zr-17-22", layer = "scripture", ref = "1 Kings 17:22", text = "And the LORD heard the voice of Elijah; and the soul of the child came into him again, and he revived." },
+  { id = "zr-wake", layer = "daily_life", text = "You open your eyes. You are hungry. Someone is carrying you down the stairs." },
+  { id = "zr-17-23", layer = "scripture", ref = "1 Kings 17:23", text = "And Elijah took the child, and brought him down out of the chamber into the house, and delivered him unto his mother: and Elijah said, See, thy son liveth." },
+  { id = "zr-17-24", layer = "scripture", ref = "1 Kings 17:24", text = "And the woman said to Elijah, Now by this I know that thou art a man of God, and that the word of the LORD in thy mouth is truth." },
+]
+marks = [
+  { id = "m-zr-17-17", label = "His sickness was so sore", line = "zr-17-17" },
+  { id = "m-zr-17-22", label = "The soul of the child came into him again", line = "zr-17-22" },
+  { id = "m-zr-17-23", label = "See, thy son liveth", line = "zr-17-23" },
+]
+
+[[scenes.beats]]
+id = "zr-sore"
+when = "rest"
+hint = "Lie still."
+lines = ["zr-17-17", "zr-17-18", "zr-17-19"]
+
+[[scenes.beats]]
+id = "zr-heard"
+when = "watch"
+hint = "Open your eyes."
+lines = ["zr-17-22", "zr-wake"]
+
+[[scenes.beats]]
+id = "zr-liveth"
+when = "ask"
+lines = ["zr-17-23", "zr-17-24"]
+ask = { prompt = "What does your mother say to Elijah?", options = [
+  { text = "Now by this I know that thou art a man of God", correct = true, line = "zr-17-24" },
+  { text = "Leave our house" },
+  { text = "Make more bread" },
+] }
+
+[retell]
+teller = "The widow's son, grown"
+listener = "A child"
+intro = [
+  { id = "rt-zr", layer = "daily_life", text = "The widow's son, grown old by the sea at Zarephath, still keeps a barrel by the door. He tells it, and the child tells it back." },
+]
+
+[[retell.cards]]
+id = "c-zr-left"
+kind = "pick"
+prompt = "What did the widow have left when Elijah came?"
+hint = "Enough for one last meal."
+options = [
+  { text = "An handful of meal and a little oil", correct = true, line = "zr-17-12" },
+  { text = "A loaf and a fish" },
+  { text = "Nothing at all" },
+]
+
+[[retell.cards]]
+id = "c-zr-first"
+kind = "pick"
+prompt = "What did Elijah ask her to do first?"
+hint = "Before feeding herself."
+options = [
+  { text = "Make him a little cake first", correct = true, line = "zr-17-13" },
+  { text = "Go and buy more meal" },
+  { text = "Pray all night" },
+]
+
+[[retell.cards]]
+id = "c-zr-order"
+kind = "order"
+prompt = "Put these in order."
+hint = "From the drought to the son restored."
+items = [
+  { text = "No dew nor rain, Elijah says", line = "zr-17-1" },
+  { text = "A widow gathering sticks at the gate", line = "zr-17-10" },
+  { text = "The barrel of meal wasted not", line = "zr-17-16" },
+  { text = "The son falls sick", line = "zr-17-17" },
+  { text = "See, thy son liveth", line = "zr-17-23" },
+]
+
+[[retell.cards]]
+id = "c-zr-cherith"
+kind = "pick"
+prompt = "Where was Elijah fed before Zarephath?"
+hint = "By a brook."
+options = [
+  { text = "By the brook Cherith, by ravens", correct = true, line = "zr-17-6" },
+  { text = "In the king's house" },
+  { text = "On mount Carmel" },
+]
+
+[[retell.cards]]
+id = "c-zr-know"
+kind = "pick"
+prompt = "What did the widow know at the end?"
+hint = "Truth in his mouth."
+options = [
+  { text = "That he was a man of God, and the word of the LORD in his mouth is truth", correct = true, line = "zr-17-24" },
+  { text = "That the rain would come tomorrow" },
+  { text = "That he was a king" },
+]

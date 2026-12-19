@@ -1,0 +1,267 @@
+# Jonah. Written with tools/chapter_writer.py; checked by `witness check`.
+id = "43-jonah"
+number = 43
+title = "Jonah"
+witness = "A sailor on Jonah's ship"
+passages = ["Jonah 1:1-17", "Jonah 2:10", "Jonah 3:1-10", "Jonah 4:1-11"]
+translation = "KJV"
+notes = [
+  "The Quran also tells of Jonah, Yunus, who is called the companion of the fish, and of his people who believed (Surah 10, verse 98, and Surah 37, verses 139 to 148).",
+]
+words = [
+  { hebrew = "גּוֹרָלוֹת", translit = "goralot", meaning = "lots", ref = "Jonah 1:7" },
+  { hebrew = "דָּג גָּדוֹל", translit = "dag gadol", meaning = "a great fish", ref = "Jonah 1:17" },
+  { hebrew = "קִיקָיוֹן", translit = "kikayon", meaning = "a gourd; a quick growing plant", ref = "Jonah 4:6" },
+]
+
+[[scenes]]
+id = "jn-joppa"
+title = "The ship to Tarshish"
+intro = [
+  { id = "jn-you", layer = "daily_life", text = "You are the youngest sailor on a ship at Joppa, loading wares for Tarshish, far to the west." },
+]
+tasks = [
+  { id = "t-jn-rope", verb = "haul rope", lines = [{ id = "t-jn-rope-l", layer = "daily_life", text = "You haul on the rope until the sail goes up and snaps full." }] },
+  { id = "t-jn-stow", verb = "stow wares", lines = [{ id = "t-jn-stow-l", layer = "daily_life", text = "You roll a jar of oil into the hold and wedge it tight." }] },
+]
+event = [
+  { id = "jn-1-1", layer = "retelling", ref = "Jonah 1:1-2", text = "The word of the LORD came unto Jonah the son of Amittai, saying, arise, go to Nineveh, that great city, and cry against it, for their wickedness is come up before me." },
+  { id = "jn-1-3", layer = "scripture", ref = "Jonah 1:3", text = "But Jonah rose up to flee unto Tarshish from the presence of the LORD, and went down to Joppa; and he found a ship going to Tarshish: so he paid the fare thereof, and went down into it, to go with them unto Tarshish from the presence of the LORD." },
+]
+marks = [
+  { id = "m-jn-1-1", label = "Arise, go to Nineveh", line = "jn-1-1" },
+  { id = "m-jn-1-3", label = "From the presence of the LORD", line = "jn-1-3" },
+]
+
+[[scenes.beats]]
+id = "jn-word"
+when = "watch"
+hint = "Work on the dock at Joppa."
+lines = ["jn-1-1"]
+
+[[scenes.beats]]
+id = "jn-fare"
+when = "near jonah"
+hint = "Go to the man paying his fare."
+lines = ["jn-1-3"]
+
+[[scenes]]
+id = "jn-storm"
+title = "A mighty tempest"
+intro = [
+  { id = "jn-sea", layer = "daily_life", text = "Two days out, the sky goes black. The waves come over the side." },
+]
+tasks = [
+  { id = "t-jn-bail", verb = "bail water", lines = [{ id = "t-jn-bail-l", layer = "daily_life", text = "You bail with a bucket as fast as you can. It does no good." }] },
+  { id = "t-jn-throw", verb = "lighten ship", lines = [{ id = "t-jn-throw-l", layer = "daily_life", text = "You heave a jar of wares over the side." }] },
+]
+event = [
+  { id = "jn-1-4", layer = "scripture", ref = "Jonah 1:4", text = "But the LORD sent out a great wind into the sea, and there was a mighty tempest in the sea, so that the ship was like to be broken." },
+  { id = "jn-1-5", layer = "retelling", ref = "Jonah 1:5", text = "The mariners were afraid and cried every man unto his god, and cast forth the wares that were in the ship to lighten it. But Jonah was gone down into the sides of the ship, and he lay, and was fast asleep." },
+  { id = "jn-1-6", layer = "retelling", ref = "Jonah 1:6", text = "The shipmaster came to him and said, what meanest thou, O sleeper? Arise, call upon thy God, if so be that God will think upon us, that we perish not." },
+  { id = "jn-1-7", layer = "scripture", ref = "Jonah 1:7", text = "And they said every one to his fellow, Come, and let us cast lots, that we may know for whose cause this evil is upon us. So they cast lots, and the lot fell upon Jonah." },
+  { id = "jn-1-8", layer = "retelling", ref = "Jonah 1:8", text = "They asked him, tell us, for whose cause is this evil upon us? What is thine occupation, and whence comest thou? What is thy country, and of what people art thou?" },
+  { id = "jn-1-9", layer = "retelling", ref = "Jonah 1:9", text = "He said unto them, I am an Hebrew, and I fear the LORD, the God of heaven, which hath made the sea and the dry land." },
+  { id = "jn-1-10", layer = "retelling", ref = "Jonah 1:10", text = "The men were exceedingly afraid, and asked, why hast thou done this? For they knew he fled from the presence of the LORD, because he had told them." },
+  { id = "jn-1-11", layer = "retelling", ref = "Jonah 1:11-12", text = "They asked what they should do to him, that the sea may be calm, for the sea wrought and was tempestuous. He said, take me up, and cast me forth into the sea, so shall the sea be calm, for I know that for my sake this great tempest is upon you." },
+  { id = "jn-1-13", layer = "retelling", ref = "Jonah 1:13-14", text = "The men rowed hard to bring it to the land, but they could not, for the sea wrought against them. They cried unto the LORD, and said, we beseech thee, let us not perish for this man's life, and lay not upon us innocent blood." },
+  { id = "jn-1-15", layer = "scripture", ref = "Jonah 1:15", text = "So they took up Jonah, and cast him forth into the sea: and the sea ceased from her raging." },
+  { id = "jn-1-16", layer = "retelling", ref = "Jonah 1:16", text = "Then the men feared the LORD exceedingly, and offered a sacrifice unto the LORD, and made vows." },
+  { id = "jn-1-17", layer = "scripture", ref = "Jonah 1:17", text = "Now the LORD had prepared a great fish to swallow up Jonah. And Jonah was in the belly of the fish three days and three nights." },
+]
+marks = [
+  { id = "m-jn-1-4", label = "A mighty tempest in the sea", line = "jn-1-4" },
+  { id = "m-jn-1-7", label = "The lot fell upon Jonah", line = "jn-1-7" },
+  { id = "m-jn-1-9", label = "Which hath made the sea and the dry land", line = "jn-1-9" },
+  { id = "m-jn-1-15", label = "The sea ceased from her raging", line = "jn-1-15" },
+  { id = "m-jn-1-17", label = "Three days and three nights", line = "jn-1-17" },
+]
+
+[[scenes.beats]]
+id = "jn-tempest"
+when = "watch"
+hint = "Hold on to the rail."
+lines = ["jn-1-4", "jn-1-5"]
+
+[[scenes.beats]]
+id = "jn-sleeper"
+when = "near jonah"
+hint = "Go below to the sleeping man with the shipmaster."
+lines = ["jn-1-6"]
+
+[[scenes.beats]]
+id = "jn-lots"
+when = "ask"
+lines = ["jn-1-7"]
+ask = { prompt = "The sailors cast lots. On whom does the lot fall?", options = [
+  { text = "Jonah", correct = true, line = "jn-1-7" },
+  { text = "The shipmaster" },
+  { text = "You" },
+] }
+
+[[scenes.beats]]
+id = "jn-whence"
+when = "watch"
+hint = "Listen to the man."
+lines = ["jn-1-8", "jn-1-9", "jn-1-10"]
+
+[[scenes.beats]]
+id = "jn-row"
+when = "near oars"
+hint = "Take an oar and row for the land."
+lines = ["jn-1-11", "jn-1-13"]
+
+[[scenes.beats]]
+id = "jn-cast"
+when = "watch"
+hint = "Watch."
+lines = ["jn-1-15", "jn-1-16", "jn-1-17"]
+
+[[scenes]]
+id = "jn-nineveh"
+title = "Forty days"
+intro = [
+  { id = "jn-trader", layer = "daily_life", text = "Years later, in a port, you meet a trader from Nineveh. When you tell him about the man thrown overboard, he stares at you, and then he tells you the rest." },
+]
+event = [
+  { id = "jn-2-10", layer = "scripture", ref = "Jonah 2:10", text = "And the LORD spake unto the fish, and it vomited out Jonah upon the dry land." },
+  { id = "jn-3-1", layer = "retelling", ref = "Jonah 3:1-3", text = "The word of the LORD came unto Jonah the second time, arise, go unto Nineveh. So Jonah arose and went unto Nineveh, an exceeding great city of three days' journey." },
+  { id = "jn-3-4", layer = "scripture", ref = "Jonah 3:4", text = "And Jonah began to enter into the city a day’s journey, and he cried, and said, Yet forty days, and Nineveh shall be overthrown." },
+  { id = "jn-3-5", layer = "scripture", ref = "Jonah 3:5", text = "So the people of Nineveh believed God, and proclaimed a fast, and put on sackcloth, from the greatest of them even to the least of them." },
+  { id = "jn-3-6", layer = "retelling", ref = "Jonah 3:6-9", text = "Word came unto the king of Nineveh, and he arose from his throne, laid his robe from him, covered him with sackcloth, and sat in ashes. He proclaimed a fast for man and beast, that every one turn from his evil way, saying, who can tell if God will turn and repent, that we perish not?" },
+  { id = "jn-3-10", layer = "scripture", ref = "Jonah 3:10", text = "And God saw their works, that they turned from their evil way; and God repented of the evil, that he had said that he would do unto them; and he did it not." },
+]
+marks = [
+  { id = "m-jn-2-10", label = "It vomited out Jonah upon the dry land", line = "jn-2-10" },
+  { id = "m-jn-3-4", label = "Yet forty days", line = "jn-3-4" },
+  { id = "m-jn-3-5", label = "The people of Nineveh believed God", line = "jn-3-5" },
+  { id = "m-jn-3-10", label = "God saw their works", line = "jn-3-10" },
+]
+
+[[scenes.beats]]
+id = "jn-dry"
+when = "rest"
+hint = "Sit with the trader by the harbour."
+lines = ["jn-2-10", "jn-3-1"]
+
+[[scenes.beats]]
+id = "jn-cry"
+when = "ask"
+lines = ["jn-3-4"]
+ask = { prompt = "What did Jonah cry in Nineveh?", options = [
+  { text = "Yet forty days, and Nineveh shall be overthrown", correct = true, line = "jn-3-4" },
+  { text = "Repent tomorrow" },
+  { text = "Your king has fallen" },
+] }
+
+[[scenes.beats]]
+id = "jn-fast"
+when = "watch"
+hint = "Listen."
+lines = ["jn-3-5", "jn-3-6", "jn-3-10"]
+
+[[scenes]]
+id = "jn-gourd"
+title = "The gourd"
+intro = [
+  { id = "jn-east", layer = "daily_life", text = "The trader says Jonah went out and sat on the east side of the city, under a booth, to see what would happen." },
+]
+event = [
+  { id = "jn-4-1", layer = "retelling", ref = "Jonah 4:1-3", text = "It displeased Jonah exceedingly, and he was very angry. He prayed, saying, I knew that thou art a gracious God, and merciful, slow to anger, and of great kindness. Therefore now, O LORD, take, I beseech thee, my life from me." },
+  { id = "jn-4-4", layer = "scripture", ref = "Jonah 4:4", text = "Then said the LORD, Doest thou well to be angry?" },
+  { id = "jn-4-5", layer = "retelling", ref = "Jonah 4:5", text = "Jonah went out of the city and sat on the east side, made him a booth, and sat under it in the shadow, till he might see what would become of the city." },
+  { id = "jn-4-6", layer = "retelling", ref = "Jonah 4:6-8", text = "The LORD God prepared a gourd to come up over Jonah, to be a shadow over his head, and Jonah was exceeding glad of the gourd. But God prepared a worm when the morning rose, and it smote the gourd that it withered. When the sun did arise, a vehement east wind beat upon Jonah's head, and he fainted." },
+  { id = "jn-4-9", layer = "retelling", ref = "Jonah 4:9-10", text = "God asked Jonah, doest thou well to be angry for the gourd? He said, I do well to be angry, even unto death. The LORD said, thou hast had pity on the gourd, for which thou hast not laboured, which came up in a night and perished in a night." },
+  { id = "jn-4-11", layer = "scripture", ref = "Jonah 4:11", text = "And should not I spare Nineveh, that great city, wherein are more than sixscore thousand persons that cannot discern between their right hand and their left hand; and also much cattle?" },
+]
+marks = [
+  { id = "m-jn-4-1", label = "Slow to anger, and of great kindness", line = "jn-4-1" },
+  { id = "m-jn-4-6", label = "A gourd, to be a shadow over his head", line = "jn-4-6" },
+  { id = "m-jn-4-11", label = "Should not I spare Nineveh?", line = "jn-4-11" },
+]
+
+[[scenes.beats]]
+id = "jn-angry"
+when = "watch"
+hint = "Listen to the trader."
+lines = ["jn-4-1", "jn-4-4"]
+
+[[scenes.beats]]
+id = "jn-booth"
+when = "watch"
+hint = "Keep listening."
+lines = ["jn-4-5", "jn-4-6"]
+
+[[scenes.beats]]
+id = "jn-pity"
+when = "ask"
+lines = ["jn-4-9", "jn-4-11"]
+ask = { prompt = "How does the book of Jonah end?", options = [
+  { text = "With a question: should not I spare Nineveh?", correct = true, line = "jn-4-11" },
+  { text = "With Jonah going home happy" },
+  { text = "With the city overthrown" },
+] }
+
+[retell]
+teller = "The old sailor"
+listener = "A child at the harbour"
+intro = [
+  { id = "rt-jn", layer = "daily_life", text = "On the harbour wall at Joppa, the old sailor tells it to a child, who tells it back." },
+]
+
+[[retell.cards]]
+id = "c-jn-flee"
+kind = "pick"
+prompt = "Where did Jonah try to go instead of Nineveh?"
+hint = "Far to the west."
+options = [
+  { text = "Tarshish", correct = true, line = "jn-1-3" },
+  { text = "Egypt" },
+  { text = "Babylon" },
+]
+
+[[retell.cards]]
+id = "c-jn-sea"
+kind = "pick"
+prompt = "What did Jonah tell the sailors to do?"
+hint = "So the sea would be calm."
+options = [
+  { text = "Take me up, and cast me forth into the sea", correct = true, line = "jn-1-11" },
+  { text = "Row harder" },
+  { text = "Go back to Joppa" },
+]
+
+[[retell.cards]]
+id = "c-jn-order"
+kind = "order"
+prompt = "Put these in order."
+hint = "From Joppa to the gourd."
+items = [
+  { text = "Jonah pays his fare at Joppa", line = "jn-1-3" },
+  { text = "The lot falls upon Jonah", line = "jn-1-7" },
+  { text = "The sea ceases from her raging", line = "jn-1-15" },
+  { text = "Yet forty days, and Nineveh shall be overthrown", line = "jn-3-4" },
+  { text = "A gourd grows over his head", line = "jn-4-6" },
+]
+
+[[retell.cards]]
+id = "c-jn-city"
+kind = "pick"
+prompt = "What did the people of Nineveh do?"
+hint = "From the greatest to the least."
+options = [
+  { text = "They believed God, proclaimed a fast, and put on sackcloth", correct = true, line = "jn-3-5" },
+  { text = "They laughed at Jonah" },
+  { text = "They left the city" },
+]
+
+[[retell.cards]]
+id = "c-jn-question"
+kind = "pick"
+prompt = "What is the last question in the book?"
+hint = "About a great city."
+options = [
+  { text = "Should not I spare Nineveh, that great city?", correct = true, line = "jn-4-11" },
+  { text = "Why did you run?" },
+  { text = "Where is the gourd?" },
+]

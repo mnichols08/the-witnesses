@@ -1,0 +1,212 @@
+# The Jordan. Written with tools/chapter_writer.py; checked by `witness check`.
+id = "42-the-jordan"
+number = 42
+title = "The Jordan"
+witness = "A chariot driver for Naaman"
+passages = ["2 Kings 5:1-19"]
+translation = "KJV"
+words = [
+  { hebrew = "צָרַעַת", translit = "tzara'at", meaning = "leprosy; a skin disease", ref = "2 Kings 5:1" },
+  { hebrew = "יַרְדֵּן", translit = "Yarden", meaning = "Jordan", ref = "2 Kings 5:10" },
+  { hebrew = "שֶׁבַע פְּעָמִים", translit = "sheva pe'amim", meaning = "seven times", ref = "2 Kings 5:10" },
+]
+
+[[scenes]]
+id = "jd-damascus"
+title = "A little maid"
+intro = [
+  { id = "jd-you", layer = "daily_life", text = "You drive for Naaman, captain of the host of the king of Syria. You groom his horses and polish his chariot." },
+]
+tasks = [
+  { id = "t-jd-groom", verb = "groom horses", lines = [{ id = "t-jd-groom-l", layer = "daily_life", text = "You brush the dust out of the horses' coats in long strokes." }] },
+  { id = "t-jd-polish", verb = "polish chariot", lines = [{ id = "t-jd-polish-l", layer = "daily_life", text = "You rub the chariot's brass until you can see yourself in it." }] },
+]
+event = [
+  { id = "jd-5-1", layer = "scripture", ref = "2 Kings 5:1", text = "Now Naaman, captain of the host of the king of Syria, was a great man with his master, and honourable, because by him the LORD had given deliverance unto Syria: he was also a mighty man in valour, but he was a leper." },
+  { id = "jd-5-2", layer = "retelling", ref = "2 Kings 5:2", text = "The Syrians had brought away captive out of the land of Israel a little maid, and she waited on Naaman's wife." },
+  { id = "jd-5-3", layer = "scripture", ref = "2 Kings 5:3", text = "And she said unto her mistress, Would God my lord were with the prophet that is in Samaria! for he would recover him of his leprosy." },
+  { id = "jd-5-4", layer = "retelling", ref = "2 Kings 5:4-7", text = "Naaman told his lord, and the king of Syria sent a letter to the king of Israel, and Naaman took ten talents of silver, six thousand pieces of gold and ten changes of raiment. When the king of Israel read the letter he rent his clothes and said, am I God, to kill and to make alive, that this man doth send unto me to recover a man of his leprosy?" },
+]
+marks = [
+  { id = "m-jd-5-1", label = "A mighty man in valour, but he was a leper", line = "jd-5-1" },
+  { id = "m-jd-5-3", label = "Would God my lord were with the prophet", line = "jd-5-3" },
+  { id = "m-jd-5-4", label = "Am I God, to kill and to make alive?", line = "jd-5-4" },
+]
+
+[[scenes.beats]]
+id = "jd-captain"
+when = "watch"
+hint = "Work in the yard of Naaman's house."
+lines = ["jd-5-1", "jd-5-2"]
+
+[[scenes.beats]]
+id = "jd-maid"
+when = "near maid"
+hint = "Carry water past the little maid from Israel."
+lines = ["jd-5-3"]
+
+[[scenes.beats]]
+id = "jd-letter"
+when = "watch"
+hint = "Make the chariot ready for a long journey."
+lines = ["jd-5-4"]
+
+[[scenes]]
+id = "jd-door"
+title = "At Elisha's door"
+intro = [
+  { id = "jd-samaria", layer = "daily_life", text = "In Israel, a message comes from a prophet named Elisha: send the man to me. You drive the horses to his door." },
+]
+tasks = [
+  { id = "t-jd-hold", verb = "hold horses", lines = [{ id = "t-jd-hold-l", layer = "daily_life", text = "You hold the horses' heads. They stamp and want to go." }] },
+]
+event = [
+  { id = "jd-5-8", layer = "retelling", ref = "2 Kings 5:8", text = "When Elisha heard that the king had rent his clothes, he sent to him, saying, let him come now to me, and he shall know that there is a prophet in Israel." },
+  { id = "jd-5-9", layer = "scripture", ref = "2 Kings 5:9", text = "So Naaman came with his horses and with his chariot, and stood at the door of the house of Elisha." },
+  { id = "jd-5-10", layer = "scripture", ref = "2 Kings 5:10", text = "And Elisha sent a messenger unto him, saying, Go and wash in Jordan seven times, and thy flesh shall come again to thee, and thou shalt be clean." },
+  { id = "jd-5-11", layer = "retelling", ref = "2 Kings 5:11", text = "Naaman was wroth and went away, and said, I thought, he will surely come out to me, and stand, and call on the name of the LORD his God, and strike his hand over the place, and recover the leper." },
+  { id = "jd-5-12", layer = "scripture", ref = "2 Kings 5:12", text = "Are not Abana and Pharpar, rivers of Damascus, better than all the waters of Israel? may I not wash in them, and be clean? So he turned and went away in a rage." },
+  { id = "jd-5-13", layer = "scripture", ref = "2 Kings 5:13", text = "And his servants came near, and spake unto him, and said, My father, if the prophet had bid thee do some great thing, wouldest thou not have done it? how much rather then, when he saith to thee, Wash, and be clean?" },
+]
+marks = [
+  { id = "m-jd-5-9", label = "With his horses and with his chariot", line = "jd-5-9" },
+  { id = "m-jd-5-10", label = "Wash in Jordan seven times", line = "jd-5-10" },
+  { id = "m-jd-5-12", label = "Abana and Pharpar, rivers of Damascus", line = "jd-5-12" },
+  { id = "m-jd-5-13", label = "Wash, and be clean", line = "jd-5-13" },
+]
+
+[[scenes.beats]]
+id = "jd-drive"
+when = "near door"
+hint = "Drive the chariot to Elisha's door."
+lines = ["jd-5-8", "jd-5-9"]
+
+[[scenes.beats]]
+id = "jd-wash"
+when = "ask"
+lines = ["jd-5-10"]
+ask = { prompt = "What does Elisha's messenger tell Naaman to do?", options = [
+  { text = "Go and wash in Jordan seven times", correct = true, line = "jd-5-10" },
+  { text = "Pay ten talents of silver" },
+  { text = "Go home and rest" },
+] }
+
+[[scenes.beats]]
+id = "jd-wroth"
+when = "watch"
+hint = "Watch Naaman in the chariot."
+lines = ["jd-5-11", "jd-5-12"]
+
+[[scenes.beats]]
+id = "jd-servants"
+when = "watch"
+hint = "Listen to his servants."
+lines = ["jd-5-13"]
+
+[[scenes]]
+id = "jd-river"
+title = "Seven times"
+intro = [
+  { id = "jd-bank", layer = "daily_life", text = "You drive down to the Jordan. It is brown and slow and not very wide." },
+]
+tasks = [
+  { id = "t-jd-water", verb = "water horses", lines = [{ id = "t-jd-water-l", layer = "daily_life", text = "You lead the horses down to drink." }] },
+]
+event = [
+  { id = "jd-5-14", layer = "scripture", ref = "2 Kings 5:14", text = "Then went he down, and dipped himself seven times in Jordan, according to the saying of the man of God: and his flesh came again like unto the flesh of a little child, and he was clean." },
+  { id = "jd-5-15", layer = "retelling", ref = "2 Kings 5:15", text = "He returned to the man of God with all his company and stood before him, and said, behold, now I know that there is no God in all the earth, but in Israel: take a blessing of thy servant." },
+  { id = "jd-5-16", layer = "retelling", ref = "2 Kings 5:16", text = "Elisha said, as the LORD liveth, before whom I stand, I will receive none. He urged him, but he refused." },
+  { id = "jd-5-17", layer = "retelling", ref = "2 Kings 5:17-19", text = "Naaman asked for two mules' burden of earth, for he would offer no more burnt offering to other gods but unto the LORD. Elisha said unto him, go in peace. So he departed from him a little way." },
+]
+marks = [
+  { id = "m-jd-5-14", label = "He dipped himself seven times in Jordan", line = "jd-5-14" },
+  { id = "m-jd-5-15", label = "No God in all the earth, but in Israel", line = "jd-5-15" },
+  { id = "m-jd-5-16", label = "I will receive none", line = "jd-5-16" },
+  { id = "m-jd-5-17", label = "Go in peace", line = "jd-5-17" },
+]
+
+[[scenes.beats]]
+id = "jd-dip"
+when = "near river"
+hint = "Drive down to the river's edge."
+lines = ["jd-5-14"]
+
+[[scenes.beats]]
+id = "jd-flesh"
+when = "ask"
+lines = ["jd-5-15"]
+ask = { prompt = "After the seventh time, what was Naaman's flesh like?", options = [
+  { text = "Like unto the flesh of a little child", correct = true, line = "jd-5-14" },
+  { text = "The same as before" },
+  { text = "Like brass" },
+] }
+
+[[scenes.beats]]
+id = "jd-none"
+when = "near door"
+hint = "Drive back to Elisha's house."
+lines = ["jd-5-16", "jd-5-17"]
+
+[retell]
+teller = "The old chariot driver"
+listener = "A child"
+intro = [
+  { id = "rt-jd", layer = "daily_life", text = "The old driver, back in Damascus, tells it to a child, and the child tells it back." },
+]
+
+[[retell.cards]]
+id = "c-jd-maid"
+kind = "pick"
+prompt = "Who told Naaman's wife about the prophet?"
+hint = "Taken captive from Israel."
+options = [
+  { text = "A little maid", correct = true, line = "jd-5-3" },
+  { text = "The king of Syria" },
+  { text = "A soldier" },
+]
+
+[[retell.cards]]
+id = "c-jd-river"
+kind = "pick"
+prompt = "Which river was Naaman told to wash in?"
+hint = "Not Abana or Pharpar."
+options = [
+  { text = "Jordan", correct = true, line = "jd-5-10" },
+  { text = "Euphrates" },
+  { text = "Nile" },
+]
+
+[[retell.cards]]
+id = "c-jd-advice"
+kind = "pick"
+prompt = "What did Naaman's servants say?"
+hint = "A great thing, or a small one."
+options = [
+  { text = "If he had bid thee do some great thing, wouldest thou not have done it?", correct = true, line = "jd-5-13" },
+  { text = "Let us go home" },
+  { text = "Make Elisha come out" },
+]
+
+[[retell.cards]]
+id = "c-jd-order"
+kind = "order"
+prompt = "Put these in order."
+hint = "From Damascus to Jordan."
+items = [
+  { text = "A little maid speaks of the prophet", line = "jd-5-3" },
+  { text = "The king of Israel rends his clothes", line = "jd-5-4" },
+  { text = "A messenger says, wash seven times", line = "jd-5-10" },
+  { text = "Naaman turns away in a rage", line = "jd-5-12" },
+  { text = "He dips seven times and is clean", line = "jd-5-14" },
+]
+
+[[retell.cards]]
+id = "c-jd-gift"
+kind = "pick"
+prompt = "What did Elisha take from Naaman?"
+hint = "He refused."
+options = [
+  { text = "Nothing", correct = true, line = "jd-5-16" },
+  { text = "Ten talents of silver" },
+  { text = "The chariot" },
+]

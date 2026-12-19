@@ -1,0 +1,249 @@
+# The Market. Written with tools/chapter_writer.py; checked by `witness check`.
+id = "44-the-market"
+number = 44
+title = "The Market"
+witness = "A market child in northern Israel"
+passages = ["Amos 1:1", "Amos 5:21-24", "Amos 7:7-8", "Amos 7:14-15", "Amos 8:4-6", "Hosea 6:6", "Hosea 11:1-4", "Hosea 14:1-2"]
+translation = "KJV"
+words = [
+  { hebrew = "מִשְׁפָּט", translit = "mishpat", meaning = "judgment; justice", ref = "Amos 5:24" },
+  { hebrew = "אֲנָךְ", translit = "anakh", meaning = "a plumbline", ref = "Amos 7:7" },
+  { hebrew = "חֶסֶד", translit = "chesed", meaning = "mercy; steadfast love", ref = "Hosea 6:6" },
+]
+
+[[scenes]]
+id = "mk-stall"
+title = "The ephah small"
+intro = [
+  { id = "mk-you", layer = "daily_life", text = "You work your uncle's grain stall in the market at Bethel. He has two sets of weights, and he tells you which one to use." },
+]
+tasks = [
+  { id = "t-mk-weigh", verb = "weigh grain", lines = [{ id = "t-mk-weigh-l", layer = "daily_life", text = "You set the weight on the scale and pour grain into the other pan until it balances." }] },
+  { id = "t-mk-sweep", verb = "sweep the stall", lines = [{ id = "t-mk-sweep-l", layer = "daily_life", text = "You sweep up chaff and refuse wheat into a pile to sell later." }] },
+]
+event = [
+  { id = "mk-1-1", layer = "retelling", ref = "Amos 1:1", text = "The words of Amos, who was among the herdmen of Tekoa, which he saw concerning Israel in the days of Uzziah king of Judah and Jeroboam the son of Joash king of Israel, two years before the earthquake." },
+  { id = "mk-shouting", layer = "daily_life", text = "A man from the south stands in the market, dusty, a shepherd by his clothes. He is shouting, and people are stopping to listen." },
+  { id = "mk-8-4", layer = "scripture", ref = "Amos 8:4", text = "Hear this, O ye that swallow up the needy, even to make the poor of the land to fail," },
+  { id = "mk-8-5", layer = "scripture", ref = "Amos 8:5", text = "Saying, When will the new moon be gone, that we may sell corn? and the sabbath, that we may set forth wheat, making the ephah small, and the shekel great, and falsifying the balances by deceit?" },
+  { id = "mk-8-6", layer = "scripture", ref = "Amos 8:6", text = "That we may buy the poor for silver, and the needy for a pair of shoes; yea, and sell the refuse of the wheat?" },
+]
+marks = [
+  { id = "m-mk-1-1", label = "Among the herdmen of Tekoa", line = "mk-1-1" },
+  { id = "m-mk-8-5", label = "Making the ephah small, and the shekel great", line = "mk-8-5" },
+  { id = "m-mk-8-6", label = "Buy the poor for silver", line = "mk-8-6" },
+]
+
+[[scenes.beats]]
+id = "mk-who"
+when = "watch"
+hint = "Work at the stall."
+lines = ["mk-1-1", "mk-shouting"]
+
+[[scenes.beats]]
+id = "mk-listen"
+when = "near amos"
+hint = "Go closer to the shouting man."
+lines = ["mk-8-4", "mk-8-5"]
+
+[[scenes.beats]]
+id = "mk-scales"
+when = "ask"
+lines = ["mk-8-6"]
+ask = { prompt = "What does he say the sellers do with the refuse of the wheat?", options = [
+  { text = "Sell it", correct = true, line = "mk-8-6" },
+  { text = "Give it to the poor" },
+  { text = "Burn it" },
+] }
+
+[[scenes]]
+id = "mk-feast"
+title = "Feast days"
+intro = [
+  { id = "mk-crowds", layer = "daily_life", text = "It is the feast. The crowds are thick, there is music from every corner, and the altar smoke never stops." },
+]
+tasks = [
+  { id = "t-mk-sell", verb = "sell", lines = [{ id = "t-mk-sell-l", layer = "daily_life", text = "You sell a measure of barley to a pilgrim and count the silver twice." }] },
+]
+event = [
+  { id = "mk-5-21", layer = "scripture", ref = "Amos 5:21", text = "I hate, I despise your feast days, and I will not smell in your solemn assemblies." },
+  { id = "mk-5-22", layer = "scripture", ref = "Amos 5:22", text = "Though ye offer me burnt offerings and your meat offerings, I will not accept them: neither will I regard the peace offerings of your fat beasts." },
+  { id = "mk-5-23", layer = "scripture", ref = "Amos 5:23", text = "Take thou away from me the noise of thy songs; for I will not hear the melody of thy viols." },
+  { id = "mk-5-24", layer = "scripture", ref = "Amos 5:24", text = "But let judgment run down as waters, and righteousness as a mighty stream." },
+]
+marks = [
+  { id = "m-mk-5-21", label = "I hate, I despise your feast days", line = "mk-5-21" },
+  { id = "m-mk-5-24", label = "Let judgment run down as waters", line = "mk-5-24" },
+]
+
+[[scenes.beats]]
+id = "mk-hate"
+when = "near altar"
+hint = "Push through the crowd to the altar."
+lines = ["mk-5-21", "mk-5-22"]
+
+[[scenes.beats]]
+id = "mk-songs"
+when = "watch"
+hint = "Listen."
+lines = ["mk-5-23"]
+
+[[scenes.beats]]
+id = "mk-waters"
+when = "ask"
+lines = ["mk-5-24"]
+ask = { prompt = "Instead of noisy songs, what should run down like waters?", options = [
+  { text = "Judgment, and righteousness as a mighty stream", correct = true, line = "mk-5-24" },
+  { text = "Wine at the feast" },
+  { text = "Gold in the treasury" },
+] }
+
+[[scenes]]
+id = "mk-plumb"
+title = "A plumbline"
+intro = [
+  { id = "mk-wall", layer = "daily_life", text = "By the city wall, the prophet stands looking at it a long time. A priest comes and tells him to go home to Judah." },
+]
+event = [
+  { id = "mk-7-7", layer = "scripture", ref = "Amos 7:7", text = "Thus he shewed me: and, behold, the LORD stood upon a wall made by a plumbline, with a plumbline in his hand." },
+  { id = "mk-7-8", layer = "scripture", ref = "Amos 7:8", text = "And the LORD said unto me, Amos, what seest thou? And I said, A plumbline. Then said the LORD, Behold, I will set a plumbline in the midst of my people Israel: I will not again pass by them any more:" },
+  { id = "mk-7-14", layer = "scripture", ref = "Amos 7:14", text = "Then answered Amos, and said to Amaziah, I was no prophet, neither was I a prophet’s son; but I was an herdman, and a gatherer of sycomore fruit:" },
+  { id = "mk-7-15", layer = "scripture", ref = "Amos 7:15", text = "And the LORD took me as I followed the flock, and the LORD said unto me, Go, prophesy unto my people Israel." },
+]
+marks = [
+  { id = "m-mk-7-7", label = "A wall made by a plumbline", line = "mk-7-7" },
+  { id = "m-mk-7-14", label = "I was no prophet, neither was I a prophet's son", line = "mk-7-14" },
+]
+
+[[scenes.beats]]
+id = "mk-line"
+when = "near wall"
+hint = "Go and stand by the wall."
+lines = ["mk-7-7", "mk-7-8"]
+
+[[scenes.beats]]
+id = "mk-herdman"
+when = "ask"
+lines = ["mk-7-14", "mk-7-15"]
+ask = { prompt = "What does Amos say he was before he was a prophet?", options = [
+  { text = "An herdman, and a gatherer of sycomore fruit", correct = true, line = "mk-7-14" },
+  { text = "A priest at Bethel" },
+  { text = "A prophet's son" },
+] }
+
+[[scenes]]
+id = "mk-hosea"
+title = "When Israel was a child"
+intro = [
+  { id = "mk-other", layer = "daily_life", text = "Another prophet speaks in the north in those years, Hosea. His words are not shouted. People go quiet when they hear them." },
+]
+tasks = [
+  { id = "t-mk-pack", verb = "close stall", lines = [{ id = "t-mk-pack-l", layer = "daily_life", text = "You pack the weights away, the honest ones on top." }] },
+]
+event = [
+  { id = "mk-ho-6-6", layer = "scripture", ref = "Hosea 6:6", text = "For I desired mercy, and not sacrifice; and the knowledge of God more than burnt offerings." },
+  { id = "mk-ho-11-1", layer = "scripture", ref = "Hosea 11:1", text = "When Israel was a child, then I loved him, and called my son out of Egypt." },
+  { id = "mk-ho-11-2", layer = "retelling", ref = "Hosea 11:2", text = "As they called them, so they went from them: they sacrificed unto Baalim, and burned incense to graven images." },
+  { id = "mk-ho-11-3", layer = "scripture", ref = "Hosea 11:3", text = "I taught Ephraim also to go, taking them by their arms; but they knew not that I healed them." },
+  { id = "mk-ho-11-4", layer = "scripture", ref = "Hosea 11:4", text = "I drew them with cords of a man, with bands of love: and I was to them as they that take off the yoke on their jaws, and I laid meat unto them." },
+  { id = "mk-ho-14-1", layer = "scripture", ref = "Hosea 14:1", text = "O Israel, return unto the LORD thy God; for thou hast fallen by thine iniquity." },
+  { id = "mk-ho-14-2", layer = "retelling", ref = "Hosea 14:2", text = "Take with you words, and turn to the LORD: say unto him, take away all iniquity, and receive us graciously." },
+]
+marks = [
+  { id = "m-mk-ho-6-6", label = "I desired mercy, and not sacrifice", line = "mk-ho-6-6" },
+  { id = "m-mk-ho-11-1", label = "When Israel was a child, then I loved him", line = "mk-ho-11-1" },
+  { id = "m-mk-ho-11-4", label = "Bands of love", line = "mk-ho-11-4" },
+  { id = "m-mk-ho-14-1", label = "O Israel, return unto the LORD", line = "mk-ho-14-1" },
+]
+
+[[scenes.beats]]
+id = "mk-mercy"
+when = "near hosea"
+hint = "Go to where the second prophet speaks."
+lines = ["mk-ho-6-6"]
+
+[[scenes.beats]]
+id = "mk-child"
+when = "watch"
+hint = "Listen."
+lines = ["mk-ho-11-1", "mk-ho-11-2", "mk-ho-11-3"]
+
+[[scenes.beats]]
+id = "mk-cords"
+when = "ask"
+lines = ["mk-ho-11-4"]
+ask = { prompt = "With what does Hosea say Israel was drawn?", options = [
+  { text = "With cords of a man, with bands of love", correct = true, line = "mk-ho-11-4" },
+  { text = "With chains of iron" },
+  { text = "With ropes of gold" },
+] }
+
+[[scenes.beats]]
+id = "mk-return"
+when = "watch"
+hint = "Listen to the end."
+lines = ["mk-ho-14-1", "mk-ho-14-2"]
+
+[retell]
+teller = "The old stallkeeper"
+listener = "A child"
+intro = [
+  { id = "rt-mk", layer = "daily_life", text = "The old stallkeeper only owns one set of weights now. He tells the child why, and the child tells it back." },
+]
+
+[[retell.cards]]
+id = "c-mk-who"
+kind = "pick"
+prompt = "Who was Amos?"
+hint = "From Tekoa."
+options = [
+  { text = "An herdman and a gatherer of sycomore fruit", correct = true, line = "mk-7-14" },
+  { text = "A priest of Bethel" },
+  { text = "A king's son" },
+]
+
+[[retell.cards]]
+id = "c-mk-scales"
+kind = "pick"
+prompt = "What did Amos say about the market?"
+hint = "Two weights."
+options = [
+  { text = "Making the ephah small, and the shekel great, and falsifying the balances", correct = true, line = "mk-8-5" },
+  { text = "Prices are too low" },
+  { text = "Sell more on the sabbath" },
+]
+
+[[retell.cards]]
+id = "c-mk-river"
+kind = "pick"
+prompt = "What did Amos want to run down like waters?"
+hint = "A mighty stream."
+options = [
+  { text = "Judgment and righteousness", correct = true, line = "mk-5-24" },
+  { text = "Wine and oil" },
+  { text = "The river Jordan" },
+]
+
+[[retell.cards]]
+id = "c-mk-order"
+kind = "order"
+prompt = "Put these in order."
+hint = "As you heard them."
+items = [
+  { text = "Making the ephah small", line = "mk-8-5" },
+  { text = "I hate, I despise your feast days", line = "mk-5-21" },
+  { text = "A wall made by a plumbline", line = "mk-7-7" },
+  { text = "I desired mercy, and not sacrifice", line = "mk-ho-6-6" },
+  { text = "O Israel, return unto the LORD", line = "mk-ho-14-1" },
+]
+
+[[retell.cards]]
+id = "c-mk-hosea"
+kind = "pick"
+prompt = "What did Hosea say God desired?"
+hint = "Not sacrifice."
+options = [
+  { text = "Mercy, and the knowledge of God", correct = true, line = "mk-ho-6-6" },
+  { text = "More burnt offerings" },
+  { text = "A new temple" },
+]

@@ -1,0 +1,238 @@
+# The Tunnel. Written with tools/chapter_writer.py; checked by `witness check`.
+id = "45-the-tunnel"
+number = 45
+title = "The Tunnel"
+witness = "A child in the tunnel crew"
+passages = ["2 Kings 18:13", "2 Kings 18:17", "2 Kings 18:26-28", "2 Kings 18:36", "2 Kings 19:14-15", "2 Kings 19:19", "2 Kings 19:35-36", "2 Kings 20:20", "2 Chronicles 32:2-4", "2 Chronicles 32:30"]
+translation = "KJV"
+notes = [
+  "In 1880 an inscription was found carved inside this tunnel, under Jerusalem. It tells how two crews dug toward each other from either end, heard each other's voices through the rock, and met.",
+]
+words = [
+  { hebrew = "יְהוּדִית", translit = "Yehudit", meaning = "in the Jews' language; the Hebrew of Judah", ref = "2 Kings 18:26" },
+  { hebrew = "בְּרֵכָה", translit = "berekhah", meaning = "a pool", ref = "2 Kings 20:20" },
+  { hebrew = "תְּעָלָה", translit = "te'alah", meaning = "a conduit; a water channel", ref = "2 Kings 20:20" },
+]
+
+[[scenes]]
+id = "tu-dig"
+title = "Stop the fountains"
+intro = [
+  { id = "tu-you", layer = "daily_life", text = "You are a child of Jerusalem. The Assyrians have taken the fenced cities of Judah one by one, and the city is getting ready." },
+]
+tasks = [
+  { id = "t-tu-rubble", verb = "carry rubble", lines = [{ id = "t-tu-rubble-l", layer = "daily_life", text = "You carry a basket of broken rock out of the tunnel and tip it on the heap." }] },
+  { id = "t-tu-lamp", verb = "hold the lamp", lines = [{ id = "t-tu-lamp-l", layer = "daily_life", text = "You hold the clay lamp up for the diggers, inside the rock." }] },
+]
+event = [
+  { id = "tu-18-13", layer = "scripture", ref = "2 Kings 18:13", text = "Now in the fourteenth year of king Hezekiah did Sennacherib king of Assyria come up against all the fenced cities of Judah, and took them." },
+  { id = "tu-c32-2", layer = "retelling", ref = "2 Chronicles 32:2-3", text = "When Hezekiah saw that Sennacherib was come and purposed to fight against Jerusalem, he took counsel with his princes and his mighty men to stop the waters of the fountains which were without the city." },
+  { id = "tu-c32-4", layer = "scripture", ref = "2 Chronicles 32:4", text = "So there was gathered much people together, who stopped all the fountains, and the brook that ran through the midst of the land, saying, Why should the kings of Assyria come, and find much water?" },
+  { id = "tu-voices", layer = "daily_life", text = "Deep in the rock you hear knocking that is not your crew's. You put your ear to the stone. Voices. Then a pick breaks through, and light comes from the other side." },
+  { id = "tu-c32-30", layer = "scripture", ref = "2 Chronicles 32:30", text = "This same Hezekiah also stopped the upper watercourse of Gihon, and brought it straight down to the west side of the city of David. And Hezekiah prospered in all his works." },
+]
+marks = [
+  { id = "m-tu-18-13", label = "Sennacherib came up against all the fenced cities", line = "tu-18-13" },
+  { id = "m-tu-c32-4", label = "Find much water", line = "tu-c32-4" },
+  { id = "m-tu-c32-30", label = "Brought it straight down to the west side", line = "tu-c32-30" },
+]
+
+[[scenes.beats]]
+id = "tu-taken"
+when = "watch"
+hint = "Listen to the men at the spring."
+lines = ["tu-18-13", "tu-c32-2"]
+
+[[scenes.beats]]
+id = "tu-stop"
+when = "ask"
+lines = ["tu-c32-4"]
+ask = { prompt = "Why did they stop the fountains outside the city?", options = [
+  { text = "Why should the kings of Assyria come, and find much water?", correct = true, line = "tu-c32-4" },
+  { text = "To make a lake" },
+  { text = "Because the water was bitter" },
+] }
+
+[[scenes.beats]]
+id = "tu-meet"
+when = "near tunnel"
+hint = "Go into the tunnel with the lamp."
+lines = ["tu-voices", "tu-c32-30"]
+
+[[scenes]]
+id = "tu-wall"
+title = "On the wall"
+intro = [
+  { id = "tu-army", layer = "daily_life", text = "The Assyrian host is camped all around. A great officer rides up to the conduit of the upper pool and calls up to the wall." },
+]
+tasks = [
+  { id = "t-tu-water", verb = "bring water", lines = [{ id = "t-tu-water-l", layer = "daily_life", text = "You carry water along the wall to the men keeping watch." }] },
+]
+event = [
+  { id = "tu-18-17", layer = "retelling", ref = "2 Kings 18:17", text = "The king of Assyria sent Tartan and Rabsaris and Rabshakeh from Lachish to king Hezekiah with a great host against Jerusalem, and they stood by the conduit of the upper pool." },
+  { id = "tu-18-26", layer = "retelling", ref = "2 Kings 18:26", text = "Hezekiah's men said unto Rabshakeh, speak, I pray thee, to thy servants in the Syrian language, for we understand it, and talk not with us in the Jews' language in the ears of the people that are on the wall." },
+  { id = "tu-18-27", layer = "retelling", ref = "2 Kings 18:27", text = "Rabshakeh said his master had sent him to speak to the men that sat on the wall too, who would suffer the worst of the siege with them." },
+  { id = "tu-18-28", layer = "retelling", ref = "2 Kings 18:28", text = "Then Rabshakeh stood and cried with a loud voice in the Jews' language, and said, hear the word of the great king, the king of Assyria." },
+  { id = "tu-18-36", layer = "scripture", ref = "2 Kings 18:36", text = "But the people held their peace, and answered him not a word: for the king’s commandment was, saying, Answer him not." },
+]
+marks = [
+  { id = "m-tu-18-17", label = "By the conduit of the upper pool", line = "tu-18-17" },
+  { id = "m-tu-18-26", label = "Talk not with us in the Jews' language", line = "tu-18-26" },
+  { id = "m-tu-18-36", label = "The people held their peace", line = "tu-18-36" },
+]
+
+[[scenes.beats]]
+id = "tu-come"
+when = "near wall"
+hint = "Carry water up onto the wall."
+lines = ["tu-18-17"]
+
+[[scenes.beats]]
+id = "tu-language"
+when = "watch"
+hint = "Listen from the wall."
+lines = ["tu-18-26", "tu-18-27", "tu-18-28"]
+
+[[scenes.beats]]
+id = "tu-silent"
+when = "ask"
+lines = ["tu-18-36"]
+ask = { prompt = "What did the people on the wall answer?", options = [
+  { text = "Not a word, for the king said, answer him not", correct = true, line = "tu-18-36" },
+  { text = "They shouted back" },
+  { text = "They opened the gate" },
+] }
+
+[[scenes]]
+id = "tu-night"
+title = "The night"
+intro = [
+  { id = "tu-letter", layer = "daily_life", text = "A letter comes from the king of Assyria. Hezekiah takes it up into the house of the LORD." },
+]
+event = [
+  { id = "tu-19-14", layer = "retelling", ref = "2 Kings 19:14", text = "Hezekiah received the letter of the hand of the messengers and read it, and went up into the house of the LORD and spread it before the LORD." },
+  { id = "tu-19-15", layer = "retelling", ref = "2 Kings 19:15", text = "Hezekiah prayed before the LORD and said, O LORD God of Israel, which dwellest between the cherubims, thou art the God, even thou alone, of all the kingdoms of the earth; thou hast made heaven and earth." },
+  { id = "tu-19-19", layer = "scripture", ref = "2 Kings 19:19", text = "Now therefore, O LORD our God, I beseech thee, save thou us out of his hand, that all the kingdoms of the earth may know that thou art the LORD God, even thou only." },
+  { id = "tu-dark", layer = "daily_life", text = "That night the Assyrian camp is noisy with fires and shouting. Then, sometime before dawn, it goes quiet." },
+  { id = "tu-19-35", layer = "scripture", ref = "2 Kings 19:35", text = "And it came to pass that night, that the angel of the LORD went out, and smote in the camp of the Assyrians an hundred fourscore and five thousand: and when they arose early in the morning, behold, they were all dead corpses." },
+  { id = "tu-19-36", layer = "retelling", ref = "2 Kings 19:36", text = "So Sennacherib king of Assyria departed, and went and returned, and dwelt at Nineveh." },
+]
+marks = [
+  { id = "m-tu-19-14", label = "Spread it before the LORD", line = "tu-19-14" },
+  { id = "m-tu-19-19", label = "Thou art the LORD God, even thou only", line = "tu-19-19" },
+  { id = "m-tu-19-35", label = "When they arose early in the morning", line = "tu-19-35" },
+]
+
+[[scenes.beats]]
+id = "tu-spread"
+when = "near temple"
+hint = "Follow the king's servants toward the house of the LORD."
+lines = ["tu-19-14", "tu-19-15"]
+
+[[scenes.beats]]
+id = "tu-thou"
+when = "watch"
+hint = "Listen to the king's prayer."
+lines = ["tu-19-19"]
+
+[[scenes.beats]]
+id = "tu-quiet"
+when = "rest"
+hint = "Keep watch on the wall through the night."
+lines = ["tu-dark", "tu-19-35"]
+
+[[scenes.beats]]
+id = "tu-gone"
+when = "ask"
+lines = ["tu-19-36"]
+ask = { prompt = "What did Sennacherib do?", options = [
+  { text = "Departed, and returned to Nineveh", correct = true, line = "tu-19-36" },
+  { text = "Took the city" },
+  { text = "Made a treaty and stayed" },
+] }
+
+[[scenes]]
+id = "tu-pool"
+title = "The pool"
+intro = [
+  { id = "tu-after", layer = "daily_life", text = "Years later. You bring your own children to the pool inside the walls and show them where the water comes out of the rock." },
+]
+tasks = [
+  { id = "t-tu-fill", verb = "fill jar", lines = [{ id = "t-tu-fill-l", layer = "daily_life", text = "You fill a jar at the pool. The water is cold from the rock." }] },
+]
+event = [
+  { id = "tu-20-20", layer = "scripture", ref = "2 Kings 20:20", text = "And the rest of the acts of Hezekiah, and all his might, and how he made a pool, and a conduit, and brought water into the city, are they not written in the book of the chronicles of the kings of Judah?" },
+]
+marks = [
+  { id = "m-tu-20-20", label = "He made a pool, and a conduit", line = "tu-20-20" },
+]
+
+[[scenes.beats]]
+id = "tu-made"
+when = "near pool"
+hint = "Walk to the pool."
+lines = ["tu-20-20"]
+
+[retell]
+teller = "The old tunneler"
+listener = "A child at the pool"
+intro = [
+  { id = "rt-tu", layer = "daily_life", text = "At the pool, the old tunneler tells it to a child, and the child tells it back." },
+]
+
+[[retell.cards]]
+id = "c-tu-why"
+kind = "pick"
+prompt = "Why did Hezekiah stop the fountains outside the city?"
+hint = "Think of the enemy's thirst."
+options = [
+  { text = "So the kings of Assyria would not find much water", correct = true, line = "tu-c32-4" },
+  { text = "To flood the valley" },
+  { text = "To build a bath" },
+]
+
+[[retell.cards]]
+id = "c-tu-answer"
+kind = "pick"
+prompt = "What did the people on the wall say to Rabshakeh?"
+hint = "The king commanded it."
+options = [
+  { text = "Nothing; they held their peace", correct = true, line = "tu-18-36" },
+  { text = "We surrender" },
+  { text = "Go home" },
+]
+
+[[retell.cards]]
+id = "c-tu-order"
+kind = "order"
+prompt = "Put these in order."
+hint = "From the fenced cities to the pool."
+items = [
+  { text = "Sennacherib takes the fenced cities", line = "tu-18-13" },
+  { text = "The fountains are stopped", line = "tu-c32-4" },
+  { text = "Rabshakeh calls up to the wall", line = "tu-18-28" },
+  { text = "Hezekiah spreads the letter before the LORD", line = "tu-19-14" },
+  { text = "Sennacherib returns to Nineveh", line = "tu-19-36" },
+]
+
+[[retell.cards]]
+id = "c-tu-prayer"
+kind = "pick"
+prompt = "What did Hezekiah ask in his prayer?"
+hint = "That all the kingdoms may know."
+options = [
+  { text = "Save us, that all the kingdoms may know thou art the LORD God", correct = true, line = "tu-19-19" },
+  { text = "Give us gold to pay them" },
+  { text = "Let us flee to Egypt" },
+]
+
+[[retell.cards]]
+id = "c-tu-water"
+kind = "pick"
+prompt = "Where did the conduit bring the water?"
+hint = "Inside the walls."
+options = [
+  { text = "Into the city", correct = true, line = "tu-20-20" },
+  { text = "To the king's garden only" },
+  { text = "Out to the Assyrian camp" },
+]

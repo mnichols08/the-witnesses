@@ -1,0 +1,298 @@
+# The Call. Written with tools/chapter_writer.py; checked by `witness check`.
+id = "05-the-call"
+number = 5
+title = "The Call"
+witness = "A servant child in Abram's camp"
+passages = ["Genesis 12:1-20", "Genesis 13:1-18", "Genesis 15:1-6"]
+translation = "KJV"
+words = [
+  { hebrew = "לֶךְ־לְךָ", translit = "lekh-lekha", meaning = "go forth; word for word, go for yourself", ref = "Genesis 12:1" },
+  { hebrew = "מִזְבֵּחַ", translit = "mizbeach", meaning = "altar", ref = "Genesis 12:7" },
+  { hebrew = "כּוֹכָבִים", translit = "kokhavim", meaning = "stars", ref = "Genesis 15:5" },
+]
+
+[[scenes]]
+id = "cl-haran"
+title = "Haran"
+intro = [
+  { id = "cl-wake", layer = "daily_life", text = "You are a servant child in a household at Haran. You carry water, mind the goats, and sleep near the tents." },
+  { id = "cl-master", layer = "daily_life", text = "Your master is Abram. His wife is Sarai, and his brother's son Lot lives with them." },
+]
+tasks = [
+  { id = "t-cl-water", verb = "fetch water", lines = [{ id = "t-cl-water-l", layer = "daily_life", text = "You fill a skin at the well and carry it back on your shoulder." }] },
+  { id = "t-cl-goats", verb = "mind goats", lines = [{ id = "t-cl-goats-l", layer = "daily_life", text = "You count the goats twice. One has wandered to the wall." }] },
+]
+event = [
+  { id = "cl-alone", layer = "daily_life", text = "One morning Abram stands alone outside the tents. The wind moves the cloth, and he does not move." },
+  { id = "cl-12-1", layer = "scripture", ref = "Genesis 12:1", text = "Now the LORD had said unto Abram, Get thee out of thy country, and from thy kindred, and from thy father’s house, unto a land that I will shew thee:" },
+  { id = "cl-12-2", layer = "retelling", ref = "Genesis 12:2-3", text = "The LORD said he would make of Abram a great nation and bless him and make his name great, and that in him all families of the earth would be blessed." },
+  { id = "cl-12-4", layer = "scripture", ref = "Genesis 12:4", text = "So Abram departed, as the LORD had spoken unto him; and Lot went with him: and Abram was seventy and five years old when he departed out of Haran." },
+  { id = "cl-pack", layer = "daily_life", text = "Tents come down. You help tie bundles onto the donkeys until your fingers ache." },
+  { id = "cl-12-5", layer = "scripture", ref = "Genesis 12:5", text = "And Abram took Sarai his wife, and Lot his brother’s son, and all their substance that they had gathered, and the souls that they had gotten in Haran; and they went forth to go into the land of Canaan; and into the land of Canaan they came." },
+]
+marks = [
+  { id = "m-cl-12-1", label = "Get thee out of thy country", line = "cl-12-1" },
+  { id = "m-cl-12-2", label = "In thee all families of the earth blessed", line = "cl-12-2" },
+  { id = "m-cl-12-4", label = "Seventy and five years old", line = "cl-12-4" },
+  { id = "m-cl-12-5", label = "The souls gotten in Haran", line = "cl-12-5" },
+]
+
+[[scenes.beats]]
+id = "cl-call"
+when = "watch"
+hint = "Watch Abram outside the tents."
+lines = ["cl-alone", "cl-12-1", "cl-12-2"]
+
+[[scenes.beats]]
+id = "cl-age"
+when = "ask"
+lines = ["cl-12-4"]
+ask = { prompt = "How old is Abram when he leaves Haran?", options = [
+  { text = "Seventy and five years old", correct = true, line = "cl-12-4" },
+  { text = "Twenty years old" },
+  { text = "A hundred years old" },
+] }
+
+[[scenes.beats]]
+id = "cl-load"
+when = "near donkeys"
+hint = "Help load the donkeys."
+lines = ["cl-pack", "cl-12-5"]
+
+[[scenes]]
+id = "cl-road"
+title = "The road south"
+intro = [
+  { id = "cl-walk", layer = "daily_life", text = "Day after day you walk. The hills of Canaan are stony, with oaks in the valleys." },
+]
+tasks = [
+  { id = "t-cl-tent", verb = "pitch tent", lines = [{ id = "t-cl-tent-l", layer = "daily_life", text = "You hold a pole straight while a man drives the peg." }] },
+]
+event = [
+  { id = "cl-12-6", layer = "scripture", ref = "Genesis 12:6", text = "And Abram passed through the land unto the place of Sichem, unto the plain of Moreh. And the Canaanite was then in the land." },
+  { id = "cl-12-7", layer = "scripture", ref = "Genesis 12:7", text = "And the LORD appeared unto Abram, and said, Unto thy seed will I give this land: and there builded he an altar unto the LORD, who appeared unto him." },
+  { id = "cl-stones", layer = "daily_life", text = "You carry stones for the altar. Abram sets them one on another." },
+  { id = "cl-12-8", layer = "retelling", ref = "Genesis 12:8-9", text = "He moved on to a mountain east of Bethel, with Hai to the east, pitched his tent and built another altar there, and called upon the name of the LORD. Then he went on, still going toward the south." },
+  { id = "cl-12-10", layer = "scripture", ref = "Genesis 12:10", text = "And there was a famine in the land: and Abram went down into Egypt to sojourn there; for the famine was grievous in the land." },
+  { id = "cl-12-11", layer = "retelling", ref = "Genesis 12:11-16", text = "Near Egypt, Abram asked Sarai to say she was his sister, for he feared the Egyptians would kill him because she was fair. The princes of Pharaoh praised her, and she was taken into Pharaoh's house, and Abram was given sheep, oxen, asses, servants and camels." },
+  { id = "cl-12-17", layer = "retelling", ref = "Genesis 12:17-20", text = "The LORD plagued Pharaoh and his house with great plagues because of Sarai. Pharaoh called Abram and asked why he had not said she was his wife, gave her back, and sent him away with all that he had." },
+]
+marks = [
+  { id = "m-cl-12-6", label = "The plain of Moreh", line = "cl-12-6" },
+  { id = "m-cl-12-7", label = "Unto thy seed will I give this land", line = "cl-12-7" },
+  { id = "m-cl-12-10", label = "A grievous famine", line = "cl-12-10" },
+  { id = "m-cl-12-17", label = "Great plagues on Pharaoh's house", line = "cl-12-17" },
+]
+
+[[scenes.beats]]
+id = "cl-moreh"
+when = "near oak"
+hint = "Walk to the oak at Moreh."
+lines = ["cl-12-6", "cl-12-7"]
+
+[[scenes.beats]]
+id = "cl-altar"
+when = "near altar"
+hint = "Carry stones to the altar."
+lines = ["cl-stones"]
+
+[[scenes.beats]]
+id = "cl-bethel"
+when = "near bethel"
+hint = "Walk on toward Bethel."
+lines = ["cl-12-8"]
+
+[[scenes.beats]]
+id = "cl-famine"
+when = "watch"
+hint = "Watch the land."
+lines = ["cl-12-10"]
+
+[[scenes.beats]]
+id = "cl-egypt"
+when = "ask"
+lines = ["cl-12-11", "cl-12-17"]
+ask = { prompt = "There is famine in the land. Where does Abram go?", options = [
+  { text = "Down into Egypt", correct = true, line = "cl-12-10" },
+  { text = "Back to Haran" },
+  { text = "Over the sea" },
+] }
+
+[[scenes]]
+id = "cl-parting"
+title = "Room for two"
+intro = [
+  { id = "cl-back", layer = "daily_life", text = "The household comes back up out of Egypt with more flocks than you can count. You count anyway." },
+]
+tasks = [
+  { id = "t-cl-shear", verb = "tend sheep", lines = [{ id = "t-cl-shear-l", layer = "daily_life", text = "You lead three ewes to a patch of grass no one else has found." }] },
+  { id = "t-cl-count", verb = "count", lines = [{ id = "t-cl-count-l", layer = "daily_life", text = "You count Lot's flocks and lose your place at forty." }] },
+]
+event = [
+  { id = "cl-13-1", layer = "retelling", ref = "Genesis 13:1-4", text = "Abram went up out of Egypt into the south, very rich in cattle, in silver and in gold, and came back to Bethel, to the place where he had built the altar at the first, and called on the name of the LORD." },
+  { id = "cl-13-5", layer = "retelling", ref = "Genesis 13:5-6", text = "Lot also had flocks and herds and tents, and the land could not bear them both, for their substance was great." },
+  { id = "cl-13-7", layer = "scripture", ref = "Genesis 13:7", text = "And there was a strife between the herdmen of Abram’s cattle and the herdmen of Lot’s cattle: and the Canaanite and the Perizzite dwelled then in the land." },
+  { id = "cl-13-8", layer = "scripture", ref = "Genesis 13:8", text = "And Abram said unto Lot, Let there be no strife, I pray thee, between me and thee, and between my herdmen and thy herdmen; for we be brethren." },
+  { id = "cl-13-9", layer = "scripture", ref = "Genesis 13:9", text = "Is not the whole land before thee? separate thyself, I pray thee, from me: if thou wilt take the left hand, then I will go to the right; or if thou depart to the right hand, then I will go to the left." },
+  { id = "cl-13-10", layer = "retelling", ref = "Genesis 13:10-11", text = "Lot lifted up his eyes and saw that all the plain of Jordan was well watered everywhere, like the garden of the LORD. He chose all the plain of Jordan and journeyed east, and they separated from each other." },
+  { id = "cl-13-12", layer = "retelling", ref = "Genesis 13:12-13", text = "Abram dwelled in the land of Canaan, and Lot in the cities of the plain, and pitched his tent toward Sodom. The men of Sodom were wicked and sinners before the LORD exceedingly." },
+  { id = "cl-13-14", layer = "retelling", ref = "Genesis 13:14-15", text = "After Lot had gone, the LORD told Abram to lift up his eyes and look north and south and east and west, for all the land he saw would be given to him and to his seed for ever." },
+  { id = "cl-13-16", layer = "scripture", ref = "Genesis 13:16", text = "And I will make thy seed as the dust of the earth: so that if a man can number the dust of the earth, then shall thy seed also be numbered." },
+  { id = "cl-13-17", layer = "scripture", ref = "Genesis 13:17", text = "Arise, walk through the land in the length of it and in the breadth of it; for I will give it unto thee." },
+  { id = "cl-13-18", layer = "scripture", ref = "Genesis 13:18", text = "Then Abram removed his tent, and came and dwelt in the plain of Mamre, which is in Hebron, and built there an altar unto the LORD." },
+]
+marks = [
+  { id = "m-cl-13-7", label = "Strife between the herdmen", line = "cl-13-7" },
+  { id = "m-cl-13-8", label = "Let there be no strife, for we be brethren", line = "cl-13-8" },
+  { id = "m-cl-13-10", label = "Well watered everywhere", line = "cl-13-10" },
+  { id = "m-cl-13-16", label = "Thy seed as the dust of the earth", line = "cl-13-16" },
+  { id = "m-cl-13-18", label = "The plain of Mamre, in Hebron", line = "cl-13-18" },
+]
+
+[[scenes.beats]]
+id = "cl-return"
+when = "watch"
+hint = "Watch the herds at Bethel."
+lines = ["cl-13-1", "cl-13-5"]
+
+[[scenes.beats]]
+id = "cl-strife"
+when = "near herdmen"
+hint = "Go to the herdsmen at the water."
+lines = ["cl-13-7"]
+
+[[scenes.beats]]
+id = "cl-offer"
+when = "watch"
+hint = "Watch Abram and Lot."
+lines = ["cl-13-8", "cl-13-9"]
+
+[[scenes.beats]]
+id = "cl-choice"
+when = "ask"
+lines = ["cl-13-10", "cl-13-12"]
+ask = { prompt = "Which land does Lot choose?", options = [
+  { text = "The plain of Jordan, well watered", correct = true, line = "cl-13-10" },
+  { text = "The hills of Bethel" },
+  { text = "The land of Egypt" },
+] }
+
+[[scenes.beats]]
+id = "cl-look"
+when = "near abram"
+hint = "Stand near Abram on the hill."
+lines = ["cl-13-14", "cl-13-16"]
+
+[[scenes.beats]]
+id = "cl-mamre"
+when = "near mamre"
+hint = "Walk with the household to Mamre."
+lines = ["cl-13-17", "cl-13-18"]
+
+[[scenes]]
+id = "cl-stars"
+title = "The night of the stars"
+intro = [
+  { id = "cl-night", layer = "daily_life", text = "The fires are low at Mamre. You cannot sleep, so you sit at the edge of the tents and look up." },
+]
+tasks = [
+  { id = "t-cl-fire", verb = "tend fire", lines = [{ id = "t-cl-fire-l", layer = "daily_life", text = "You add a stick to the fire and watch the sparks climb." }] },
+]
+event = [
+  { id = "cl-15-1", layer = "scripture", ref = "Genesis 15:1", text = "After these things the word of the LORD came unto Abram in a vision, saying, Fear not, Abram: I am thy shield, and thy exceeding great reward." },
+  { id = "cl-15-2", layer = "retelling", ref = "Genesis 15:2-4", text = "Abram said he went childless, and that a servant born in his house, Eliezer of Damascus, would be his heir. The word of the LORD came to him that this man would not be his heir, but one who would come out of his own body." },
+  { id = "cl-out", layer = "daily_life", text = "Abram walks out past the tents into the open. You follow at a distance, quiet." },
+  { id = "cl-15-5", layer = "scripture", ref = "Genesis 15:5", text = "And he brought him forth abroad, and said, Look now toward heaven, and tell the stars, if thou be able to number them: and he said unto him, So shall thy seed be." },
+  { id = "cl-15-6", layer = "scripture", ref = "Genesis 15:6", text = "And he believed in the LORD; and he counted it to him for righteousness." },
+]
+marks = [
+  { id = "m-cl-15-1", label = "I am thy shield", line = "cl-15-1" },
+  { id = "m-cl-15-5", label = "Tell the stars, if thou be able", line = "cl-15-5" },
+  { id = "m-cl-15-6", label = "Counted it to him for righteousness", line = "cl-15-6" },
+]
+
+[[scenes.beats]]
+id = "cl-vision"
+when = "rest"
+hint = "Rest by the fire."
+lines = ["cl-15-1", "cl-15-2"]
+
+[[scenes.beats]]
+id = "cl-follow"
+when = "near abram"
+hint = "Follow Abram out under the sky."
+lines = ["cl-out"]
+
+[[scenes.beats]]
+id = "cl-count"
+when = "ask"
+lines = ["cl-15-5", "cl-15-6"]
+ask = { prompt = "What is Abram told to count?", options = [
+  { text = "The stars", correct = true, line = "cl-15-5" },
+  { text = "The sheep" },
+  { text = "The sand of the sea" },
+] }
+
+[retell]
+teller = "The old servant"
+listener = "A child"
+intro = [
+  { id = "rt-cl", layer = "daily_life", text = "Years later, the servant is old and tells the road to a child at the fire. The child tells it back." },
+]
+
+[[retell.cards]]
+id = "c-cl-order"
+kind = "order"
+prompt = "Put the journey in order."
+hint = "Start in Haran and end under the stars."
+items = [
+  { text = "Abram leaves Haran", line = "cl-12-4" },
+  { text = "An altar at Sichem, by Moreh", line = "cl-12-7" },
+  { text = "Famine, and the trip into Egypt", line = "cl-12-10" },
+  { text = "Lot chooses the plain of Jordan", line = "cl-13-10" },
+  { text = "Abram is told to count the stars", line = "cl-15-5" },
+]
+
+[[retell.cards]]
+id = "c-cl-age"
+kind = "pick"
+prompt = "How old was Abram when he left Haran?"
+hint = "Older than most travelers."
+options = [
+  { text = "Seventy and five", correct = true, line = "cl-12-4" },
+  { text = "Forty" },
+  { text = "Ninety and nine" },
+]
+
+[[retell.cards]]
+id = "c-cl-why"
+kind = "pick"
+prompt = "Why did Abram and Lot part?"
+hint = "Think of the flocks."
+options = [
+  { text = "The land could not bear them both, and their herdmen quarreled", correct = true, line = "cl-13-7" },
+  { text = "Lot wanted to go back to Egypt" },
+  { text = "Abram sent Lot away for a wrong he did" },
+]
+
+[[retell.cards]]
+id = "c-cl-dust"
+kind = "pick"
+prompt = "Abram's seed would be as many as what, on the hill at Bethel?"
+hint = "Something under your feet."
+options = [
+  { text = "The dust of the earth", correct = true, line = "cl-13-16" },
+  { text = "The leaves of the oak" },
+  { text = "The drops of rain" },
+]
+
+[[retell.cards]]
+id = "c-cl-believe"
+kind = "pick"
+prompt = "What happened when Abram believed?"
+hint = "The last line of the night."
+options = [
+  { text = "The LORD counted it to him for righteousness", correct = true, line = "cl-15-6" },
+  { text = "The stars fell" },
+  { text = "He became king of Canaan" },
+]

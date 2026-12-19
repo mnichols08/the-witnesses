@@ -1,0 +1,294 @@
+# The Twins. Written with tools/chapter_writer.py; checked by `witness check`.
+id = "10-the-twins"
+number = 10
+title = "The Twins"
+witness = "A servant in Rebekah's tent"
+passages = ["Genesis 25:19-34", "Genesis 27:1-40"]
+translation = "KJV"
+words = [
+  { hebrew = "אֱדוֹם", translit = "Edom", meaning = "red; a name given to Esau", ref = "Genesis 25:30" },
+  { hebrew = "בְּכֹרָה", translit = "bekhorah", meaning = "birthright, the right of the firstborn", ref = "Genesis 25:31" },
+  { hebrew = "בְּרָכָה", translit = "berakhah", meaning = "blessing", ref = "Genesis 27:35" },
+]
+
+[[scenes]]
+id = "tw-born"
+title = "Two nations"
+intro = [
+  { id = "tw-you", layer = "daily_life", text = "You are a servant girl in Rebekah's tent. You grind grain, stir pots, and know every voice in the camp." },
+]
+tasks = [
+  { id = "t-tw-grind", verb = "grind grain", lines = [{ id = "t-tw-grind-l", layer = "daily_life", text = "You push the stone back and forth until the meal is fine." }] },
+]
+event = [
+  { id = "tw-25-19", layer = "retelling", ref = "Genesis 25:19-20", text = "Isaac was forty years old when he took Rebekah to wife, the daughter of Bethuel the Syrian of Padanaram, the sister of Laban." },
+  { id = "tw-25-21", layer = "scripture", ref = "Genesis 25:21", text = "And Isaac intreated the LORD for his wife, because she was barren: and the LORD was intreated of him, and Rebekah his wife conceived." },
+  { id = "tw-25-22", layer = "retelling", ref = "Genesis 25:22", text = "The children struggled together within her, and she went to enquire of the LORD." },
+  { id = "tw-25-23", layer = "scripture", ref = "Genesis 25:23", text = "And the LORD said unto her, Two nations are in thy womb, and two manner of people shall be separated from thy bowels; and the one people shall be stronger than the other people; and the elder shall serve the younger." },
+  { id = "tw-25-24", layer = "scripture", ref = "Genesis 25:24", text = "And when her days to be delivered were fulfilled, behold, there were twins in her womb." },
+  { id = "tw-25-25", layer = "scripture", ref = "Genesis 25:25", text = "And the first came out red, all over like an hairy garment; and they called his name Esau." },
+  { id = "tw-25-26", layer = "retelling", ref = "Genesis 25:26", text = "After that his brother came out, and his hand took hold on Esau's heel, and his name was called Jacob. Isaac was threescore years old when she bare them." },
+  { id = "tw-25-27", layer = "scripture", ref = "Genesis 25:27", text = "And the boys grew: and Esau was a cunning hunter, a man of the field; and Jacob was a plain man, dwelling in tents." },
+  { id = "tw-25-28", layer = "scripture", ref = "Genesis 25:28", text = "And Isaac loved Esau, because he did eat of his venison: but Rebekah loved Jacob." },
+]
+marks = [
+  { id = "m-tw-25-23", label = "The elder shall serve the younger", line = "tw-25-23" },
+  { id = "m-tw-25-25", label = "Red, all over like an hairy garment", line = "tw-25-25" },
+  { id = "m-tw-25-26", label = "His hand took hold on Esau's heel", line = "tw-25-26" },
+  { id = "m-tw-25-28", label = "Isaac loved Esau, Rebekah loved Jacob", line = "tw-25-28" },
+]
+
+[[scenes.beats]]
+id = "tw-pray"
+when = "watch"
+hint = "Watch the tent."
+lines = ["tw-25-19", "tw-25-21", "tw-25-22"]
+
+[[scenes.beats]]
+id = "tw-nations"
+when = "ask"
+lines = ["tw-25-23"]
+ask = { prompt = "Rebekah is told there are two of something in her womb. Two what?", options = [
+  { text = "Two nations", correct = true, line = "tw-25-23" },
+  { text = "Two kings" },
+  { text = "Two tribes of shepherds" },
+] }
+
+[[scenes.beats]]
+id = "tw-birth"
+when = "near tent"
+hint = "Go to Rebekah's tent."
+lines = ["tw-25-24", "tw-25-25", "tw-25-26"]
+
+[[scenes.beats]]
+id = "tw-grown"
+when = "watch"
+hint = "Watch the brothers grow."
+lines = ["tw-25-27", "tw-25-28"]
+
+[[scenes]]
+id = "tw-stew"
+title = "Red pottage"
+intro = [
+  { id = "tw-pot", layer = "daily_life", text = "Jacob has a pot of lentils on the fire. You keep the fire under it low, the way he likes." },
+]
+tasks = [
+  { id = "t-tw-stir", verb = "stir", lines = [{ id = "t-tw-stir-l", layer = "daily_life", text = "You stir the pot so it will not catch. It smells of lentils and smoke." }] },
+]
+event = [
+  { id = "tw-25-29", layer = "scripture", ref = "Genesis 25:29", text = "And Jacob sod pottage: and Esau came from the field, and he was faint:" },
+  { id = "tw-25-30", layer = "retelling", ref = "Genesis 25:30", text = "Esau said to Jacob, feed me with that same red pottage, for I am faint. Therefore was his name called Edom." },
+  { id = "tw-25-31", layer = "scripture", ref = "Genesis 25:31", text = "And Jacob said, Sell me this day thy birthright." },
+  { id = "tw-25-32", layer = "scripture", ref = "Genesis 25:32", text = "And Esau said, Behold, I am at the point to die: and what profit shall this birthright do to me?" },
+  { id = "tw-25-33", layer = "retelling", ref = "Genesis 25:33", text = "Jacob said, swear to me this day. And he sware unto him, and sold his birthright unto Jacob." },
+  { id = "tw-25-34", layer = "scripture", ref = "Genesis 25:34", text = "Then Jacob gave Esau bread and pottage of lentiles; and he did eat and drink, and rose up, and went his way: thus Esau despised his birthright." },
+]
+marks = [
+  { id = "m-tw-25-29", label = "Esau came from the field, and he was faint", line = "tw-25-29" },
+  { id = "m-tw-25-31", label = "Sell me this day thy birthright", line = "tw-25-31" },
+  { id = "m-tw-25-34", label = "Thus Esau despised his birthright", line = "tw-25-34" },
+]
+
+[[scenes.beats]]
+id = "tw-faint"
+when = "near esau"
+hint = "Go to Esau, back from the field."
+lines = ["tw-25-29", "tw-25-30"]
+
+[[scenes.beats]]
+id = "tw-price"
+when = "ask"
+lines = ["tw-25-31", "tw-25-32", "tw-25-33"]
+ask = { prompt = "What does Jacob ask for in exchange for the stew?", options = [
+  { text = "Esau's birthright", correct = true, line = "tw-25-31" },
+  { text = "Esau's bow" },
+  { text = "A flock of goats" },
+] }
+
+[[scenes.beats]]
+id = "tw-ate"
+when = "watch"
+hint = "Watch Esau eat."
+lines = ["tw-25-34"]
+
+[[scenes]]
+id = "tw-blessing"
+title = "The voice and the hands"
+intro = [
+  { id = "tw-years", layer = "daily_life", text = "Years pass. Isaac is old and almost blind, and keeps to his tent." },
+]
+tasks = [
+  { id = "t-tw-cook", verb = "cook", lines = [{ id = "t-tw-cook-l", layer = "daily_life", text = "You turn the meat on the fire and add salt the way Rebekah shows you." }] },
+]
+event = [
+  { id = "tw-27-1", layer = "scripture", ref = "Genesis 27:1", text = "And it came to pass, that when Isaac was old, and his eyes were dim, so that he could not see, he called Esau his eldest son, and said unto him, My son: and he said unto him, Behold, here am I." },
+  { id = "tw-27-2", layer = "retelling", ref = "Genesis 27:2-4", text = "Isaac said he did not know the day of his death, and asked Esau to take his bow, hunt venison, and make him savoury meat such as he loved, that his soul might bless him before he died." },
+  { id = "tw-27-5", layer = "retelling", ref = "Genesis 27:5-10", text = "Rebekah heard, and while Esau was gone hunting she told Jacob to fetch two good kids of the goats, that she would make savoury meat such as his father loved, and Jacob would bring it to his father to be blessed." },
+  { id = "tw-27-11", layer = "retelling", ref = "Genesis 27:11-13", text = "Jacob said Esau was a hairy man and he was smooth, and his father might feel him and he would bring a curse and not a blessing. His mother said, upon me be thy curse, my son, only obey my voice." },
+  { id = "tw-kids", layer = "daily_life", text = "You help skin the kids and keep the fire high for Rebekah's pot." },
+  { id = "tw-27-14", layer = "retelling", ref = "Genesis 27:14-17", text = "Rebekah made savoury meat, put Esau's goodly raiment on Jacob, put the skins of the kids on his hands and the smooth of his neck, and gave him the meat and bread." },
+  { id = "tw-27-18", layer = "retelling", ref = "Genesis 27:18-21", text = "Jacob went in to his father and said he was Esau his firstborn. Isaac asked how he had found it so quickly, and Jacob said the LORD his God brought it to him. Isaac asked him to come near, that he might feel him." },
+  { id = "tw-27-22", layer = "scripture", ref = "Genesis 27:22", text = "And Jacob went near unto Isaac his father; and he felt him, and said, The voice is Jacob’s voice, but the hands are the hands of Esau." },
+  { id = "tw-27-23", layer = "retelling", ref = "Genesis 27:23-27", text = "He did not discern him, because his hands were hairy. He ate and drank, and asked his son to come near and kiss him, and smelled his raiment, and blessed him." },
+  { id = "tw-27-28", layer = "scripture", ref = "Genesis 27:28", text = "Therefore God give thee of the dew of heaven, and the fatness of the earth, and plenty of corn and wine:" },
+  { id = "tw-27-29", layer = "retelling", ref = "Genesis 27:29", text = "Let people serve thee and nations bow down to thee, be lord over thy brethren, cursed be every one that curseth thee, and blessed be he that blesseth thee." },
+]
+marks = [
+  { id = "m-tw-27-1", label = "His eyes were dim, so that he could not see", line = "tw-27-1" },
+  { id = "m-tw-27-14", label = "The skins of the kids of the goats", line = "tw-27-14" },
+  { id = "m-tw-27-22", label = "The voice is Jacob's voice", line = "tw-27-22" },
+  { id = "m-tw-27-28", label = "The dew of heaven, and the fatness of the earth", line = "tw-27-28" },
+]
+
+[[scenes.beats]]
+id = "tw-old"
+when = "watch"
+hint = "Watch Isaac's tent."
+lines = ["tw-27-1", "tw-27-2"]
+
+[[scenes.beats]]
+id = "tw-plan"
+when = "near rebekah"
+hint = "Go to Rebekah."
+lines = ["tw-27-5", "tw-27-11"]
+
+[[scenes.beats]]
+id = "tw-prepare"
+when = "near fire"
+hint = "Help at the fire."
+lines = ["tw-kids", "tw-27-14"]
+
+[[scenes.beats]]
+id = "tw-go-in"
+when = "watch"
+hint = "Watch the tent door."
+lines = ["tw-27-18"]
+
+[[scenes.beats]]
+id = "tw-voice"
+when = "ask"
+lines = ["tw-27-22"]
+ask = { prompt = "Isaac feels his son's hands. What does he say?", options = [
+  { text = "The voice is Jacob's voice, but the hands are the hands of Esau", correct = true, line = "tw-27-22" },
+  { text = "These are the hands of my firstborn" },
+  { text = "Your voice has changed" },
+] }
+
+[[scenes.beats]]
+id = "tw-blessed"
+when = "watch"
+hint = "Listen at the tent."
+lines = ["tw-27-23", "tw-27-28", "tw-27-29"]
+
+[[scenes]]
+id = "tw-esau"
+title = "Esau comes in"
+intro = [
+  { id = "tw-hunter", layer = "daily_life", text = "Late in the day, Esau comes back with venison over his shoulder, smiling." },
+]
+event = [
+  { id = "tw-27-30", layer = "retelling", ref = "Genesis 27:30-33", text = "As soon as Jacob had gone out, Esau came in from hunting and brought savoury meat to his father. Isaac asked who he was. I am thy son, thy firstborn Esau, he said, and Isaac trembled very exceedingly, and said he had already eaten and blessed another, and yea, he shall be blessed." },
+  { id = "tw-27-34", layer = "scripture", ref = "Genesis 27:34", text = "And when Esau heard the words of his father, he cried with a great and exceeding bitter cry, and said unto his father, Bless me, even me also, O my father." },
+  { id = "tw-27-35", layer = "scripture", ref = "Genesis 27:35", text = "And he said, Thy brother came with subtilty, and hath taken away thy blessing." },
+  { id = "tw-27-36", layer = "retelling", ref = "Genesis 27:36", text = "Esau said, is not he rightly named Jacob, for he hath supplanted me these two times: he took away my birthright, and now he hath taken away my blessing. And he asked, hast thou not reserved a blessing for me?" },
+  { id = "tw-27-37", layer = "retelling", ref = "Genesis 27:37-38", text = "Isaac said he had made Jacob his lord and given him corn and wine, and asked what more he could do. Esau said, hast thou but one blessing, my father? Bless me, even me also. And Esau lifted up his voice and wept." },
+  { id = "tw-27-39", layer = "retelling", ref = "Genesis 27:39-40", text = "Isaac answered that his dwelling would be the fatness of the earth and the dew of heaven from above, that he would live by his sword and serve his brother, and that when he had the dominion he would break his brother's yoke from off his neck." },
+]
+marks = [
+  { id = "m-tw-27-34", label = "A great and exceeding bitter cry", line = "tw-27-34" },
+  { id = "m-tw-27-35", label = "Hath taken away thy blessing", line = "tw-27-35" },
+  { id = "m-tw-27-37", label = "Bless me, even me also", line = "tw-27-37" },
+  { id = "m-tw-27-39", label = "Break his yoke from off thy neck", line = "tw-27-39" },
+]
+
+[[scenes.beats]]
+id = "tw-return"
+when = "near esau"
+hint = "Go to Esau at the tent door."
+lines = ["tw-27-30"]
+
+[[scenes.beats]]
+id = "tw-cry"
+when = "watch"
+hint = "Watch."
+lines = ["tw-27-34", "tw-27-35"]
+
+[[scenes.beats]]
+id = "tw-two"
+when = "ask"
+lines = ["tw-27-36"]
+ask = { prompt = "Esau says Jacob has supplanted him two times. What were they?", options = [
+  { text = "The birthright and the blessing", correct = true, line = "tw-27-36" },
+  { text = "The bow and the field" },
+  { text = "The flocks and the well" },
+] }
+
+[[scenes.beats]]
+id = "tw-weep"
+when = "watch"
+hint = "Stay and listen."
+lines = ["tw-27-37", "tw-27-39"]
+
+[retell]
+teller = "The old servant woman"
+listener = "A child"
+intro = [
+  { id = "rt-tw", layer = "daily_life", text = "The servant woman tells of the two brothers while she grinds. The child tells it back." },
+]
+
+[[retell.cards]]
+id = "c-tw-oracle"
+kind = "pick"
+prompt = "What was Rebekah told about her sons before they were born?"
+hint = "Two nations, and an older and a younger."
+options = [
+  { text = "The elder shall serve the younger", correct = true, line = "tw-25-23" },
+  { text = "The younger shall leave the land" },
+  { text = "They will build one city" },
+]
+
+[[retell.cards]]
+id = "c-tw-trade"
+kind = "pick"
+prompt = "What did Esau give for bread and pottage of lentils?"
+hint = "He despised it."
+options = [
+  { text = "His birthright", correct = true, line = "tw-25-33" },
+  { text = "His bow and quiver" },
+  { text = "Half his flocks" },
+]
+
+[[retell.cards]]
+id = "c-tw-skins"
+kind = "pick"
+prompt = "How did Jacob seem hairy like his brother?"
+hint = "From the two kids."
+options = [
+  { text = "The skins of the kids on his hands and neck", correct = true, line = "tw-27-14" },
+  { text = "He wore Esau's hunting coat only" },
+  { text = "He stayed in the dark" },
+]
+
+[[retell.cards]]
+id = "c-tw-order"
+kind = "order"
+prompt = "Put these in order."
+hint = "Birth first."
+items = [
+  { text = "Jacob is born holding Esau's heel", line = "tw-25-26" },
+  { text = "Esau sells his birthright", line = "tw-25-33" },
+  { text = "Isaac sends Esau to hunt", line = "tw-27-2" },
+  { text = "Jacob is blessed with the dew of heaven", line = "tw-27-28" },
+  { text = "Esau cries with an exceeding bitter cry", line = "tw-27-34" },
+]
+
+[[retell.cards]]
+id = "c-tw-esau"
+kind = "pick"
+prompt = "What was Esau told at the end?"
+hint = "One day he would be free."
+options = [
+  { text = "He would break his brother's yoke from off his neck", correct = true, line = "tw-27-39" },
+  { text = "He would never see his brother again" },
+  { text = "He would rule over Jacob" },
+]

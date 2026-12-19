@@ -1,0 +1,244 @@
+# The Mountain. Written with tools/chapter_writer.py; checked by `witness check`.
+id = "08-the-mountain"
+number = 8
+title = "The Mountain"
+witness = "A young servant left at the foot of the mountain"
+passages = ["Genesis 22:1-19"]
+translation = "KJV"
+notes = [
+  "Jewish tradition calls this the Akedah, the binding of Isaac, and reads it at the new year, Rosh Hashanah, when the ram's horn is blown.",
+  "The Quran tells of the sacrifice in Surah 37, verses 99 to 111, without naming the son, and many Muslim scholars hold that he was Ismail. Eid al-Adha remembers the ram given in his place.",
+]
+words = [
+  { hebrew = "הִנֵּנִי", translit = "hineni", meaning = "here am I", ref = "Genesis 22:1" },
+  { hebrew = "שֶׂה", translit = "seh", meaning = "a lamb, or one of the flock", ref = "Genesis 22:7" },
+  { hebrew = "אַיִל", translit = "ayil", meaning = "ram", ref = "Genesis 22:13" },
+]
+
+[[scenes]]
+id = "mt-road"
+title = "Three days"
+intro = [
+  { id = "mt-who", layer = "daily_life", text = "You are one of two young men in Abraham's household, trusted with the donkey and the wood." },
+]
+tasks = [
+  { id = "t-mt-saddle", verb = "saddle donkey", lines = [{ id = "t-mt-saddle-l", layer = "daily_life", text = "You tighten the strap under the donkey's belly. It sighs and shifts its feet." }] },
+  { id = "t-mt-wood", verb = "cut wood", lines = [{ id = "t-mt-wood-l", layer = "daily_life", text = "You split a branch along its grain. The pieces fall clean." }] },
+]
+event = [
+  { id = "mt-22-1", layer = "scripture", ref = "Genesis 22:1", text = "And it came to pass after these things, that God did tempt Abraham, and said unto him, Abraham: and he said, Behold, here I am." },
+  { id = "mt-22-2", layer = "scripture", ref = "Genesis 22:2", text = "And he said, Take now thy son, thine only son Isaac, whom thou lovest, and get thee into the land of Moriah; and offer him there for a burnt offering upon one of the mountains which I will tell thee of." },
+  { id = "mt-22-3", layer = "scripture", ref = "Genesis 22:3", text = "And Abraham rose up early in the morning, and saddled his ass, and took two of his young men with him, and Isaac his son, and clave the wood for the burnt offering, and rose up, and went unto the place of which God had told him." },
+  { id = "mt-walk", layer = "daily_life", text = "You walk beside the donkey. Isaac walks near his father. No one says much." },
+  { id = "mt-22-4", layer = "scripture", ref = "Genesis 22:4", text = "Then on the third day Abraham lifted up his eyes, and saw the place afar off." },
+]
+marks = [
+  { id = "m-mt-22-1", label = "Here I am", line = "mt-22-1" },
+  { id = "m-mt-22-2", label = "The land of Moriah", line = "mt-22-2" },
+  { id = "m-mt-22-3", label = "He clave the wood", line = "mt-22-3" },
+  { id = "m-mt-22-4", label = "On the third day", line = "mt-22-4" },
+]
+
+[[scenes.beats]]
+id = "mt-tempt"
+when = "watch"
+hint = "Watch Abraham in the early light."
+lines = ["mt-22-1", "mt-22-2"]
+
+[[scenes.beats]]
+id = "mt-early"
+when = "near donkey"
+hint = "Go to the donkey and help load the wood."
+lines = ["mt-22-3"]
+
+[[scenes.beats]]
+id = "mt-days"
+when = "watch"
+hint = "Walk on."
+lines = ["mt-walk"]
+
+[[scenes.beats]]
+id = "mt-third"
+when = "ask"
+lines = ["mt-22-4"]
+ask = { prompt = "On which day does Abraham see the place afar off?", options = [
+  { text = "The third day", correct = true, line = "mt-22-4" },
+  { text = "The seventh day" },
+  { text = "The first evening" },
+] }
+
+[[scenes]]
+id = "mt-foot"
+title = "Abide ye here"
+intro = [
+  { id = "mt-foot-in", layer = "daily_life", text = "The path climbs between rocks. Here at the bottom there is a little shade and a thorn bush." },
+]
+tasks = [
+  { id = "t-mt-fire", verb = "keep fire", lines = [{ id = "t-mt-fire-l", layer = "daily_life", text = "You feed the small fire one twig at a time, to make it last." }] },
+]
+event = [
+  { id = "mt-22-5", layer = "scripture", ref = "Genesis 22:5", text = "And Abraham said unto his young men, Abide ye here with the ass; and I and the lad will go yonder and worship, and come again to you." },
+  { id = "mt-22-6", layer = "scripture", ref = "Genesis 22:6", text = "And Abraham took the wood of the burnt offering, and laid it upon Isaac his son; and he took the fire in his hand, and a knife; and they went both of them together." },
+  { id = "mt-gone", layer = "daily_life", text = "They climb until the rocks hide them. You and the other young man sit with the donkey and wait." },
+  { id = "mt-wait", layer = "daily_life", text = "The sun moves. A hawk turns over the hill. The donkey dozes." },
+]
+marks = [
+  { id = "m-mt-22-5", label = "I and the lad will go yonder", line = "mt-22-5" },
+  { id = "m-mt-22-6", label = "They went both of them together", line = "mt-22-6" },
+]
+
+[[scenes.beats]]
+id = "mt-abide"
+when = "near abraham"
+hint = "Go to Abraham at the foot of the path."
+lines = ["mt-22-5"]
+
+[[scenes.beats]]
+id = "mt-carry"
+when = "ask"
+lines = ["mt-22-6"]
+ask = { prompt = "Who carries the wood up the mountain?", options = [
+  { text = "Isaac", correct = true, line = "mt-22-6" },
+  { text = "The donkey" },
+  { text = "Abraham" },
+] }
+
+[[scenes.beats]]
+id = "mt-climb"
+when = "watch"
+hint = "Watch them climb."
+lines = ["mt-gone"]
+
+[[scenes.beats]]
+id = "mt-rest"
+when = "rest"
+hint = "Wait with the donkey."
+lines = ["mt-wait"]
+
+[[scenes]]
+id = "mt-home"
+title = "Coming down"
+intro = [
+  { id = "mt-down", layer = "daily_life", text = "Two figures come down the path, a father and a son. There is a smell of smoke on them." },
+]
+event = [
+  { id = "mt-told", layer = "daily_life", text = "On the road home, it is told what happened on the mountain. You listen and do not ask." },
+  { id = "mt-22-7", layer = "scripture", ref = "Genesis 22:7", text = "And Isaac spake unto Abraham his father, and said, My father: and he said, Here am I, my son. And he said, Behold the fire and the wood: but where is the lamb for a burnt offering?" },
+  { id = "mt-22-8", layer = "scripture", ref = "Genesis 22:8", text = "And Abraham said, My son, God will provide himself a lamb for a burnt offering: so they went both of them together." },
+  { id = "mt-22-9", layer = "retelling", ref = "Genesis 22:9-10", text = "They came to the place God had told him of. Abraham built an altar there and laid the wood in order, and bound Isaac his son and laid him on the altar upon the wood, and stretched forth his hand and took the knife." },
+  { id = "mt-22-11", layer = "scripture", ref = "Genesis 22:11", text = "And the angel of the LORD called unto him out of heaven, and said, Abraham, Abraham: and he said, Here am I." },
+  { id = "mt-22-12", layer = "scripture", ref = "Genesis 22:12", text = "And he said, Lay not thine hand upon the lad, neither do thou any thing unto him: for now I know that thou fearest God, seeing thou hast not withheld thy son, thine only son from me." },
+  { id = "mt-22-13", layer = "scripture", ref = "Genesis 22:13", text = "And Abraham lifted up his eyes, and looked, and behold behind him a ram caught in a thicket by his horns: and Abraham went and took the ram, and offered him up for a burnt offering in the stead of his son." },
+  { id = "mt-22-14", layer = "scripture", ref = "Genesis 22:14", text = "And Abraham called the name of that place Jehovahjireh: as it is said to this day, In the mount of the LORD it shall be seen." },
+  { id = "mt-22-15", layer = "retelling", ref = "Genesis 22:15-18", text = "The angel of the LORD called to Abraham out of heaven a second time: because he had not withheld his son, his seed would be multiplied as the stars of the heaven and as the sand upon the sea shore, and in his seed all the nations of the earth would be blessed, because he had obeyed the voice of the LORD." },
+  { id = "mt-22-19", layer = "scripture", ref = "Genesis 22:19", text = "So Abraham returned unto his young men, and they rose up and went together to Beersheba; and Abraham dwelt at Beersheba." },
+]
+marks = [
+  { id = "m-mt-22-8", label = "God will provide himself a lamb", line = "mt-22-8" },
+  { id = "m-mt-22-12", label = "Lay not thine hand upon the lad", line = "mt-22-12" },
+  { id = "m-mt-22-13", label = "A ram caught in a thicket", line = "mt-22-13" },
+  { id = "m-mt-22-14", label = "Jehovahjireh", line = "mt-22-14" },
+  { id = "m-mt-22-19", label = "They went together to Beersheba", line = "mt-22-19" },
+]
+
+[[scenes.beats]]
+id = "mt-meet"
+when = "near isaac"
+hint = "Go to meet them at the foot of the path."
+lines = ["mt-told"]
+
+[[scenes.beats]]
+id = "mt-question"
+when = "ask"
+lines = ["mt-22-7", "mt-22-8"]
+ask = { prompt = "On the way up, what did Isaac ask his father?", options = [
+  { text = "Where is the lamb for a burnt offering?", correct = true, line = "mt-22-7" },
+  { text = "How far is the place?" },
+  { text = "Who will carry the fire?" },
+] }
+
+[[scenes.beats]]
+id = "mt-altar"
+when = "watch"
+hint = "Listen as you walk."
+lines = ["mt-22-9", "mt-22-11", "mt-22-12"]
+
+[[scenes.beats]]
+id = "mt-ram"
+when = "ask"
+lines = ["mt-22-13", "mt-22-14"]
+ask = { prompt = "What did Abraham see behind him?", options = [
+  { text = "A ram caught in a thicket by his horns", correct = true, line = "mt-22-13" },
+  { text = "A lamb by the altar" },
+  { text = "A light on the rocks" },
+] }
+
+[[scenes.beats]]
+id = "mt-return"
+when = "near beersheba"
+hint = "Walk home to Beersheba."
+lines = ["mt-22-15", "mt-22-19"]
+
+[retell]
+teller = "The old servant"
+listener = "A child"
+intro = [
+  { id = "rt-mt", layer = "daily_life", text = "The servant who waited with the donkey tells it, years after. The child tells it back." },
+]
+
+[[retell.cards]]
+id = "c-mt-up"
+kind = "pick"
+prompt = "Who went up the mountain?"
+hint = "Two went up, two stayed below."
+options = [
+  { text = "Abraham and Isaac", correct = true, line = "mt-22-6" },
+  { text = "Abraham and the two young men" },
+  { text = "Isaac alone" },
+]
+
+[[retell.cards]]
+id = "c-mt-carried"
+kind = "pick"
+prompt = "What did Abraham carry?"
+hint = "Isaac had the wood."
+options = [
+  { text = "The fire and a knife", correct = true, line = "mt-22-6" },
+  { text = "A lamb" },
+  { text = "Bread and water" },
+]
+
+[[retell.cards]]
+id = "c-mt-ask"
+kind = "pick"
+prompt = "What did Isaac ask?"
+hint = "He saw the fire and the wood."
+options = [
+  { text = "Where is the lamb for a burnt offering?", correct = true, line = "mt-22-7" },
+  { text = "Why did we leave the young men?" },
+  { text = "Is this the place?" },
+]
+
+[[retell.cards]]
+id = "c-mt-found"
+kind = "pick"
+prompt = "What was offered up instead of his son?"
+hint = "Caught in a thicket."
+options = [
+  { text = "A ram", correct = true, line = "mt-22-13" },
+  { text = "A lamb from the flock" },
+  { text = "A dove" },
+]
+
+[[retell.cards]]
+id = "c-mt-order"
+kind = "order"
+prompt = "Put these in order."
+hint = "From the early morning to the road home."
+items = [
+  { text = "Abraham rises early and saddles his ass", line = "mt-22-3" },
+  { text = "On the third day he sees the place", line = "mt-22-4" },
+  { text = "The young men stay with the ass", line = "mt-22-5" },
+  { text = "The angel calls, Abraham, Abraham", line = "mt-22-11" },
+  { text = "They go together to Beersheba", line = "mt-22-19" },
+]

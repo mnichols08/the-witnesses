@@ -1,0 +1,293 @@
+# The Well. Written with tools/chapter_writer.py; checked by `witness check`.
+id = "07-the-well"
+number = 7
+title = "The Well"
+witness = "A water carrier"
+passages = ["Genesis 21:1-34"]
+translation = "KJV"
+notes = [
+  "In Islamic tradition, Hagar is called Hajar and her son Ismail. Hajar runs seven times between the hills of Safa and Marwa looking for water, and the spring of Zamzam rises for the child, near what became Mecca. Pilgrims walk her path to this day.",
+  "Genesis tells the wilderness story at Beersheba and Paran. Each tradition keeps the mother who searched, the child who cried, and the water that was found.",
+]
+words = [
+  { hebrew = "צְחֹק", translit = "tsechok", meaning = "laughter", ref = "Genesis 21:6" },
+  { hebrew = "בְּאֵר", translit = "be'er", meaning = "well", ref = "Genesis 21:19" },
+  { hebrew = "בְּאֵר שָׁבַע", translit = "Be'er Sheva", meaning = "Beersheba; well of seven, or well of the oath", ref = "Genesis 21:31" },
+]
+
+[[scenes]]
+id = "we-born"
+title = "A son at last"
+intro = [
+  { id = "we-job", layer = "daily_life", text = "You are a water carrier. Every morning you walk to the well and back, a jar on each hip." },
+]
+tasks = [
+  { id = "t-we-fill", verb = "fill jars", lines = [{ id = "t-we-fill-l", layer = "daily_life", text = "You tip a jar into the big water pot by the tent. It is never quite full." }] },
+]
+event = [
+  { id = "we-21-1", layer = "scripture", ref = "Genesis 21:1", text = "And the LORD visited Sarah as he had said, and the LORD did unto Sarah as he had spoken." },
+  { id = "we-21-2", layer = "scripture", ref = "Genesis 21:2", text = "For Sarah conceived, and bare Abraham a son in his old age, at the set time of which God had spoken to him." },
+  { id = "we-21-3", layer = "scripture", ref = "Genesis 21:3", text = "And Abraham called the name of his son that was born unto him, whom Sarah bare to him, Isaac." },
+  { id = "we-21-4", layer = "retelling", ref = "Genesis 21:4", text = "Abraham circumcised his son Isaac when he was eight days old, as God had commanded him." },
+  { id = "we-21-5", layer = "scripture", ref = "Genesis 21:5", text = "And Abraham was an hundred years old, when his son Isaac was born unto him." },
+  { id = "we-21-6", layer = "scripture", ref = "Genesis 21:6", text = "And Sarah said, God hath made me to laugh, so that all that hear will laugh with me." },
+  { id = "we-21-7", layer = "retelling", ref = "Genesis 21:7", text = "She asked who would have said to Abraham that Sarah should nurse children, for she had born him a son in his old age." },
+  { id = "we-feast", layer = "daily_life", text = "You carry jar after jar for the feast. There are more guests than you have seen in your life." },
+  { id = "we-21-8", layer = "scripture", ref = "Genesis 21:8", text = "And the child grew, and was weaned: and Abraham made a great feast the same day that Isaac was weaned." },
+]
+marks = [
+  { id = "m-we-21-2", label = "At the set time", line = "we-21-2" },
+  { id = "m-we-21-5", label = "An hundred years old", line = "we-21-5" },
+  { id = "m-we-21-6", label = "God hath made me to laugh", line = "we-21-6" },
+  { id = "m-we-21-8", label = "A great feast the day Isaac was weaned", line = "we-21-8" },
+]
+
+[[scenes.beats]]
+id = "we-birth"
+when = "watch"
+hint = "Watch the tents."
+lines = ["we-21-1", "we-21-2", "we-21-3", "we-21-4"]
+
+[[scenes.beats]]
+id = "we-age"
+when = "ask"
+lines = ["we-21-5"]
+ask = { prompt = "How old is Abraham when Isaac is born?", options = [
+  { text = "An hundred years old", correct = true, line = "we-21-5" },
+  { text = "Seventy and five" },
+  { text = "Two hundred" },
+] }
+
+[[scenes.beats]]
+id = "we-laugh"
+when = "watch"
+hint = "Listen to Sarah."
+lines = ["we-21-6", "we-21-7"]
+
+[[scenes.beats]]
+id = "we-weaned"
+when = "near feast"
+hint = "Carry water to the feast."
+lines = ["we-feast", "we-21-8"]
+
+[[scenes]]
+id = "we-sent"
+title = "Sent away"
+intro = [
+  { id = "we-uneasy", layer = "daily_life", text = "After the feast the camp is quiet in a way you do not like." },
+]
+tasks = [
+  { id = "t-we-carry", verb = "carry water", lines = [{ id = "t-we-carry-l", layer = "daily_life", text = "You carry water past Hagar's tent. Her son, Ishmael, is nearly grown." }] },
+]
+event = [
+  { id = "we-21-9", layer = "scripture", ref = "Genesis 21:9", text = "And Sarah saw the son of Hagar the Egyptian, which she had born unto Abraham, mocking." },
+  { id = "we-21-10", layer = "retelling", ref = "Genesis 21:10", text = "Sarah told Abraham to cast out the bondwoman and her son, for the son of the bondwoman would not be heir with her son Isaac." },
+  { id = "we-21-11", layer = "scripture", ref = "Genesis 21:11", text = "And the thing was very grievous in Abraham’s sight because of his son." },
+  { id = "we-21-12", layer = "retelling", ref = "Genesis 21:12-13", text = "God told Abraham not to let it be grievous to him, but to hearken to Sarah, for in Isaac his seed would be called. And of the son of the bondwoman God would also make a nation, because he was Abraham's seed." },
+  { id = "we-bottle", layer = "daily_life", text = "Before dawn Abraham asks for a full skin of water. You fill it at the well yourself, to the neck." },
+  { id = "we-21-14", layer = "scripture", ref = "Genesis 21:14", text = "And Abraham rose up early in the morning, and took bread, and a bottle of water, and gave it unto Hagar, putting it on her shoulder, and the child, and sent her away: and she departed, and wandered in the wilderness of Beersheba." },
+]
+marks = [
+  { id = "m-we-21-11", label = "Very grievous in Abraham's sight", line = "we-21-11" },
+  { id = "m-we-21-12", label = "Of the son of the bondwoman a nation", line = "we-21-12" },
+  { id = "m-we-21-14", label = "Bread, and a bottle of water", line = "we-21-14" },
+]
+
+[[scenes.beats]]
+id = "we-mock"
+when = "watch"
+hint = "Watch the tents."
+lines = ["we-21-9", "we-21-10", "we-21-11"]
+
+[[scenes.beats]]
+id = "we-told"
+when = "watch"
+hint = "Watch Abraham."
+lines = ["we-21-12"]
+
+[[scenes.beats]]
+id = "we-fillskin"
+when = "near well"
+hint = "Fill the water skin at the well."
+lines = ["we-bottle"]
+
+[[scenes.beats]]
+id = "we-go"
+when = "ask"
+lines = ["we-21-14"]
+ask = { prompt = "What does Abraham give Hagar before she goes?", options = [
+  { text = "Bread and a bottle of water", correct = true, line = "we-21-14" },
+  { text = "A camel and gold" },
+  { text = "A tent and sheep" },
+] }
+
+[[scenes]]
+id = "we-wild"
+title = "The wilderness of Beersheba"
+intro = [
+  { id = "we-herds", layer = "daily_life", text = "Months later you go out with the herdsmen to the wells in the wilderness. The ground is cracked and white." },
+  { id = "we-heard", layer = "daily_life", text = "At night the herdsmen tell what became of Hagar and the boy. This is how they tell it." },
+]
+tasks = [
+  { id = "t-we-search", verb = "dig", lines = [{ id = "t-we-search-l", layer = "daily_life", text = "You scrape at a damp patch of sand with your hands. Nothing comes." }] },
+]
+event = [
+  { id = "we-21-15", layer = "scripture", ref = "Genesis 21:15", text = "And the water was spent in the bottle, and she cast the child under one of the shrubs." },
+  { id = "we-21-16", layer = "retelling", ref = "Genesis 21:16", text = "She went and sat down over against him a good way off, about a bowshot, for she said, let me not see the death of the child. She lifted up her voice and wept." },
+  { id = "we-21-17", layer = "scripture", ref = "Genesis 21:17", text = "And God heard the voice of the lad; and the angel of God called to Hagar out of heaven, and said unto her, What aileth thee, Hagar? fear not; for God hath heard the voice of the lad where he is." },
+  { id = "we-21-18", layer = "retelling", ref = "Genesis 21:18", text = "She was told to arise, lift up the lad and hold him in her hand, for he would be made a great nation." },
+  { id = "we-21-19", layer = "scripture", ref = "Genesis 21:19", text = "And God opened her eyes, and she saw a well of water; and she went, and filled the bottle with water, and gave the lad drink." },
+  { id = "we-21-20", layer = "scripture", ref = "Genesis 21:20", text = "And God was with the lad; and he grew, and dwelt in the wilderness, and became an archer." },
+  { id = "we-21-21", layer = "retelling", ref = "Genesis 21:21", text = "He dwelt in the wilderness of Paran, and his mother took him a wife out of the land of Egypt." },
+]
+marks = [
+  { id = "m-we-21-15", label = "Under one of the shrubs", line = "we-21-15" },
+  { id = "m-we-21-17", label = "God heard the voice of the lad", line = "we-21-17" },
+  { id = "m-we-21-19", label = "She saw a well of water", line = "we-21-19" },
+  { id = "m-we-21-20", label = "He became an archer", line = "we-21-20" },
+]
+
+[[scenes.beats]]
+id = "we-spent"
+when = "rest"
+hint = "Rest by the herdsmen's fire."
+lines = ["we-21-15", "we-21-16"]
+
+[[scenes.beats]]
+id = "we-voice"
+when = "watch"
+hint = "Keep listening."
+lines = ["we-21-17", "we-21-18"]
+
+[[scenes.beats]]
+id = "we-opened"
+when = "ask"
+lines = ["we-21-19"]
+ask = { prompt = "What did Hagar see when her eyes were opened?", options = [
+  { text = "A well of water", correct = true, line = "we-21-19" },
+  { text = "A caravan of camels" },
+  { text = "Abraham coming for her" },
+] }
+
+[[scenes.beats]]
+id = "we-archer"
+when = "watch"
+hint = "Listen to the end."
+lines = ["we-21-20", "we-21-21"]
+
+[[scenes]]
+id = "we-oath"
+title = "The well of the oath"
+intro = [
+  { id = "we-king", layer = "daily_life", text = "A king's men come to Abraham's well, and the herdsmen stand very still." },
+]
+tasks = [
+  { id = "t-we-draw", verb = "draw water", lines = [{ id = "t-we-draw-l", layer = "daily_life", text = "You let the rope down hand over hand and pull up a full bucket." }] },
+]
+event = [
+  { id = "we-21-22", layer = "retelling", ref = "Genesis 21:22-24", text = "Abimelech and Phichol the chief captain of his host said to Abraham, God is with thee in all that thou doest, and asked him to swear not to deal falsely with him or his children. Abraham said, I will swear." },
+  { id = "we-21-25", layer = "retelling", ref = "Genesis 21:25-26", text = "Abraham reproved Abimelech because of a well of water that his servants had violently taken away. Abimelech said he did not know who had done it, and had not heard of it until that day." },
+  { id = "we-21-27", layer = "retelling", ref = "Genesis 21:27-29", text = "Abraham gave sheep and oxen to Abimelech, and they made a covenant. Then Abraham set seven ewe lambs of the flock by themselves, and Abimelech asked what they meant." },
+  { id = "we-lambs", layer = "daily_life", text = "Someone has to keep the seven lambs apart from the flock. It is you." },
+  { id = "we-21-30", layer = "scripture", ref = "Genesis 21:30", text = "And he said, For these seven ewe lambs shalt thou take of my hand, that they may be a witness unto me, that I have digged this well." },
+  { id = "we-21-31", layer = "scripture", ref = "Genesis 21:31", text = "Wherefore he called that place Beersheba; because there they sware both of them." },
+  { id = "we-21-32", layer = "retelling", ref = "Genesis 21:32-34", text = "So they made a covenant at Beersheba, and Abimelech and Phichol went back to the land of the Philistines. Abraham planted a grove in Beersheba, and called there on the name of the LORD, the everlasting God, and sojourned in the Philistines' land many days." },
+]
+marks = [
+  { id = "m-we-21-25", label = "A well violently taken away", line = "we-21-25" },
+  { id = "m-we-21-30", label = "Seven ewe lambs as a witness", line = "we-21-30" },
+  { id = "m-we-21-31", label = "There they sware both of them", line = "we-21-31" },
+  { id = "m-we-21-32", label = "A grove in Beersheba", line = "we-21-32" },
+]
+
+[[scenes.beats]]
+id = "we-visit"
+when = "watch"
+hint = "Watch from beside the well."
+lines = ["we-21-22", "we-21-25", "we-21-27"]
+
+[[scenes.beats]]
+id = "we-seven"
+when = "near lambs"
+hint = "Go and keep the seven lambs together."
+lines = ["we-lambs"]
+
+[[scenes.beats]]
+id = "we-witness"
+when = "ask"
+lines = ["we-21-30", "we-21-31"]
+ask = { prompt = "What are the seven ewe lambs for?", options = [
+  { text = "A witness that Abraham digged this well", correct = true, line = "we-21-30" },
+  { text = "A gift to the king's daughter" },
+  { text = "A feast for the soldiers" },
+] }
+
+[[scenes.beats]]
+id = "we-grove"
+when = "watch"
+hint = "Watch Abraham."
+lines = ["we-21-32"]
+
+[retell]
+teller = "The old water carrier"
+listener = "A child"
+intro = [
+  { id = "rt-we", layer = "daily_life", text = "The water carrier, bent now, still carries a jar to the fire. The child tells the story back." },
+]
+
+[[retell.cards]]
+id = "c-we-order"
+kind = "order"
+prompt = "Put these in order."
+hint = "Birth first, the oath last."
+items = [
+  { text = "Isaac is born", line = "we-21-2" },
+  { text = "The feast when Isaac is weaned", line = "we-21-8" },
+  { text = "Hagar is given bread and water and sent away", line = "we-21-14" },
+  { text = "Her eyes are opened and she sees a well", line = "we-21-19" },
+  { text = "Seven ewe lambs at Beersheba", line = "we-21-30" },
+]
+
+[[retell.cards]]
+id = "c-we-name"
+kind = "pick"
+prompt = "Sarah said, God hath made me to do what?"
+hint = "It is in Isaac's name."
+options = [
+  { text = "To laugh", correct = true, line = "we-21-6" },
+  { text = "To weep" },
+  { text = "To sing" },
+]
+
+[[retell.cards]]
+id = "c-we-heard"
+kind = "pick"
+prompt = "In the wilderness, whose voice did God hear?"
+hint = "The one under the shrub."
+options = [
+  { text = "The voice of the lad", correct = true, line = "we-21-17" },
+  { text = "The voice of Abraham" },
+  { text = "The voice of the herdsmen" },
+]
+
+[[retell.cards]]
+id = "c-we-promise"
+kind = "pick"
+prompt = "What was promised for Ishmael?"
+hint = "The same word Abram heard at Haran."
+options = [
+  { text = "He would be made a great nation", correct = true, line = "we-21-18" },
+  { text = "He would be a king in Egypt" },
+  { text = "He would come home to the tents" },
+]
+
+[[retell.cards]]
+id = "c-we-beersheba"
+kind = "pick"
+prompt = "Why was the place called Beersheba?"
+hint = "Two men made a promise there."
+options = [
+  { text = "Because there they sware both of them", correct = true, line = "we-21-31" },
+  { text = "Because seven wells were dug" },
+  { text = "Because Sarah was buried there" },
+]

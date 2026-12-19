@@ -74,6 +74,7 @@ pub fn validate(chapter: &Chapter, source: &dyn VerseSource) -> Report {
         check_card(chapter, card, &mut report);
     }
     check_words(chapter, source, &mut report);
+    check_notes(chapter, &mut report);
     check_coverage(&mut report);
     report
 }
@@ -197,6 +198,14 @@ fn forbid_speech(line: &Line, report: &mut Report) {
             &line.id,
             format!("{} lines may not contain quotation marks; put speech in a scripture line", line.layer.label()),
         );
+    }
+}
+
+fn check_notes(chapter: &Chapter, report: &mut Report) {
+    for (i, note) in chapter.notes.iter().enumerate() {
+        if note.contains(QUOTE_MARKS) {
+            report.error(&format!("note {}", i + 1), "notes may not contain quotation marks".to_string());
+        }
     }
 }
 

@@ -5,6 +5,11 @@
 
 import { WORLD } from './world.js';
 import { pattern, image, blit, fit, fitHeight, drawAnimal, drawPerson, drawLion, drawTree } from './draw.js';
+import { GROUNDS } from './kit/ground.js';
+import { BUILDINGS } from './kit/buildings.js';
+import { OBJECTS } from './kit/objects.js';
+import { drawBeast } from './kit/creatures.js';
+import { drawKitEffects } from './kit/effects.js';
 
 const TAU = Math.PI * 2;
 const W = WORLD.width;
@@ -15,6 +20,12 @@ const H = WORLD.height;
 export function drawLand(ctx, t, state) {
   const biome = state.biome ?? 'pasture';
   if (biome === 'flood') return drawFloodGround(ctx, t);
+  if (GROUNDS[biome]) {
+    GROUNDS[biome](ctx, t, state);
+    if (state.field) drawField(ctx, state.field);
+    if (state.river) drawStream(ctx, t, state.river);
+    return;
+  }
   if (biome === 'plain') drawPlain(ctx);
   else if (biome === 'dry') drawDry(ctx);
   else drawPasture(ctx);
@@ -129,8 +140,11 @@ function drawFloodGround(ctx, t) {
 
 /** Props as sprites to sort by depth with the creatures. */
 export function propSprites(ctx, state, t) {
-  return (state.props ?? []).map((p) => ({ y: p.y + (p.depth ?? 0), draw: () => drawProp(ctx, p, t) }));
+  return (state.props ?? []).map((p) => ({ y: p.y + (p.depth ?? BACKDROP[p.kind] ?? 0), draw: () => drawProp(ctx, p, t) }));
 }
+
+/** Kinds that are scenery behind everything else, whatever their y. */
+const BACKDROP = { hilltop: -2000, peak: -2000, cave: -1000 };
 
 export function drawProp(ctx, p, t) {
   const fn = PROPS[p.kind];
@@ -151,6 +165,9 @@ const PROPS = {
   house: drawHouse,
   basket: (ctx, p) => drawBasketProp(ctx, p),
   lamb: (ctx, p, t) => drawAnimal(ctx, { kind: 'lamb', x: p.x, y: p.y, rest: 'down', seed: 1 }, t),
+  beast: (ctx, p, t) => drawBeast(ctx, { ...p, kind: p.beast, seed: p.seed ?? 1 }, t),
+  ...BUILDINGS,
+  ...OBJECTS,
 };
 
 function drawTreeSprite(ctx, name, p, filter, t) {
@@ -409,6 +426,7 @@ function drawBasketProp(ctx, p) {
 // --------------------------------------------------------------- effects
 
 export function drawWeather(ctx, t, effects = {}, actors = []) {
+  drawKitEffects(ctx, t, effects);
   if (effects.dim) {
     ctx.fillStyle = `rgba(10, 12, 25, ${effects.dim})`;
     ctx.fillRect(0, 0, W, H);
@@ -479,8 +497,12 @@ function drawBabble(ctx, t, actors) {
 
 // ---------------------------------------------------------------- player
 
-/** The witness the player controls: a lion, a lamb, a dove or a child. */
+/** The witness the player controls: a lion, a lamb, a dove, a child, a cow or a donkey. */
 export function drawPlayer(ctx, kind, p, t) {
+  if (kind === 'cow' || kind === 'donkey') {
+    drawBeast(ctx, { kind, x: p.x, y: p.y, moving: p.moving, facing: p.facing, seed: 5, rest: p.pose === 'rest' ? 'down' : 'stand', rider: p.rider }, t);
+    return;
+  }
   if (kind === 'lamb') {
     drawAnimal(ctx, { kind: 'lamb', x: p.x, y: p.y, moving: p.moving, facing: p.facing, seed: 7, rest: p.pose === 'rest' ? 'down' : 'stand' }, t);
     return;

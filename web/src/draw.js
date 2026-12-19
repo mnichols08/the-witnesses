@@ -2,6 +2,7 @@
 // People are faceless silhouettes; God is never drawn; angels are light.
 
 import { WORLD } from './world.js';
+import { CARRIED } from './kit/carried.js';
 import { visionLayer } from './cues.js';
 
 const TAU = Math.PI * 2;
@@ -454,7 +455,7 @@ export function drawPerson(ctx, p, t) {
     if (p.pose === 'lying') pose = 'lie';
     else if (p.moving) pose = `walk_${Math.floor(t * 4) % 2}`;
     blit(ctx, `person_${who}_${dress}_${pose}`, p.x, p.y + 22, fitHeight(stand, height), (p.facing ?? 1) < 0, p.alpha ?? 1);
-    if (p.carry) drawCarried(ctx, p.carry, p.x + (p.facing ?? 1) * 8, p.y + 2 - (50 - height) * 0.4);
+    if (p.carry) drawCarried(ctx, p.carry, p.x + (p.facing ?? 1) * 8, p.y + 2 - (50 - height) * 0.4, t);
     return;
   }
   const alpha = p.alpha ?? 0.9;
@@ -896,10 +897,12 @@ export function drawMarker(ctx, point, t) {
   ctx.restore();
 }
 
-/** Small things people carry: a basket of fruit, a lamb, a brick. */
-export function drawCarried(ctx, item, x, y) {
+/** Small things people carry: a basket of fruit, a lamb, a brick, and the kit's others. */
+export function drawCarried(ctx, item, x, y, t = 0) {
   ctx.save();
-  if (item === 'basket') {
+  if (CARRIED[item]) {
+    CARRIED[item](ctx, x, y, t);
+  } else if (item === 'basket') {
     ctx.fillStyle = '#9a7240';
     ctx.beginPath();
     ctx.ellipse(x, y, 9, 6, 0, 0, TAU);

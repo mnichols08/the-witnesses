@@ -58,6 +58,10 @@ pub struct Chapter {
     pub translation: String,
     #[serde(default)]
     pub words: Vec<Word>,
+    /// Notes for the end screen, such as how other traditions tell the
+    /// same story. Plain statements, no quotation marks.
+    #[serde(default)]
+    pub notes: Vec<String>,
     pub scenes: Vec<Scene>,
     pub retell: Retell,
 }

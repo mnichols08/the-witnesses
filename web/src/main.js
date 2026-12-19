@@ -14,6 +14,7 @@ import {
   scenery, drawScenery, setArt, drawMote, drawMarker,
 } from './draw.js';
 import { drawLand, propSprites, drawWeather, drawPlayer, playerBounds } from './land.js';
+import { drawBeast } from './kit/creatures.js';
 import { loadArt } from './assets.js';
 import { Sound } from './audio.js';
 import { SOUND_FILES, riverGain } from './sounds.js';
@@ -191,7 +192,7 @@ function enterScene(outputs) {
   updateSceneState();
   const start = s.scene?.player ?? s.scene?.lion;
   if (start) Object.assign(s.lion, start, { pose: 'walk', moving: false });
-  spawnAnimals(s.scene?.animals);
+  spawnAnimals(s.scene?.herd ?? s.scene?.animals);
   startLoops();
   show(outputs);
 }
@@ -216,10 +217,13 @@ function spawnAnimals(amount) {
   s.animals = [];
   const flock = amount === 'flock';
   const pairs = amount === 'pairs';
-  for (const [kind, count] of HERDS[amount] ?? []) {
+  // A scene can list its own herd, as [kind, count] pairs.
+  const herd = Array.isArray(amount) ? amount : HERDS[amount] ?? [];
+  for (const [kind, count] of herd) {
     for (let i = 0; i < count; i++) {
-      let x = 640 + rand() * 280;
-      let y = kind === 'bird' ? 180 + rand() * 200 : 400 + rand() * 160;
+      const area = s.scene?.herdArea;
+      let x = area ? area.x + rand() * area.w : 640 + rand() * 280;
+      let y = kind === 'bird' ? 180 + rand() * 200 : area ? area.y + rand() * area.h : 400 + rand() * 160;
       if (flock && kind !== 'bird') { x = 150 + rand() * 300; y = 360 + rand() * 180; }
       if (pairs && kind !== 'bird') { x = 40 + (i % 2) * 26; y = 420 + s.animals.length * 12; }
       s.animals.push({ kind, x, y, facing: 1, seed: s.animals.length * 3, rand: rng(s.animals.length * 17 + 5), goal: null, wait: rand() * 3, flock, pairs });
@@ -591,7 +595,10 @@ function updateAnimals(dt) {
       if (a.kind === 'bird') a.goal = { x: 100 + r() * 760, y: 150 + r() * 300 };
       else if (a.flock && shepherd) a.goal = { x: shepherd.x - 120 + r() * 160, y: shepherd.y + 30 + r() * 120 };
       else if (a.pairs) a.goal = { x: 40 + r() * 120, y: 380 + r() * 180 };
-      else a.goal = { x: 660 + r() * 270, y: 400 + r() * 170 };
+      else if (s.scene.herdArea) {
+        const area = s.scene.herdArea;
+        a.goal = { x: area.x + r() * area.w, y: area.y + r() * area.h };
+      } else a.goal = { x: 660 + r() * 270, y: 400 + r() * 170 };
       a.wait = 3 + r() * 5;
       a.rest = ['stand', 'graze', 'down'][Math.floor(r() * 3)];
     }
@@ -620,7 +627,7 @@ function draw(t) {
     const kind = playerKind();
     const sprites = [
       ...(garden ? scenery(scene).map((item) => ({ y: item.y, draw: () => drawScenery(ctx, item, t) })) : propSprites(ctx, scene, t)),
-      ...ground.map((a) => ({ y: a.y, draw: () => drawAnimal(ctx, a, t) })),
+      ...ground.map((a) => ({ y: a.y, draw: () => drawBeast(ctx, a, t) })),
       ...s.actors.map((p) => ({ y: p.y + 20, draw: () => drawPerson(ctx, p, t) })),
       { y: kind === 'dove' ? 9999 : s.lion.y + 10, draw: () => drawPlayer(ctx, kind, s.lion, t) },
     ].sort((a, b) => a.y - b.y);

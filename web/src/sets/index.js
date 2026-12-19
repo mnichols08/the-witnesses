@@ -1,16 +1,8 @@
 // Every playable chapter, in story order. Each has a chapter file (the
-// words, checked for accuracy) and a set (how its scenes look).
+// words, checked for accuracy) and a set (how its scenes look). The list
+// itself is written by tools/catalog.py.
 
-export const ACTS = [
-  { number: 1, title: 'Beginnings' },
-];
-
-export const CHAPTERS = [
-  { id: '01-eden', act: 1, number: 1, title: 'The Garden', witness: 'A lion', passages: 'Genesis 1\u20133' },
-  { id: '02-two-brothers', act: 1, number: 2, title: 'Two Brothers', witness: 'A lamb', passages: 'Genesis 4' },
-  { id: '03-the-flood', act: 1, number: 3, title: 'The Flood', witness: 'A dove', passages: 'Genesis 6\u20139' },
-  { id: '04-babel', act: 1, number: 4, title: 'The Tower', witness: 'A brickmaker\u2019s child', passages: 'Genesis 11' },
-];
+export { ACTS, CHAPTERS } from './catalog.js';
 
 export async function loadSet(id) {
   return (await import(`./${id}.js`)).default;

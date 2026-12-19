@@ -375,6 +375,7 @@ impl<'a> Game<'a> {
             Out::Heading("Codex unlocked".into()),
             Out::System(format!("Passages: {}.", self.chapter.passages.join(", "))),
         ];
+        out.extend(self.chapter.notes.iter().map(|n| Out::System(n.clone())));
         out.extend(self.words());
         out
     }

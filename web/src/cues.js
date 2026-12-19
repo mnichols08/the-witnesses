@@ -43,7 +43,9 @@ function applyCue(state, cue) {
     if (have) Object.assign(have, prop);
     else state.props.push({ ...prop });
   }
-  for (const key of ['light', 'lionTo', 'biome', 'water', 'leaf']) if (key in cue) state[key] = cue[key];
+  for (const id of [].concat(cue.removeProps ?? [])) state.props = state.props.filter((p) => p.id !== id);
+  for (const key of ['light', 'lionTo', 'biome', 'water', 'leaf', 'waterTint', 'herd']) if (key in cue) state[key] = cue[key];
+  if (cue.effects) Object.assign(state.effects, clone(cue.effects));
   for (const key of ['gather', 'glow', 'serpent', 'fruit', 'wind', 'flame', 'rain', 'bow', 'babble', 'board', 'scatter', 'raven', 'smoke', 'dim']) {
     if (key in cue) state.effects[key] = cue[key];
   }

@@ -456,19 +456,52 @@ export function drawWeather(ctx, t, effects = {}, actors = []) {
   }
 }
 
+let bowCanvas;
+
 /** The bow in the cloud (Genesis 9:13). */
-function drawBow(ctx) {
-  const colors = ['#e0524a', '#ee9a3b', '#f2d64a', '#6fbf5a', '#4f8fd6', '#6a5bc2', '#9a5bb5'];
+function drawBow(ctx, t = 0) {
+  bowCanvas ??= paintBow();
   ctx.save();
-  ctx.globalAlpha = 0.55;
-  ctx.lineWidth = 9;
-  colors.forEach((c, i) => {
-    ctx.strokeStyle = c;
-    ctx.beginPath();
-    ctx.arc(480, 520, 470 - i * 9, Math.PI * 1.05, Math.PI * 1.95);
-    ctx.stroke();
-  });
+  ctx.globalAlpha = 0.62 + Math.sin(t * 0.5) * 0.04;
+  ctx.globalCompositeOperation = 'screen';
+  ctx.drawImage(bowCanvas, 0, 0);
   ctx.restore();
+}
+
+/**
+ * The bow painted once: one soft band whose colours blend into each other,
+ * fading out at both feet and at its edges, as a real rainbow does.
+ */
+function paintBow() {
+  const W = 960;
+  const H = 640;
+  const cx = 480;
+  const cy = 560;
+  const outer = 470;
+  const band = 54;
+  const canvas = Object.assign(document.createElement('canvas'), { width: W, height: H });
+  const g = canvas.getContext('2d');
+  const spectrum = g.createRadialGradient(cx, cy, outer - band, cx, cy, outer);
+  const stops = [
+    [0, 'rgba(120, 80, 200, 0)'], [0.12, 'rgba(120, 80, 200, 0.55)'], [0.28, 'rgba(70, 120, 220, 0.7)'],
+    [0.45, 'rgba(90, 190, 110, 0.75)'], [0.6, 'rgba(240, 220, 90, 0.8)'], [0.76, 'rgba(240, 150, 70, 0.75)'],
+    [0.9, 'rgba(225, 80, 70, 0.6)'], [1, 'rgba(225, 80, 70, 0)'],
+  ];
+  for (const [at, colour] of stops) spectrum.addColorStop(at, colour);
+  g.fillStyle = spectrum;
+  g.beginPath();
+  g.arc(cx, cy, outer, Math.PI, 0);
+  g.arc(cx, cy, outer - band, 0, Math.PI, true);
+  g.fill();
+  // Fade the feet into the haze near the ground and ease the ends.
+  g.globalCompositeOperation = 'destination-in';
+  const fade = g.createLinearGradient(0, 0, 0, cy);
+  fade.addColorStop(0, 'rgba(0,0,0,1)');
+  fade.addColorStop(0.55, 'rgba(0,0,0,0.85)');
+  fade.addColorStop(1, 'rgba(0,0,0,0)');
+  g.fillStyle = fade;
+  g.fillRect(0, 0, W, H);
+  return canvas;
 }
 
 /** Speech no one can follow (Genesis 11:7): scribbles over the builders. */

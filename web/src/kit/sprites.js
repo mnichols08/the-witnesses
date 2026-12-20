@@ -12,6 +12,8 @@ import { image } from '../draw.js';
 const PLAIN = new Set(['kind', 'x', 'y', 'w', 'h', 'r', 's', 'scale', 'flip', 'depth', 'id', 'seed', 'size']);
 
 const boxes = new Map();
+/** Keys that move or name a prop without changing its drawn shape. */
+const SAME_SHAPE = new Set(['x', 'y', 'id', 'seed', 'flip', 'depth']);
 let scratch;
 
 /** True when every key on the prop is one a still painting can show. */
@@ -24,7 +26,8 @@ export function isPlain(p) {
  * { left, top, width, height }. Faint pixels such as soft shadows are left out.
  */
 export function measure(fn, p, t = 0) {
-  const key = `${p.kind}|${p.w}|${p.h}|${p.r}|${p.s}|${p.scale}|${p.size}`;
+  const shape = Object.fromEntries(Object.entries(p).filter(([k]) => !SAME_SHAPE.has(k) && !k.startsWith('_')));
+  const key = JSON.stringify(shape);
   if (boxes.has(key)) return boxes.get(key);
   const W = 1600;
   const H = 1200;
@@ -92,6 +95,23 @@ const STAGED = {
   temple: { keys: ['stage', 'gold', 'glory'], pick: (p) => ['temple-found', 'temple-low', 'temple-walls', 'temple'][p.stage ?? 3] },
   tabernacle: { keys: ['stage', 'cloud'], pick: (p) => ((p.stage ?? 3) >= 3 ? 'tabernacle' : null) },
   wall: { keys: ['fallen'], pick: (p) => (p.fallen ? 'wall-fallen' : null) },
+  stones: { keys: ['n', 'pillar', 'oil'], pick: (p) => (p.pillar ? 'stone-pillar' : (p.n ?? 6) <= 3 ? 'stone-pair' : 'stones') },
+  jars: { keys: ['n', 'broken'], pick: (p) => (p.broken ? 'jars-broken' : p.n === 1 ? 'jar' : 'jars') },
+  lamp: { keys: ['stand'], pick: (p) => (p.stand ? 'lamp-stand' : 'lamp') },
+  stonehouse: { keys: ['lit', 'color'], pick: () => 'stonehouse' },
+  grainheap: { keys: ['sacks', 'n'], pick: (p) => (p.sacks ? 'sacks' : 'grainheap') },
+  rock: { keys: ['water'], pick: (p) => (p.water ? 'rock-water' : 'rock') },
+  wheel: { keys: ['marred'], pick: (p) => (p.marred ? 'wheel-marred' : 'wheel') },
+  ship: { keys: ['furled', 'tossing'], pick: () => 'ship' },
+  fleece: { keys: ['wet', 'dewGround'], pick: () => 'fleece' },
+  table: { keys: ['set'], pick: () => 'table' },
+  desk: { keys: ['scrolls'], pick: () => 'desk' },
+  sheaves: { keys: ['n'], pick: () => 'sheaves' },
+  bones: { keys: ['n'], pick: () => 'bones' },
+  cart: { keys: ['load', 'ark'], pick: () => 'cart' },
+  well: { keys: ['rope'], pick: () => 'well' },
+  loom: { keys: ['color'], pick: () => 'loom' },
+  pool: { keys: ['bitter'], pick: () => 'pool' },
 };
 
 /** How much taller than the drawn outline a painting may stand, by kind. */
@@ -115,12 +135,51 @@ export function drawPropSprite(ctx, p, t, fn) {
   if (!name || !image(name)) return false;
   const bob = p.floating ? Math.sin(t * 1.2) * 3 : 0;
   const box = measure(fn, { ...p, floating: false }, 0);
-  // Gold: the house overlaid with gold (1 Kings 6:22).
-  const tint = p.gold ? 'sepia(0.55) saturate(1.7) brightness(1.05)' : null;
-  if (!drawInBox(ctx, name, p.x, p.y + bob, box, p.flip, name, tint, GROW[p.kind] ?? 1.2)) return false;
+  const roll = p.tossing ? Math.sin(t * 2.2) * 0.12 : 0;
+  if (roll) {
+    ctx.save();
+    ctx.translate(p.x, p.y);
+    ctx.rotate(roll);
+    ctx.translate(-p.x, -p.y);
+  }
+  const drawn = drawInBox(ctx, name, p.x, p.y + bob, box, p.flip, name, tintFor(p), GROW[p.kind] ?? 1.2);
+  if (roll) ctx.restore();
+  if (!drawn) return false;
+  if (p.kind === 'cart' && p.ark && box) drawInBox(ctx, 'sprite_arkchest', p.x, p.y - box.height * 0.45, { ...box, height: box.height * 0.7 });
+  if (p.lit && box) lightAt(ctx, p.x + box.left + box.width * 0.72, p.y + box.top + box.height * 0.45, 26, t);
+  if (p.kind === 'lamp' && box) lightAt(ctx, p.x, p.y + box.top + 4, 34, t);
+  if (p.dewGround) dew(ctx, p);
   if (p.cloud && box) drawCloudOver(ctx, p.x + box.left + box.width / 2, p.y + box.top, t);
   if (p.glory && box) glory(ctx, p.x + box.left + box.width / 2, p.y + box.top + box.height / 2, box.width);
   return true;
+}
+
+/** The filter that shows a prop's state on its painting, or null. */
+function tintFor(p) {
+  if (p.gold) return 'sepia(0.55) saturate(1.7) brightness(1.05)'; // overlaid with gold (1 Kings 6:22)
+  if (p.wet) return 'brightness(0.82) saturate(0.7)'; // the fleece wet with dew (Judges 6:38)
+  if (p.bitter) return 'sepia(0.5) hue-rotate(-20deg)'; // the bitter water at Marah (Exodus 15:23)
+  return null;
+}
+
+/** A warm flicker of lamplight: a lit window or a lamp's flame. */
+function lightAt(ctx, x, y, r, t) {
+  const k = 1 + Math.sin(t * 7 + x) * 0.06;
+  const g = ctx.createRadialGradient(x, y, 0, x, y, r * k);
+  g.addColorStop(0, 'rgba(255, 214, 140, 0.75)');
+  g.addColorStop(1, 'rgba(255, 190, 110, 0)');
+  ctx.fillStyle = g;
+  ctx.fillRect(x - r * 2, y - r * 2, r * 4, r * 4);
+}
+
+/** Dew on the ground around a dry fleece (Judges 6:40). */
+function dew(ctx, p) {
+  ctx.fillStyle = 'rgba(168, 208, 239, 0.9)';
+  for (let i = 0; i < 24; i++) {
+    ctx.beginPath();
+    ctx.ellipse(p.x - 90 + ((i * 37) % 180), p.y - 30 + ((i * 23) % 60), 2, 1.4, 0, 0, Math.PI * 2);
+    ctx.fill();
+  }
 }
 
 /** The cloud resting on the tent (Exodus 40:34). */

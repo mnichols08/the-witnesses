@@ -82,6 +82,7 @@ export default {
     {
      "id": "temple",
      "kind": "temple",
+     "w": 340,
      "x": 400,
      "y": 240,
      "stage": 1
@@ -162,6 +163,7 @@ export default {
     {
      "id": "temple",
      "kind": "temple",
+     "w": 340,
      "x": 480,
      "y": 250,
      "stage": 3,
@@ -314,6 +316,7 @@ export default {
     {
      "id": "temple",
      "kind": "temple",
+     "w": 340,
      "x": 380,
      "y": 250,
      "stage": 3,
@@ -369,6 +372,7 @@ export default {
    "props": {
     "id": "temple",
     "kind": "temple",
+    "w": 340,
     "x": 400,
     "y": 240,
     "stage": 2
@@ -378,6 +382,7 @@ export default {
    "props": {
     "id": "temple",
     "kind": "temple",
+    "w": 340,
     "x": 480,
     "y": 250,
     "stage": 3,

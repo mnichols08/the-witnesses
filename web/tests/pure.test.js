@@ -149,6 +149,12 @@ test('painted sprites replace only plain props, and every sprite in the manifest
   assert.equal(spriteFor({ kind: 'temple', x: 0, y: 0, stage: 0 }), 'sprite_temple-found');
   assert.equal(spriteFor({ kind: 'wall', x: 0, y: 0, window: 0.6, cord: true }), null);
   assert.equal(spriteFor({ kind: 'wall', x: 0, y: 0, fallen: true }), 'sprite_wall-fallen');
+  assert.equal(spriteFor({ kind: 'stones', x: 0, y: 0, pillar: true }), 'sprite_stone-pillar');
+  assert.equal(spriteFor({ kind: 'stones', x: 0, y: 0, n: 2 }), 'sprite_stone-pair');
+  assert.equal(spriteFor({ kind: 'stones', x: 0, y: 0, n: 12 }), 'sprite_stones');
+  assert.equal(spriteFor({ kind: 'jars', x: 0, y: 0, n: 6, broken: true }), 'sprite_jars-broken');
+  assert.equal(spriteFor({ kind: 'lamp', x: 0, y: 0, stand: true }), 'sprite_lamp-stand');
+  assert.equal(spriteFor({ kind: 'rock', x: 0, y: 0, r: 60, water: true }), 'sprite_rock-water');
   assert.equal(isPlain({ kind: 'altar', x: 1, y: 2, id: 'a' }), true);
   assert.equal(isPlain({ kind: 'altar', x: 1, y: 2, smoke: true }), false);
   assert.equal(isPlain({ kind: 'tower', x: 1, y: 2, stage: 2 }), false);

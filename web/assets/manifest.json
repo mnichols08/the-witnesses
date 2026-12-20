@@ -210,5 +210,18 @@
  "sprite_temple": "sprites/temple.webp",
  "sprite_tower-low": "sprites/tower-low.webp",
  "sprite_tower-mid": "sprites/tower-mid.webp",
- "sprite_wall-fallen": "sprites/wall-fallen.webp"
+ "sprite_wall-fallen": "sprites/wall-fallen.webp",
+ "sprite_claypit": "sprites/claypit.webp",
+ "sprite_gate": "sprites/gate.webp",
+ "sprite_jar": "sprites/jar.webp",
+ "sprite_jars-broken": "sprites/jars-broken.webp",
+ "sprite_lamp-stand": "sprites/lamp-stand.webp",
+ "sprite_lamp": "sprites/lamp.webp",
+ "sprite_pool": "sprites/pool.webp",
+ "sprite_rock-water": "sprites/rock-water.webp",
+ "sprite_sacks": "sprites/sacks.webp",
+ "sprite_ship": "sprites/ship.webp",
+ "sprite_stone-pair": "sprites/stone-pair.webp",
+ "sprite_stone-pillar": "sprites/stone-pillar.webp",
+ "sprite_wheel-marred": "sprites/wheel-marred.webp"
 }

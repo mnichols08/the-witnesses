@@ -37,6 +37,16 @@ function brickFace(ctx, x, y) {
   return pattern;
 }
 
+/** The painted gateway standing in a wall, as tall as the wall. False when not loaded. */
+function gateSprite(ctx, x, y, wallHeight) {
+  const img = image('sprite_gate');
+  if (!img) return false;
+  const h = wallHeight + 16;
+  const w = (img.width / img.height) * h;
+  ctx.drawImage(img, x - w / 2, y - h + 4, w, h);
+  return true;
+}
+
 /** A city wall seen from the front, with battlements. `fallen` lays it flat (Joshua 6:20). */
 export function wall(ctx, p) {
   const w = p.w ?? 300;
@@ -65,7 +75,7 @@ export function wall(ctx, p) {
     }
   }
   for (let bx = x; bx < x + w; bx += 24) box(ctx, bx, p.y - h - 10, 14, 10, face ?? MUD);
-  if (p.gate) box(ctx, p.x - 22, p.y - 52, 44, 52, '#3a2a1c', 20);
+  if (p.gate && !gateSprite(ctx, p.x, p.y, h)) box(ctx, p.x - 22, p.y - 52, 44, 52, '#3a2a1c', 20);
   if (p.window) {
     box(ctx, p.x + (p.window - 0.5) * w - 8, p.y - h + 22, 16, 18, '#2a1c12');
     if (p.cord) box(ctx, p.x + (p.window - 0.5) * w - 1, p.y - h + 38, 3, 44, '#c0262c');

@@ -8,15 +8,18 @@ import { image } from '../draw.js';
 
 /**
  * Draws a painted effect with its bottom centre at (x, bottom), `height` tall,
- * or `width` wide when given. Returns false when the painting isn't loaded.
+ * or `width` wide when given. `light` blends it as light. Returns false when
+ * the painting isn't loaded.
  */
-function painted(ctx, name, x, bottom, { height, width, alpha = 1, stretch = false } = {}) {
+function painted(ctx, name, x, bottom, { height, width, alpha = 1, stretch = false, light = false } = {}) {
   const img = image(`sprite_fx-${name}`);
   if (!img) return false;
   const h = height ?? (width / img.width) * img.height;
   const w = stretch && width ? width : width ?? (height / img.height) * img.width;
   ctx.save();
   ctx.globalAlpha = alpha;
+  // Light adds to what is behind it instead of covering it.
+  if (light) ctx.globalCompositeOperation = 'screen';
   ctx.drawImage(img, x - w / 2, bottom - h, w, h);
   ctx.restore();
   return true;
@@ -99,7 +102,7 @@ function stars(ctx, t) {
 function ladder(ctx, t, e) {
   const x = e.x ?? 480;
   glow(ctx, x, 120, 160, '255, 245, 210', 0.4);
-  if (painted(ctx, 'ladder', x, (e.y ?? 420) + 10, { height: (e.y ?? 420) + 30, alpha: 0.9 + Math.sin(t * 1.5) * 0.08 })) return;
+  if (painted(ctx, 'ladder', x, (e.y ?? 420) + 10, { height: (e.y ?? 420) + 30, alpha: 0.75 + Math.sin(t * 1.5) * 0.08, light: true })) return;
   ctx.strokeStyle = 'rgba(255, 245, 210, 0.7)';
   ctx.lineWidth = 3;
   for (const dx of [-22, 22]) {
